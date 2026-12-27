@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["@prisma/client", "mysql2", "nodemailer"],
+  serverExternalPackages: ["@prisma/client", "pg", "nodemailer"],
   async headers() {
     return [
       {

@@ -1,4 +1,4 @@
-import mysql from "mysql2/promise";
+import { Client } from "pg";
 import type { DealerSource, DealerTier, SupplyRange } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { isDealerProfileComplete } from "@/lib/dealers";
@@ -69,15 +69,11 @@ function sourceConnectionConfig() {
   if (!raw) return null;
   try {
     const url = new URL(raw);
-    if (url.protocol !== "mysql:" && url.protocol !== "mariadb:") return null;
-    return {
-      host: url.hostname,
-      port: Number(url.port || 3306),
-      user: decodeURIComponent(url.username),
-      password: decodeURIComponent(url.password),
-      database: decodeURIComponent(url.pathname.replace(/^\//, "")),
-      connectTimeout: 8000,
-    };
+    if (url.protocol !== "postgresql:" && url.protocol !== "postgres:") return null;
+    // Prisma's `?schema=` parameter is not understood by `pg`, so apply it to the query.
+    const schema = url.searchParams.get("schema") || "public";
+    url.searchParams.delete("schema");
+    return { connectionString: url.toString(), schema };
   } catch {
     return null;
   }
@@ -86,20 +82,29 @@ function sourceConnectionConfig() {
 export async function readSourceDealers(): Promise<SourceDealerRow[]> {
   const config = sourceConnectionConfig();
   if (!config) {
-    throw new Error("SOURCE_DATABASE_URL is not configured or is not a valid MySQL URL.");
+    throw new Error("SOURCE_DATABASE_URL is not configured or is not a valid PostgreSQL URL.");
   }
-  const connection = await mysql.createConnection(config);
+  const client = new Client({
+    connectionString: config.connectionString,
+    connectionTimeoutMillis: 8000,
+  });
+  const table = `"${config.schema.replace(/"/g, '""')}"."dealers"`;
+  await client.connect();
   try {
-    const [rows] = await connection.query(
-      `SELECT id, name, companyName, status, supplyRange, supplyRegions,
-              contactName, contactRole, email, phone, website, address,
-              description, brands, categories, highlights, logoUrl, coverImageUrl,
-              visibility, createdAt, updatedAt
-         FROM dealers`,
+    // Column names are camelCase, so PostgreSQL needs them double-quoted.
+    // Prisma stores UTC in `timestamp` columns; AT TIME ZONE keeps `pg` from reading them as local time.
+    const { rows } = await client.query<SourceDealerRow>(
+      `SELECT id, name, "companyName", status, "supplyRange", "supplyRegions",
+              "contactName", "contactRole", email, phone, website, address,
+              description, brands, categories, highlights, "logoUrl", "coverImageUrl",
+              visibility,
+              "createdAt" AT TIME ZONE 'UTC' AS "createdAt",
+              "updatedAt" AT TIME ZONE 'UTC' AS "updatedAt"
+         FROM ${table}`,
     );
-    return rows as SourceDealerRow[];
+    return rows;
   } finally {
-    await connection.end().catch(() => undefined);
+    await client.end().catch(() => undefined);
   }
 }
 

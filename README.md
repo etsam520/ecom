@@ -2,13 +2,13 @@
 
 B2B sourcing marketplace for heavy materials and industrial equipment, built for FirmExpo. Buyers select the products they need, send one request for quotation (RFQ) to up to 20 matching dealers, compare quotes, message dealers and award the deal. There is no direct checkout — every order starts as a quote request.
 
-The app is a standalone Next.js 15 application with its own MySQL database (`firmexpo_ecom`), separate from the main firmexpo.com website. Dealers are synced one-way (read-only) from the website's database (`firmexpo`) into the marketplace.
+The app is a standalone Next.js 15 application with its own PostgreSQL database (`firmexpo_ecom`), separate from the main firmexpo.com website. Dealers are synced one-way (read-only) from the website's database (`firmexpo`) into the marketplace.
 
 ## Tech stack
 
 - Next.js 15.5 (App Router, server actions, Turbopack) on port 3001
 - React 19, TypeScript, Tailwind CSS v4
-- Prisma 6 with MySQL (`mysql2` driver)
+- Prisma 6 with PostgreSQL (`pg` driver for the dealer sync)
 - Session-cookie authentication with bcrypt password hashes
 - Zod validation, Nodemailer (optional SMTP)
 - Fonts bundled locally via `@fontsource/laila` and `@fontsource/inter`
@@ -23,7 +23,7 @@ npm run sync:dealers        # (optional) re-run the dealer sync from firmexpo.co
 npm run dev                 # http://localhost:3001
 ```
 
-Requires a reachable MySQL server with both `firmexpo` (source, read-only) and `firmexpo_ecom` (app) databases. Copy `.env.example` to `.env` and fill in the values first.
+Requires a reachable PostgreSQL server with both `firmexpo` (source, read-only) and `firmexpo_ecom` (app) databases. Copy `.env.example` to `.env` and fill in the values first.
 
 ### Demo accounts (from the seed)
 
@@ -53,8 +53,8 @@ Seeded credentials come from `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `DEMO_BUYER_PASSWO
 
 | Variable               | Required | Purpose                                                                                  |
 | ---------------------- | -------- | ---------------------------------------------------------------------------------------- |
-| `DATABASE_URL`         | yes      | MySQL URL for the ecom database (`firmexpo_ecom`)                                        |
-| `SOURCE_DATABASE_URL`  | for sync | Read-only MySQL URL of the firmexpo.com website database                                 |
+| `DATABASE_URL`         | yes      | PostgreSQL URL for the ecom database (`firmexpo_ecom`)                                        |
+| `SOURCE_DATABASE_URL`  | for sync | Read-only PostgreSQL URL of the firmexpo.com website database                                 |
 | `NEXT_PUBLIC_SITE_URL` | yes      | Public origin, e.g. `https://ecom.firmexpo.com` (used in emails, sitemap, canonical URLs) |
 | `SESSION_SECRET`       | yes      | Secret mixed into session token hashing                                                 |
 | `AUTO_SYNC_MINUTES`    | no       | Opportunistic dealer sync interval on public pages (default 15; `0` disables)           |
