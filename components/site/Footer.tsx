@@ -31,7 +31,7 @@ export default function Footer() {
           <ul className="mt-4 flex flex-col gap-2.5">
             <li><Link href="/products" className={footerLink}>All products</Link></li>
             <li><Link href="/categories" className={footerLink}>Categories</Link></li>
-            <li><Link href="/dealers" className={footerLink}>Dealer directory</Link></li>
+            {/* <li><Link href="/dealers" className={footerLink}>Dealer directory</Link></li> */}
             <li><Link href="/basket" className={footerLink}>Inquiry list</Link></li>
             <li><Link href="/how-it-works" className={footerLink}>How it works</Link></li>
           </ul>

@@ -291,7 +291,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-rule bg-white py-16 sm:py-20">
+      {/* <section className="border-y border-rule bg-white py-16 sm:py-20">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-xl">
@@ -314,7 +314,7 @@ export default async function HomePage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       <section className="container-x py-16 sm:py-20">
         <div className="grid gap-5 md:grid-cols-3">

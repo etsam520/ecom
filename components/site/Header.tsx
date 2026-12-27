@@ -10,13 +10,13 @@ import type { SessionUser } from "@/lib/auth";
 const NAV_LINKS = [
   { href: "/products", label: "Products" },
   { href: "/categories", label: "Categories" },
-  { href: "/dealers", label: "Dealers" },
+  // { href: "/dealers", label: "Dealers" },
   { href: "/how-it-works", label: "How it works" },
 ];
 
 const ROLE_LINKS: Record<string, { href: string; label: string }> = {
   BUYER: { href: "/account", label: "My inquiries" },
-  DEALER: { href: "/dealer", label: "Dealer portal" },
+  // DEALER: { href: "/dealer", label: "Dealer portal" },
   ADMIN: { href: "/admin", label: "Admin" },
 };
 
@@ -57,11 +57,10 @@ export default function Header({ user }: { user: SessionUser | null }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                  isActive(link.href)
-                    ? "bg-[#fff1e3] text-brand-deep"
-                    : "text-ink/80 hover:bg-mist hover:text-ink"
-                }`}
+                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive(link.href)
+                  ? "bg-[#fff1e3] text-brand-deep"
+                  : "text-ink/80 hover:bg-mist hover:text-ink"
+                  }`}
               >
                 {link.label}
               </Link>
@@ -72,19 +71,17 @@ export default function Header({ user }: { user: SessionUser | null }) {
         <div className="hidden items-center gap-2 lg:flex">
           <Link
             href="/basket"
-            className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold transition-colors ${
-              isActive("/basket")
-                ? "border-brand bg-[#fff1e3] text-brand-deep"
-                : "border-rule-strong bg-white text-ink hover:border-ink"
-            }`}
+            className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold transition-colors ${isActive("/basket")
+              ? "border-brand bg-[#fff1e3] text-brand-deep"
+              : "border-rule-strong bg-white text-ink hover:border-ink"
+              }`}
             aria-label={`Inquiry list, ${count} item${count === 1 ? "" : "s"}`}
           >
             <BasketIcon />
             <span>Inquiry list</span>
             <span
-              className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold ${
-                count > 0 ? "bg-brand text-white" : "bg-mist text-ink-soft"
-              }`}
+              className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold ${count > 0 ? "bg-brand text-white" : "bg-mist text-ink-soft"
+                }`}
             >
               {count}
             </span>
@@ -94,11 +91,10 @@ export default function Header({ user }: { user: SessionUser | null }) {
             <>
               <Link
                 href={roleLink.href}
-                className={`rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
-                  isActive(roleLink.href.split("/").slice(0, 2).join("/"))
-                    ? "bg-[#fff1e3] text-brand-deep"
-                    : "text-ink hover:bg-mist"
-                }`}
+                className={`rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${isActive(roleLink.href.split("/").slice(0, 2).join("/"))
+                  ? "bg-[#fff1e3] text-brand-deep"
+                  : "text-ink hover:bg-mist"
+                  }`}
               >
                 {roleLink.label}
               </Link>
@@ -152,9 +148,8 @@ export default function Header({ user }: { user: SessionUser | null }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-lg px-3 py-2.5 text-sm font-semibold ${
-                  isActive(link.href) ? "bg-[#fff1e3] text-brand-deep" : "text-ink hover:bg-mist"
-                }`}
+                className={`rounded-lg px-3 py-2.5 text-sm font-semibold ${isActive(link.href) ? "bg-[#fff1e3] text-brand-deep" : "text-ink hover:bg-mist"
+                  }`}
               >
                 {link.label}
               </Link>
@@ -167,9 +162,8 @@ export default function Header({ user }: { user: SessionUser | null }) {
                 <BasketIcon /> Inquiry list
               </span>
               <span
-                className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold ${
-                  count > 0 ? "bg-brand text-white" : "bg-mist text-ink-soft"
-                }`}
+                className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold ${count > 0 ? "bg-brand text-white" : "bg-mist text-ink-soft"
+                  }`}
               >
                 {count}
               </span>

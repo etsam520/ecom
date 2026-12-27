@@ -29,25 +29,25 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
   const showDemo = process.env.SEED_DEMO_DATA === "true";
   const demoAccounts = showDemo
     ? [
-        {
-          label: "Buyer — Demo Buyer",
-          email: process.env.DEMO_BUYER_EMAIL || "buyer@demo.firmexpo.com",
-          password: process.env.DEMO_BUYER_PASSWORD || "Buyer@1234",
-          note: "Send inquiries, compare quotes",
-        },
-        {
-          label: "Dealer — Northbridge Industrial Supply",
-          email: "sales@northbridge-industrial.example",
-          password: process.env.DEMO_DEALER_PASSWORD || "Dealer@1234",
-          note: "Prime dealer, receives RFQs",
-        },
-        {
-          label: "Admin — FirmExpo Administrator",
-          email: process.env.ADMIN_EMAIL || "admin@firmexpo.com",
-          password: process.env.ADMIN_PASSWORD || "Admin@1234",
-          note: "Manage dealers, products, sync",
-        },
-      ]
+      {
+        label: "Buyer — Demo Buyer",
+        email: process.env.DEMO_BUYER_EMAIL || "buyer@demo.firmexpo.com",
+        password: process.env.DEMO_BUYER_PASSWORD || "Buyer@1234",
+        note: "Send inquiries, compare quotes",
+      },
+      {
+        label: "Dealer — Northbridge Industrial Supply",
+        email: "sales@northbridge-industrial.example",
+        password: process.env.DEMO_DEALER_PASSWORD || "Dealer@1234",
+        note: "Prime dealer, receives RFQs",
+      },
+      {
+        label: "Admin — FirmExpo Administrator",
+        email: process.env.ADMIN_EMAIL || "admin@firmexpo.com",
+        password: process.env.ADMIN_PASSWORD || "Admin@1234",
+        note: "Manage dealers, products, sync",
+      },
+    ]
     : [];
 
   return (
