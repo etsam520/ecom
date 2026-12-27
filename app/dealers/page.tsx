@@ -3,7 +3,7 @@ import Link from "next/link";
 import DealerCard from "@/components/DealerCard";
 import JsonLd from "@/components/JsonLd";
 import { listDirectoryDealers } from "@/lib/directory";
-import { CATALOG_CATEGORIES, findCategory } from "@/lib/catalog";
+import { findCategoryRecord, listActiveCategories } from "@/lib/categories";
 import { truncate } from "@/lib/format";
 import {
   type Crumb,
@@ -44,7 +44,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const sp = await searchParams;
   const q = first(sp.q).trim();
-  const category = findCategory(first(sp.category));
+  const category = await findCategoryRecord(first(sp.category));
   const tier = first(sp.tier) === "prime" ? "prime" : "all";
 
   const title = q
@@ -92,7 +92,14 @@ export default async function DealersPage({ searchParams }: { searchParams: Sear
   const tier = first(sp.tier) === "prime" ? "prime" : "all";
 
   const result = await listDirectoryDealers({ q, category, tier });
-  const activeCategory = findCategory(category);
+  const [activeCategory, activeCategories] = await Promise.all([
+    findCategoryRecord(category),
+    listActiveCategories(),
+  ]);
+  const categoryOptions =
+    activeCategory && !activeCategories.some((item) => item.slug === activeCategory.slug)
+      ? [...activeCategories, activeCategory]
+      : activeCategories;
   const hasFilters = Boolean(q || category || tier === "prime");
 
   const listPath = buildDealersPath({ category: activeCategory?.slug, tier });
@@ -188,7 +195,7 @@ export default async function DealersPage({ searchParams }: { searchParams: Sear
           <label className="label" htmlFor="dealer-category">Supplies category</label>
           <select id="dealer-category" name="category" defaultValue={activeCategory?.slug ?? ""} className="select">
             <option value="">Any category</option>
-            {CATALOG_CATEGORIES.map((item) => (
+            {categoryOptions.map((item) => (
               <option key={item.slug} value={item.slug}>
                 {item.name}
               </option>

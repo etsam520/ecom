@@ -6,6 +6,13 @@ import { getSessionUser } from "@/lib/auth";
 import { syncDealers } from "@/lib/sync";
 import { formBool, formString, type ActionState } from "@/lib/action-state";
 import {
+  createCategory,
+  deleteCategory,
+  parseCategoryTagsText,
+  updateCategory,
+  type CategoryInput,
+} from "@/lib/categories";
+import {
   createProduct,
   deleteProduct,
   parseSpecsText,
@@ -130,6 +137,56 @@ export async function deleteProductAction(_prev: ActionState, formData: FormData
     return { ok: true, message: "Product deleted.", stamp: Date.now() };
   } catch (error) {
     return { ok: false, error: errorMessage(error, "Could not delete the product.") };
+  }
+}
+
+function categoryInputFromForm(formData: FormData): CategoryInput {
+  return {
+    name: formString(formData, "name"),
+    slug: formString(formData, "slug"),
+    tagline: formString(formData, "tagline"),
+    description: formString(formData, "description"),
+    tags: parseCategoryTagsText(formString(formData, "tags")),
+    thumbnailUrl: formString(formData, "thumbnailUrl"),
+    iconUrl: formString(formData, "iconUrl"),
+    art: formString(formData, "art"),
+    sortOrder: formString(formData, "sortOrder"),
+    isActive: formBool(formData, "isActive"),
+  };
+}
+
+export async function saveCategoryAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await requireAdmin())) return { ok: false, error: "Admin access required." };
+  const id = formString(formData, "id");
+  const input = categoryInputFromForm(formData);
+
+  try {
+    const category = id ? await updateCategory(id, input) : await createCategory(input);
+    revalidatePath("/", "layout");
+    revalidatePath("/admin/categories");
+    redirect(`/admin/categories?saved=${encodeURIComponent(category.slug)}`);
+  } catch (error) {
+    if (error instanceof Error && error.message === "NEXT_REDIRECT") throw error;
+    const digest = (error as { digest?: string } | null)?.digest;
+    if (typeof digest === "string" && digest.startsWith("NEXT_REDIRECT")) throw error;
+    return { ok: false, error: errorMessage(error, "Could not save the category.") };
+  }
+}
+
+export async function deleteCategoryAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await requireAdmin())) return { ok: false, error: "Admin access required." };
+  const id = formString(formData, "id");
+  if (!id) return { ok: false, error: "Category not found." };
+  try {
+    await deleteCategory(id);
+    revalidatePath("/", "layout");
+    revalidatePath("/admin/categories");
+    redirect("/admin/categories?deleted=1");
+  } catch (error) {
+    if (error instanceof Error && error.message === "NEXT_REDIRECT") throw error;
+    const digest = (error as { digest?: string } | null)?.digest;
+    if (typeof digest === "string" && digest.startsWith("NEXT_REDIRECT")) throw error;
+    return { ok: false, error: errorMessage(error, "Could not delete the category.") };
   }
 }
 

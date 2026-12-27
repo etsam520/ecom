@@ -70,8 +70,7 @@ export default async function AdminDealersPage({ searchParams }: PageProps) {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="kicker">Admin console</span>
-          <h1 className="display mt-3 text-[clamp(26px,3vw,36px)]">Dealers</h1>
+          <h1 className="display text-[clamp(26px,3vw,36px)]">Dealers</h1>
           <p className="lead mt-2">
             {dealers.length} dealers · {activeCount} active · {primeCount} Prime ·{" "}
             {inactiveCount} inactive. Synced firmexpo.com dealers are refreshed by the dealer sync.
@@ -153,7 +152,7 @@ export default async function AdminDealersPage({ searchParams }: PageProps) {
       ) : (
         <div className="card mt-6 overflow-hidden">
           <div className="table-wrap">
-            <table className="data-table">
+            <table className="data-table min-w-[1140px]">
               <thead>
                 <tr>
                   <th>Dealer</th>
@@ -198,10 +197,10 @@ export default async function AdminDealersPage({ searchParams }: PageProps) {
                         </div>
                       </td>
                       <td className="text-xs">
-                        <p className="break-all text-ink">{dealer.email || "—"}</p>
-                        {dealer.phone && <p className="mt-0.5 text-ink-soft">{dealer.phone}</p>}
+                        <p className="whitespace-nowrap text-ink">{dealer.email || "—"}</p>
+                        {dealer.phone && <p className="mt-0.5 whitespace-nowrap text-ink-soft">{dealer.phone}</p>}
                         {dealer.user && dealer.user.email !== dealer.email && (
-                          <p className="mt-0.5 break-all text-ink-soft">
+                          <p className="mt-0.5 whitespace-nowrap text-ink-soft">
                             Login: {dealer.user.email}
                           </p>
                         )}
@@ -242,7 +241,7 @@ export default async function AdminDealersPage({ searchParams }: PageProps) {
                           )}
                         </div>
                       </td>
-                      <td className="text-xs">
+                      <td className="whitespace-nowrap text-xs">
                         <p>
                           <strong className="text-ink">{dealer._count.quotes}</strong> quotes
                         </p>

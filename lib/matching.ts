@@ -1,13 +1,7 @@
 import type { Dealer } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import {
-  CATALOG_CATEGORIES,
-  findCategory,
-  normalizeTerm,
-  singularize,
-  termTokens,
-  type CatalogCategory,
-} from "@/lib/catalog";
+import { normalizeTerm, singularize, termTokens } from "@/lib/catalog";
+import { listCategories, resolveCategory, type CategoryMatchInfo } from "@/lib/categories";
 import { parseStringList } from "@/lib/format";
 import { MAX_INQUIRY_DEALERS } from "@/lib/site";
 
@@ -85,6 +79,7 @@ function termsMatch(a: string, b: string): boolean {
 export function scoreDealerForProducts(
   dealer: Pick<Dealer, "categories" | "brands" | "name">,
   products: MatchProduct[],
+  categories: CategoryMatchInfo[] = [],
 ): { score: number; reasons: string[] } {
   const dealerCategories = parseStringList(dealer.categories);
   const dealerBrands = parseStringList(dealer.brands).map((brand) => brand.toLowerCase());
@@ -92,7 +87,7 @@ export function scoreDealerForProducts(
 
   for (const category of dealerCategories) {
     dealerTerms.push(category);
-    const canonical = findCategory(category);
+    const canonical = resolveCategory(category, categories);
     if (canonical) {
       dealerTerms.push(canonical.name, ...canonical.tags);
     }
@@ -102,7 +97,8 @@ export function scoreDealerForProducts(
   const reasons = new Set<string>();
 
   for (const product of products) {
-    const canonical = findCategory(product.categorySlug) ?? findCategory(product.category);
+    const canonical =
+      resolveCategory(product.categorySlug, categories) ?? resolveCategory(product.category, categories);
     const productCategoryTerms = [
       product.category,
       canonical?.name ?? "",
@@ -170,16 +166,17 @@ export function sortMatchedDealers(a: MatchedDealer, b: MatchedDealer): number {
 
 export async function matchDealersForInquiry(
   products: MatchProduct[],
-  options: { limit?: number } = {},
+  options: { limit?: number; categories?: CategoryMatchInfo[] } = {},
 ): Promise<MatchedDealer[]> {
   const limit = Math.max(1, Math.min(20, options.limit ?? MAX_INQUIRY_DEALERS));
-  const dealers = await prisma.dealer.findMany({
-    where: { isActive: true },
-  });
+  const [dealers, categories] = await Promise.all([
+    prisma.dealer.findMany({ where: { isActive: true } }),
+    options.categories ? Promise.resolve(options.categories) : listCategories(),
+  ]);
 
   const matched: MatchedDealer[] = [];
   for (const dealer of dealers) {
-    const { score, reasons } = scoreDealerForProducts(dealer, products);
+    const { score, reasons } = scoreDealerForProducts(dealer, products, categories);
     if (score > 0) matched.push({ dealer, score, reasons });
   }
 
@@ -191,7 +188,8 @@ export async function dealersForCategory(
   categoryName: string,
   options: { limit?: number } = {},
 ): Promise<MatchedDealer[]> {
-  const canonical = findCategory(categoryName);
+  const categories = await listCategories();
+  const canonical = resolveCategory(categoryName, categories);
   return matchDealersForInquiry(
     [
       {
@@ -202,7 +200,7 @@ export async function dealersForCategory(
         tags: canonical?.tags ?? [],
       },
     ],
-    { limit: options.limit ?? 12 },
+    { limit: options.limit ?? 12, categories },
   );
 }
 
@@ -291,11 +289,12 @@ function requirementTokens(value: string): Set<string> {
 function requirementCategoryProducts(
   text: string,
   tokens: Set<string>,
-  categorySlug?: string | null,
+  categorySlug: string | null | undefined,
+  categories: CategoryMatchInfo[],
 ): MatchProduct[] {
   const picked: MatchProduct[] = [];
   const seen = new Set<string>();
-  const add = (category: CatalogCategory) => {
+  const add = (category: CategoryMatchInfo) => {
     if (seen.has(category.slug)) return;
     seen.add(category.slug);
     picked.push({
@@ -307,12 +306,12 @@ function requirementCategoryProducts(
     });
   };
 
-  const explicit = findCategory(categorySlug);
+  const explicit = resolveCategory(categorySlug, categories);
   if (explicit) add(explicit);
   if (tokens.size === 0) return picked;
 
   const padded = ` ${normalizeTerm(text)} `;
-  for (const category of CATALOG_CATEGORIES) {
+  for (const category of categories) {
     if (seen.has(category.slug)) continue;
     const hit = [category.name, ...category.tags].some((phrase) => {
       const normalized = normalizeTerm(phrase);
@@ -392,8 +391,9 @@ export async function matchDealersForRequirement(
   const limit = Math.max(1, Math.min(20, options.limit ?? MAX_INQUIRY_DEALERS));
   const text = `${input.query ?? ""} ${input.description}`;
   const tokens = requirementTokens(text);
+  const categories = await listCategories();
   const matchProducts = [
-    ...requirementCategoryProducts(text, tokens, input.categorySlug),
+    ...requirementCategoryProducts(text, tokens, input.categorySlug, categories),
     ...(await requirementProductMatches(tokens)),
   ];
 
@@ -401,7 +401,7 @@ export async function matchDealersForRequirement(
   if (matchProducts.length > 0) {
     const matched: MatchedDealer[] = [];
     for (const dealer of dealers) {
-      const { score, reasons } = scoreDealerForProducts(dealer, matchProducts);
+      const { score, reasons } = scoreDealerForProducts(dealer, matchProducts, categories);
       if (score > 0) matched.push({ dealer, score, reasons });
     }
     if (matched.length > 0) {

@@ -64,6 +64,9 @@ Seeded credentials come from `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `DEMO_BUYER_PASSWO
 | `DEMO_BUYER_EMAIL` / `DEMO_BUYER_PASSWORD` / `DEMO_DEALER_PASSWORD` | for seed | Demo accounts                                                   |
 | `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASS` `SMTP_FROM` | no | When `SMTP_HOST` is set emails are delivered; otherwise every email is stored in `email_logs` |
 | `SYNC_SECRET`          | no       | Shared secret for `POST /api/sync/dealers` (external cron). Without it only an admin session may call it |
+| `AWS_ENDPOINT_URL_S3` `AWS_ACCESS_KEY_ID` `AWS_SECRET_ACCESS_KEY` `AWS_REGION` `S3_BUCKET` | for uploads | S3-compatible storage used by `POST /api/uploads` and `uploadImage()` (`lib/storage.ts`); objects are served from `<endpoint>/<bucket>/<key>` |
+| `S3_PUBLIC_URL_BASE`   | no       | Overrides the public URL prefix for uploaded files (CDN/custom domain)                   |
+| `S3_MAX_UPLOAD_MB`     | no       | Maximum image upload size in MB (default 5, max 50)                                      |
 
 ## How the marketplace works
 
@@ -87,8 +90,8 @@ Privacy rule: before an award, dealers only see the buyer's name, company and co
 | Auth        | `/login`, `/register` (buyer registration and dealer account claim)                              |
 | Buyer       | `/account` (dashboard, inquiries, notifications), `/inquiries/[id]` (quotes, messages, award, review) |
 | Dealer      | `/dealer`, `/dealer/rfqs`, `/dealer/rfqs/[id]`, `/dealer/profile`                                 |
-| Admin       | `/admin`, `/admin/dealers`, `/admin/products`, `/admin/products/new`, `/admin/products/[id]`, `/admin/inquiries`, `/admin/sync` |
-| API & SEO   | `GET /api/health`, `POST /api/sync/dealers`, `/robots.txt`, `/sitemap.xml`, `/og`, `/llms.txt`, `/manifest.webmanifest` |
+| Admin       | `/admin`, `/admin/dealers`, `/admin/products`, `/admin/products/new`, `/admin/products/[id]`, `/admin/categories`, `/admin/categories/new`, `/admin/categories/[id]`, `/admin/files`, `/admin/inquiries`, `/admin/sync` |
+| API & SEO   | `GET /api/health`, `POST /api/sync/dealers`, `POST /api/uploads`, `GET /api/files`, `DELETE /api/files`, `/robots.txt`, `/sitemap.xml`, `/og`, `/llms.txt`, `/manifest.webmanifest` |
 
 `middleware.ts` guards `/account`, `/inquiries`, `/dealer` and `/admin` by session cookie; pages themselves enforce roles again with `requireUser` / `requireRole`.
 
@@ -113,6 +116,27 @@ curl -X POST https://ecom.firmexpo.com/api/sync/dealers \
 
 The endpoint also accepts `Authorization: Bearer $SYNC_SECRET`, `?secret=`, or an authenticated admin session when no secret is set.
 
+## File library & uploads
+
+A standalone file uploader lives in the admin console at **`/admin/files`** (tab “Files”, or “File library” on the admin overview). Admins drag & drop or choose files to upload, then copy the public URL with one click from the card — paste that URL wherever a file is needed (product images, dealer logos, cover banners, emails, external pages). The library lists every object in the bucket (including files uploaded through the library, the image pickers and the dealer profile form), with search, folder/type filters, previews, Open and Delete (with confirmation).
+
+- **Allowed files** — images (JPG, PNG, WebP, GIF, AVIF; verified by file signature) and documents (PDF, ZIP, DOCX, XLSX, PPTX, CSV, TXT; magic-byte / extension checked). Up to 5 MB per file by default (`S3_MAX_UPLOAD_MB`, max 50). Documents are served as attachments; SVG and HTML are rejected.
+- **Library API** — `POST /api/uploads` (any signed-in user) accepts `multipart/form-data` with `file` and optional `folder` (`uploads` default; `products`, `dealers` and `categories` accept images only) and returns `{ "ok": true, "file": { "url", "key", "name", "contentType", "size", "kind", "format" } }` or `{ "ok": false, "error" }` with `400` / `401` / `413` / `503`. `GET /api/files` (admin) lists `{ "ok": true, "files": [...] }`. `DELETE /api/files?key=<key>` (admin) removes one object.
+- **Server helper** — `uploadFile()` / `uploadImage()`, `listStoredFiles()`, `deleteUploadedFile(key)` and `isFileStorageConfigured()` in `lib/storage.ts`.
+- **Image fields** — `components/ImageUploader.tsx` (preview, URL field, “Choose from library”, “Remove”) is embedded in the admin product form (`imageUrl`) and category form (`thumbnailUrl`, `iconUrl`). Admin fields have no separate upload button: **Choose from library** opens the file library in image-pick mode (only images listed; uploads from its upload box land in the field's folder such as `products/` or `categories/`) and clicking an image fills the URL field. Pasting an external URL still works, and a library file can also be dragged from the picker straight onto the field. The dealer portal profile form (`logoUrl`, `coverImageUrl` in `components/dealer/DealerProfileForm.tsx`) has no access to the admin-only file library, so it keeps a direct upload/replace button (files land in `dealers/`), alongside paste and drag-drop.
+- **Quick file picker (Ctrl+O)** — on any `/admin` page press **Ctrl+O** (⌘O on macOS) to open the file library in a dialog (`components/admin/FilePicker.tsx`, mounted by `components/admin/FilePickerProvider.tsx` in the admin layout): search box and file grid on the left, “Drag & upload” zone on the right (uploaded files land in `uploads/` and appear in the grid immediately). By default (Ctrl+O) clicking a file copies its public URL, and dragging a file card onto an image field (product image, category thumbnail/icon) fills it with that file — the dialog fades away while dragging so the field underneath is visible, non-image cards are rejected with a clear message on image-only fields, and releasing elsewhere cancels. When opened from a field's **Choose from library** button, the dialog is in pick mode: the header reads “Choose an image”, only images are listed, and clicking one fills the field and closes the dialog (uploads in that mode target the field's folder). `Esc` or the Close button dismisses the dialog. The drag payload uses the `application/x-firmexpo-file` MIME type (`lib/file-drag.ts`); library drags finish with a `firmexpo:file-picked` window event.
+- **Storage** — S3-compatible bucket configured through `AWS_ENDPOINT_URL_S3`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` and `S3_BUCKET` (`.env.example`). Objects are written to `<folder>/<year>/<month>/<random>-<slug>.<ext>` with immutable cache headers and publicly readable at `<endpoint>/<bucket>/<key>`; set `S3_PUBLIC_URL_BASE` to serve through a CDN.
+
+## Dynamic categories
+
+Categories are stored in the `categories` table (Prisma model `Category`) and managed in the admin console — they are no longer hardcoded. The 12 default categories (`CATALOG_CATEGORIES` in `lib/catalog.ts`) are seeded by `prisma/seed.ts` / `ensureDefaultCategories()` in `lib/categories.ts`.
+
+- **Admin CRUD** — **Categories** tab (`/admin/categories`) lists every category with its thumbnail, icon, order, product count and visibility. Create or edit at `/admin/categories/new` and `/admin/categories/[id]` (`components/admin/CategoryForm.tsx`): name, slug, tagline, description, keywords, thumbnail image link, icon link, fallback illustration style, display order and “Listed publicly”.
+- **Thumbnail & icon links** — both fields use `ImageUploader`; **Choose from library** opens the picker in image-pick mode, and uploads made there land in `categories/<year>/<month>/…` (image-only). The fields also accept a pasted `https://…` URL or site path (`/icons/…`). Thumbnails replace the SVG `CategoryArt` illustration on the homepage, category index and category header (`components/CategoryThumbnail.tsx`); icons appear beside the category name on cards, the category header, admin tables, product and dealer admin forms. When no thumbnail is set the chosen illustration style (`art`) is used as fallback.
+- **Visibility** — `isActive = false` hides a category from the homepage, `/categories`, product/dealer filter dropdowns, dealer profile options, `sitemap.xml` and `llms.txt`, while its `/categories/[slug]` page stays reachable so existing links and products do not break.
+- **Referential behaviour** — products store `category` + `categorySlug` denormalised. Renaming a category or changing its slug updates every product in it and rewrites the category name in every dealer profile's `categories` JSON list (in one transaction); historical inquiry line snapshots are left untouched. Deleting a category is blocked while products still reference it.
+- **Matching & filters** — `lib/products.ts`, `lib/matching.ts`, `lib/directory.ts` and `lib/inquiries.ts` resolve categories from the database (`resolveCategory()`); requirement parsing matches against all active categories and their keywords. Admin product forms receive the full category list (hidden categories are marked “(hidden)”).
+
 ## Notifications
 
 `lib/notify.ts` creates in-app `notifications` (per user or per dealer, shown in buyer `/account`, dealer `/dealer` and admin-synced panels) and records an `email_logs` row for every outgoing email. If `SMTP_HOST` is configured the email is sent through Nodemailer and marked `SENT`; otherwise it stays `LOGGED` so notification history is still auditable in `/admin/sync`.
@@ -122,8 +146,8 @@ The endpoint also accepts `Authorization: Bearer $SYNC_SECRET`, `?secret=`, or a
 - **Canonicals and social cards**: every public page sets `alternates.canonical`, `openGraph` and `twitter` (`summary_large_image`) through helpers in `lib/seo.ts`. Social images are rendered on demand by `GET /og` (`app/og/route.tsx`, 1200×630 PNG) from `kind`, `title` and `subtitle` query parameters, so products, dealers, categories and listings each get their own card.
 - **Structured data (JSON-LD)**: `Organization` + `WebSite` (with `SearchAction`) in the root layout; `Product` + `BreadcrumbList` on product pages; `Organization` (with `AggregateRating` once reviews exist) on dealer profiles; `WebPage`/`CollectionPage` + `ItemList` on the home page, catalog, category and dealer directory pages; `FAQPage` + `HowTo` on `/how-it-works`; `BreadcrumbList` wherever a visible breadcrumb is shown. No `Offer` is emitted because prices only exist inside dealer quotes.
 - **Indexing controls**: private areas (`/account`, `/inquiries`, `/basket`, `/dealer`, `/admin`, `/login`, `/register`) are `noindex` via page metadata and disallowed in `app/robots.ts`; internal search results (`?q=`) are `noindex, follow`; `q` and `sort` never appear in canonicals. `app/robots.ts` also lists explicit rules for major search and AI crawlers (Googlebot, Bingbot, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Applebot, CCBot, …) allowing public pages and blocking the private paths.
-- **Sitemap**: `app/sitemap.ts` lists static pages, all categories, published products and up to 500 active dealers with `lastModified` derived from product and dealer `updatedAt` timestamps.
-- **AI answer engines**: `GET /llms.txt` (`app/llms.txt/route.ts`) serves a Markdown brief following the llmstxt.org layout — summary, key facts (RFQ model, dealer matching, privacy rules), key pages, all categories, a sample of featured products, buyer and dealer steps, FAQs and notes for AI assistants. Steps and FAQs are shared with `/how-it-works` through `lib/content.ts`.
+- **Sitemap**: `app/sitemap.ts` lists static pages, all listed (active) categories, published products and up to 500 active dealers with `lastModified` derived from product and dealer `updatedAt` timestamps.
+- **AI answer engines**: `GET /llms.txt` (`app/llms.txt/route.ts`) serves a Markdown brief following the llmstxt.org layout — summary, key facts (RFQ model, dealer matching, privacy rules), key pages, all listed categories, a sample of featured products, buyer and dealer steps, FAQs and notes for AI assistants. Steps and FAQs are shared with `/how-it-works` through `lib/content.ts`.
 - **Web app manifest**: `app/manifest.ts` serves `/manifest.webmanifest` with the site name, theme colours and icons.
 - `NEXT_PUBLIC_SITE_URL` must be the production origin (`https://ecom.firmexpo.com`) so canonicals, Open Graph URLs, sitemap and JSON-LD use production absolute URLs.
 
@@ -133,7 +157,7 @@ The endpoint also accepts `Authorization: Bearer $SYNC_SECRET`, `?secret=`, or a
 app/
   actions/        server actions: auth, inquiry, dealer, admin
   admin/          admin console pages
-  api/            health and sync endpoints
+  api/            health, sync and uploads endpoints
   account/        buyer dashboard
   inquiries/      buyer inquiry detail (quotes, threads, award, review)
   dealer/         dealer portal (overview, RFQs, profile)
@@ -142,10 +166,16 @@ app/
   llms.txt/       Markdown brief for AI assistants
   layout.tsx globals.css robots.ts sitemap.ts manifest.ts not-found.tsx
 components/       shared UI, site header/footer, inquiry/, dealer/, admin/, JsonLd,
-                  RequirementForm (free-text requirement on empty product search)
-lib/              prisma client, auth, catalog, products, directory, dealers,
+                  RequirementForm (free-text requirement on empty product search),
+                  ImageUploader (field preview + URL input + “Choose from library”, direct upload
+                  fallback on the dealer portal), CategoryThumbnail,
+                  admin/FileLibrary (file library upload grid, copy URL, delete),
+                  admin/FilePicker(+Provider) (Ctrl+O quick library, image-pick mode),
+                  admin/CategoryForm (category CRUD with thumbnail/icon library picker)
+lib/              prisma client, auth, categories (DB category CRUD/resolve), catalog (defaults + art), products, directory, dealers,
                   matching, inquiries, sync, notify, format, site, action-state,
-                  content (how-it-works steps + FAQs), seo (metadata + JSON-LD helpers)
+                  content (how-it-works steps + FAQs), seo (metadata + JSON-LD helpers),
+                  storage (S3-compatible uploads), upload-rules (shared client/server rules)
 prisma/           schema.prisma and idempotent seed.ts
 scripts/          sync-dealers.ts, verify.ts
 public/           logo and static assets

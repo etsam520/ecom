@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { saveProductAction } from "@/app/actions/admin";
+import ImageUploader from "@/components/ImageUploader";
 import SubmitButton from "@/components/SubmitButton";
 import { IDLE_ACTION_STATE } from "@/lib/action-state";
-import { CATALOG_CATEGORIES } from "@/lib/catalog";
 
 export type ProductFormInitial = {
   id: string;
@@ -25,7 +25,19 @@ export type ProductFormInitial = {
   status: string;
 };
 
-export default function ProductForm({ initial }: { initial?: ProductFormInitial | null }) {
+export type ProductCategoryOption = {
+  slug: string;
+  name: string;
+  isActive: boolean;
+};
+
+export default function ProductForm({
+  initial,
+  categories,
+}: {
+  initial?: ProductFormInitial | null;
+  categories: ProductCategoryOption[];
+}) {
   const [state, formAction] = useActionState(saveProductAction, IDLE_ACTION_STATE);
   const isEdit = Boolean(initial);
 
@@ -67,14 +79,18 @@ export default function ProductForm({ initial }: { initial?: ProductFormInitial 
               className="select"
             >
               <option value="">Select a category…</option>
-              {CATALOG_CATEGORIES.map((category) => (
+              {categories.map((category) => (
                 <option key={category.slug} value={category.slug}>
                   {category.name}
+                  {category.isActive ? "" : " (hidden)"}
                 </option>
               ))}
             </select>
             <p className="mt-1 text-[11px] text-ink-soft">
-              The category decides which dealers are matched to buyer inquiries.
+              The category decides which dealers are matched to buyer inquiries.{" "}
+              <Link href="/admin/categories" className="font-semibold underline">
+                Manage categories
+              </Link>
             </p>
           </div>
           <div>
@@ -239,19 +255,20 @@ export default function ProductForm({ initial }: { initial?: ProductFormInitial 
               className="input"
             />
           </div>
-          <div>
-            <label className="label" htmlFor="product-image">
-              Image URL{" "}
-              <span className="font-normal normal-case tracking-normal">(optional)</span>
-            </label>
-            <input
+          <div className="sm:col-span-2 lg:col-span-4">
+            <ImageUploader
               id="product-image"
               name="imageUrl"
-              type="url"
-              maxLength={2048}
+              label={
+                <>
+                  Product image{" "}
+                  <span className="font-normal normal-case tracking-normal">(optional)</span>
+                </>
+              }
               defaultValue={initial?.imageUrl ?? ""}
-              placeholder="https://…"
-              className="input"
+              folder="products"
+              aspect="wide"
+              placeholder="Choose from the library or paste a URL (https://…)"
             />
           </div>
           <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-rule bg-paper px-3.5 py-2.5 text-sm text-ink sm:col-span-2 lg:col-span-4">

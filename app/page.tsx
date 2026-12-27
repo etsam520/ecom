@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CategoryArt from "@/components/CategoryArt";
+import CategoryThumbnail, { CategoryIcon } from "@/components/CategoryThumbnail";
 import DealerCard from "@/components/DealerCard";
 import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
@@ -235,7 +236,9 @@ export default async function HomePage() {
             <div className="max-w-xl">
               <span className="kicker">Shop by category</span>
               <h2 className="display mt-3 text-[clamp(26px,3vw,38px)]">
-                Twelve categories built for heavy industry
+                {facets.categories.length > 0
+                  ? `${facets.categories.length} ${facets.categories.length === 1 ? "category" : "categories"} built for heavy industry`
+                  : "Categories built for heavy industry"}
               </h2>
               <p className="lead mt-3">
                 From CNC spares and servo drives to structural steel and material handling — pick a
@@ -253,15 +256,18 @@ export default async function HomePage() {
                 href={`/categories/${category.slug}`}
                 className="card group flex flex-col overflow-hidden transition-shadow duration-200 hover:shadow-[0_18px_40px_-24px_rgba(23,34,46,0.35)]"
               >
-                <CategoryArt
-                  art={category.art}
+                <CategoryThumbnail
+                  category={category}
                   className="h-28 w-full transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <div className="flex flex-1 flex-col gap-1.5 p-4">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-[15px] font-semibold leading-snug text-ink group-hover:text-brand-deep">
-                      {category.name}
-                    </h3>
+                    <div className="flex items-center gap-2">
+                      <CategoryIcon category={category} size="sm" />
+                      <h3 className="text-[15px] font-semibold leading-snug text-ink group-hover:text-brand-deep">
+                        {category.name}
+                      </h3>
+                    </div>
                     <span className="badge badge-slate shrink-0">{category.count}</span>
                   </div>
                   <p className="text-xs leading-relaxed text-ink-soft">{category.tagline}</p>

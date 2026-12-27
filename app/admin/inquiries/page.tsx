@@ -77,8 +77,7 @@ export default async function AdminInquiriesPage({ searchParams }: PageProps) {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="kicker">Admin console</span>
-          <h1 className="display mt-3 text-[clamp(26px,3vw,36px)]">Inquiries</h1>
+          <h1 className="display text-[clamp(26px,3vw,36px)]">Inquiries</h1>
           <p className="lead mt-2">
             Every request for quotation sent through the marketplace, with the dealers notified and the
             quotes received.

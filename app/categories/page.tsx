@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import CategoryArt from "@/components/CategoryArt";
+import CategoryThumbnail, { CategoryIcon } from "@/components/CategoryThumbnail";
 import JsonLd from "@/components/JsonLd";
 import { getCatalogFacets } from "@/lib/products";
 import {
@@ -16,31 +16,34 @@ import { MAX_INQUIRY_DEALERS, site } from "@/lib/site";
 
 const DESCRIPTION =
   "Explore industrial sourcing categories on FirmExpo Ecom: CNC spares, automation, servo drives, PLCs, obsolete components, hydraulics, machinery, steel, handling, electrical, bearings and safety supplies.";
-const IMAGE = {
-  url: ogImageUrl({
-    kind: "page",
-    title: "Industrial sourcing categories",
-    subtitle: "12 categories · Products quoted by matching dealers",
-  }),
-  alt: `Industrial sourcing categories — ${site.name}`,
-};
-
-export const metadata: Metadata = {
-  title: "Categories",
-  description: DESCRIPTION,
-  alternates: { canonical: "/categories" },
-  openGraph: buildOpenGraph({
-    title: "Industrial sourcing categories",
+export async function generateMetadata(): Promise<Metadata> {
+  const facets = await getCatalogFacets();
+  const count = facets.categories.length;
+  const image = {
+    url: ogImageUrl({
+      kind: "page",
+      title: "Industrial sourcing categories",
+      subtitle: `${count} ${count === 1 ? "category" : "categories"} · Products quoted by matching dealers`,
+    }),
+    alt: `Industrial sourcing categories — ${site.name}`,
+  };
+  return {
+    title: "Categories",
     description: DESCRIPTION,
-    path: "/categories",
-    image: IMAGE,
-  }),
-  twitter: buildTwitter({
-    title: "Industrial sourcing categories",
-    description: DESCRIPTION,
-    image: IMAGE,
-  }),
-};
+    alternates: { canonical: "/categories" },
+    openGraph: buildOpenGraph({
+      title: "Industrial sourcing categories",
+      description: DESCRIPTION,
+      path: "/categories",
+      image,
+    }),
+    twitter: buildTwitter({
+      title: "Industrial sourcing categories",
+      description: DESCRIPTION,
+      image,
+    }),
+  };
+}
 
 export default async function CategoriesPage() {
   const facets = await getCatalogFacets();
@@ -93,15 +96,18 @@ export default async function CategoriesPage() {
             href={`/categories/${category.slug}`}
             className="card group flex flex-col overflow-hidden transition-shadow duration-200 hover:shadow-[0_18px_40px_-24px_rgba(23,34,46,0.35)]"
           >
-            <CategoryArt
-              art={category.art}
+            <CategoryThumbnail
+              category={category}
               className="h-36 w-full transition-transform duration-500 group-hover:scale-[1.03]"
             />
             <div className="flex flex-1 flex-col gap-2 p-5">
               <div className="flex items-start justify-between gap-3">
-                <h2 className="text-lg font-semibold leading-snug text-ink group-hover:text-brand-deep">
-                  {category.name}
-                </h2>
+                <div className="flex items-center gap-2">
+                  <CategoryIcon category={category} />
+                  <h2 className="text-lg font-semibold leading-snug text-ink group-hover:text-brand-deep">
+                    {category.name}
+                  </h2>
+                </div>
                 <span className="badge badge-slate shrink-0">
                   {category.count} {category.count === 1 ? "product" : "products"}
                 </span>

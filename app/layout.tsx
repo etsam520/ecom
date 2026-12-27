@@ -14,6 +14,7 @@ import JsonLd from "@/components/JsonLd";
 import { BasketProvider } from "@/components/providers/BasketProvider";
 import Footer from "@/components/site/Footer";
 import Header from "@/components/site/Header";
+import SiteChrome from "@/components/site/SiteChrome";
 import { getSessionUser, type SessionUser } from "@/lib/auth";
 import {
   INDEX_ROBOTS,
@@ -101,9 +102,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <JsonLd data={jsonLdGraph(organizationLd(), websiteLd())} />
         <BasketProvider>
           <div className="flex min-h-screen flex-col">
-            <Header user={user} />
-            <main className="flex-1">{children}</main>
-            <Footer />
+            <SiteChrome header={<Header user={user} />} footer={<Footer />}>
+              {children}
+            </SiteChrome>
             <BasketToast />
           </div>
         </BasketProvider>

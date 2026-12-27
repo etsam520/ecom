@@ -1,4 +1,5 @@
 import { CATALOG_CATEGORIES } from "@/lib/catalog";
+import { listActiveCategories } from "@/lib/categories";
 import { AUDIENCE_SUMMARY, BUYER_STEPS, DEALER_STEPS, FAQS } from "@/lib/content";
 import { prisma } from "@/lib/prisma";
 import { MAX_INQUIRY_DEALERS, site } from "@/lib/site";
@@ -20,12 +21,14 @@ type FeaturedProduct = {
 
 export async function GET() {
   const base = site.url.replace(/\/$/, "");
-  const [categories, buyerSteps, dealerSteps, faqs] = [
-    CATALOG_CATEGORIES,
-    BUYER_STEPS,
-    DEALER_STEPS,
-    FAQS,
-  ];
+  let categories: { name: string; slug: string; tagline: string; description: string }[] =
+    CATALOG_CATEGORIES;
+  try {
+    categories = await listActiveCategories();
+  } catch (error) {
+    console.error("llms.txt category lookup failed:", error);
+  }
+  const [buyerSteps, dealerSteps, faqs] = [BUYER_STEPS, DEALER_STEPS, FAQS];
 
   let productCount = 0;
   let dealerCount = 0;

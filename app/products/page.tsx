@@ -5,7 +5,8 @@ import Pagination from "@/components/Pagination";
 import ProductCard from "@/components/ProductCard";
 import RequirementForm from "@/components/RequirementForm";
 import { getSessionUser } from "@/lib/auth";
-import { COUNTRIES, findCategory } from "@/lib/catalog";
+import { findCategoryRecord } from "@/lib/categories";
+import { COUNTRIES } from "@/lib/catalog";
 import { truncate } from "@/lib/format";
 import { getCatalogFacets, listPublicProducts, type ProductListFilters } from "@/lib/products";
 import {
@@ -42,7 +43,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const sp = await searchParams;
   const q = first(sp.q).trim();
-  const category = findCategory(first(sp.category));
+  const category = await findCategoryRecord(first(sp.category));
   const brand = first(sp.brand).trim();
   const page = Math.max(1, Number(first(sp.page)) || 1);
 

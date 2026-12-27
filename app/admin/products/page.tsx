@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import CategoryArt from "@/components/CategoryArt";
+import CategoryThumbnail, { CategoryIcon } from "@/components/CategoryThumbnail";
 import Pagination from "@/components/Pagination";
 import StatusPill from "@/components/StatusPill";
 import DeleteProductButton from "@/components/admin/DeleteProductButton";
-import { CATALOG_CATEGORIES, categoryArt } from "@/lib/catalog";
+import { listCategories } from "@/lib/categories";
+import { categoryArt } from "@/lib/catalog";
 import { formatDate, formatNumber, parseStringList } from "@/lib/format";
 import { listAllProducts } from "@/lib/products";
 
@@ -27,7 +28,15 @@ export default async function AdminProductsPage({ searchParams }: PageProps) {
   const rawPage = typeof sp.page === "string" ? Number(sp.page) : 1;
   const page = Number.isInteger(rawPage) && rawPage > 0 ? rawPage : 1;
 
-  const products = await listAllProducts();
+  const [products, categories] = await Promise.all([listAllProducts(), listCategories()]);
+  const categoryBySlug = new Map(categories.map((category) => [category.slug, category]));
+  const categoryOptions =
+    categoryFilter && !categoryBySlug.has(categoryFilter)
+      ? [
+          ...categories,
+          { slug: categoryFilter, name: categoryFilter, isActive: false },
+        ]
+      : categories;
 
   const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
   const filtered = products.filter((product) => {
@@ -60,8 +69,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps) {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="kicker">Admin console</span>
-          <h1 className="display mt-3 text-[clamp(26px,3vw,36px)]">Products</h1>
+          <h1 className="display text-[clamp(26px,3vw,36px)]">Products</h1>
           <p className="lead mt-2">
             {products.length} products · {publishedCount} published · {draftCount} draft ·{" "}
             {featuredCount} featured.
@@ -106,9 +114,10 @@ export default async function AdminProductsPage({ searchParams }: PageProps) {
             className="select"
           >
             <option value="">All categories</option>
-            {CATALOG_CATEGORIES.map((category) => (
+            {categoryOptions.map((category) => (
               <option key={category.slug} value={category.slug}>
                 {category.name}
+                {"isActive" in category && !category.isActive ? " (hidden)" : ""}
               </option>
             ))}
           </select>
@@ -158,7 +167,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps) {
       ) : (
         <div className="card mt-6 overflow-hidden">
           <div className="table-wrap">
-            <table className="data-table">
+            <table className="data-table min-w-[1040px]">
               <thead>
                 <tr>
                   <th>Product</th>
@@ -171,12 +180,18 @@ export default async function AdminProductsPage({ searchParams }: PageProps) {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((product) => (
+                {rows.map((product) => {
+                  const categoryRecord = categoryBySlug.get(product.categorySlug);
+                  const categoryVisual = categoryRecord ?? {
+                    art: categoryArt(product.categorySlug),
+                    thumbnailUrl: "",
+                  };
+                  return (
                   <tr key={product.id}>
                     <td>
                       <div className="flex items-center gap-3">
-                        <CategoryArt
-                          art={categoryArt(product.categorySlug)}
+                        <CategoryThumbnail
+                          category={categoryVisual}
                           className="h-11 w-16 shrink-0 rounded-lg"
                         />
                         <div className="min-w-0">
@@ -195,7 +210,12 @@ export default async function AdminProductsPage({ searchParams }: PageProps) {
                         </div>
                       </div>
                     </td>
-                    <td className="text-xs">{product.category}</td>
+                    <td className="text-xs">
+                      <span className="inline-flex items-center gap-1.5">
+                        <CategoryIcon category={categoryVisual} size="sm" />
+                        {product.category}
+                      </span>
+                    </td>
                     <td>
                       <div className="flex flex-col items-start gap-1.5">
                         <StatusPill status={product.status} />
@@ -215,7 +235,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps) {
                       {formatDate(product.updatedAt)}
                     </td>
                     <td>
-                      <div className="flex flex-col items-stretch gap-1.5 sm:items-end">
+                      <div className="flex items-center justify-end gap-1 whitespace-nowrap">
                         <Link
                           href={`/admin/products/${product.id}`}
                           className="btn btn-outline btn-sm"
@@ -226,7 +246,8 @@ export default async function AdminProductsPage({ searchParams }: PageProps) {
                       </div>
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>

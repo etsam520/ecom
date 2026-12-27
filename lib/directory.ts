@@ -1,6 +1,6 @@
 import { parseStringList } from "@/lib/format";
 import { toPublicDealer, type PublicDealer } from "@/lib/dealers";
-import { findCategory } from "@/lib/catalog";
+import { listCategories, resolveCategory } from "@/lib/categories";
 import { scoreDealerForProducts } from "@/lib/matching";
 import { prisma } from "@/lib/prisma";
 import { ensureFreshDealerSync } from "@/lib/sync";
@@ -22,8 +22,11 @@ export type DealerDirectoryResult = {
 export async function listDirectoryDealers(
   filters: DealerDirectoryFilters = {},
 ): Promise<DealerDirectoryResult> {
-  const rows = await prisma.dealer.findMany({ where: { isActive: true } });
-  const category = findCategory(filters.category);
+  const [rows, categories] = await Promise.all([
+    prisma.dealer.findMany({ where: { isActive: true } }),
+    listCategories(),
+  ]);
+  const category = resolveCategory(filters.category, categories);
   const tokens = (filters.q ?? "")
     .trim()
     .toLowerCase()
@@ -40,7 +43,7 @@ export async function listDirectoryDealers(
           brand: "",
           tags: category.tags,
         },
-      ]).score;
+      ], categories).score;
       if (score <= 0) return false;
     }
     if (tokens.length === 0) return true;

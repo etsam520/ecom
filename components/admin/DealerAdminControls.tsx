@@ -33,8 +33,8 @@ export default function DealerAdminControls({
   const error = tierState.error ?? activeState.error;
 
   return (
-    <div className="flex flex-col items-stretch gap-1.5 sm:items-end">
-      <div className="flex flex-wrap gap-1.5 sm:justify-end">
+    <div className="flex flex-col items-end gap-1.5">
+      <div className="flex flex-nowrap items-center justify-end gap-1.5">
         <form action={tierFormAction}>
           <input type="hidden" name="dealerId" value={dealerId} />
           <input type="hidden" name="tier" value={nextTier} />

@@ -6,11 +6,8 @@ import DealerProfileForm, {
   type DealerProfileInitial,
 } from "@/components/dealer/DealerProfileForm";
 import { requireRole } from "@/lib/auth";
-import {
-  CATALOG_CATEGORIES,
-  SUPPLY_REGION_LABELS,
-  normalizeVisibility,
-} from "@/lib/catalog";
+import { listActiveCategories } from "@/lib/categories";
+import { SUPPLY_REGION_LABELS, normalizeVisibility } from "@/lib/catalog";
 import { formatDate, parseStringList } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 
@@ -63,7 +60,8 @@ export default async function DealerProfilePage() {
     visibility,
   };
 
-  const categoryOptions = CATALOG_CATEGORIES.map((category) => ({
+  const activeCategories = await listActiveCategories();
+  const categoryOptions = activeCategories.map((category) => ({
     value: category.name,
     label: category.name,
   }));

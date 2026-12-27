@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
 import Stars from "@/components/Stars";
 import StatusPill from "@/components/StatusPill";
-import { findCategory } from "@/lib/catalog";
+import { listCategories, resolveCategory } from "@/lib/categories";
 import { dealerCountry, supplyRegionLabel } from "@/lib/dealers";
 import { getPublicDealerById } from "@/lib/directory";
 import { formatDate, truncate } from "@/lib/format";
@@ -60,8 +60,9 @@ export default async function DealerDetailPage({ params }: { params: Params }) {
   if (!found) notFound();
   const { dealer, raw } = found;
 
+  const allCategories = await listCategories();
   const canonicalCategories = raw.categories
-    .map((name) => findCategory(name))
+    .map((name) => resolveCategory(name, allCategories))
     .filter((category): category is NonNullable<typeof category> => Boolean(category));
   const categorySlugs = [...new Set(canonicalCategories.map((category) => category.slug))];
 
@@ -233,7 +234,7 @@ export default async function DealerDetailPage({ params }: { params: Params }) {
                 <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink-soft">Categories supplied</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {dealer.categories.map((categoryName) => {
-                    const canonical = findCategory(categoryName);
+                    const canonical = resolveCategory(categoryName, allCategories);
                     return canonical ? (
                       <Link
                         key={categoryName}

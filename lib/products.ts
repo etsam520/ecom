@@ -1,11 +1,7 @@
 import type { Prisma, Product, ProductStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import {
-  CATALOG_CATEGORIES,
-  CATEGORY_BY_SLUG,
-  findCategory,
-  type ArtKey,
-} from "@/lib/catalog";
+import type { ArtKey } from "@/lib/catalog";
+import { findCategoryRecord, listActiveCategories } from "@/lib/categories";
 import { parseJsonObject, parseStringList } from "@/lib/format";
 
 export class ProductError extends Error {
@@ -62,7 +58,7 @@ export type ProductListFilters = {
 
 export async function listPublicProducts(filters: ProductListFilters = {}) {
   const pageSize = Math.max(1, Math.min(48, filters.pageSize ?? PRODUCT_PAGE_SIZE));
-  const category = findCategory(filters.category);
+  const category = await findCategoryRecord(filters.category);
   const where: Prisma.ProductWhereInput = {
     status: "PUBLISHED",
     ...(category ? { categorySlug: category.slug } : {}),
@@ -141,6 +137,8 @@ export type CatalogFacets = {
     tagline: string;
     description: string;
     art: ArtKey;
+    thumbnailUrl: string;
+    iconUrl: string;
     count: number;
     displayOrder: number;
   }[];
@@ -150,10 +148,13 @@ export type CatalogFacets = {
 };
 
 export async function getCatalogFacets(): Promise<CatalogFacets> {
-  const products = await prisma.product.findMany({
-    where: { status: "PUBLISHED" },
-    select: { categorySlug: true, brand: true },
-  });
+  const [products, activeCategories] = await Promise.all([
+    prisma.product.findMany({
+      where: { status: "PUBLISHED" },
+      select: { categorySlug: true, brand: true },
+    }),
+    listActiveCategories(),
+  ]);
 
   const categoryCounts = new Map<string, number>();
   const brandCounts = new Map<string, number>();
@@ -165,14 +166,16 @@ export async function getCatalogFacets(): Promise<CatalogFacets> {
     }
   }
 
-  const categories = CATALOG_CATEGORIES.map((category, index) => ({
+  const categories = activeCategories.map((category) => ({
     slug: category.slug,
     name: category.name,
     tagline: category.tagline,
     description: category.description,
     art: category.art,
+    thumbnailUrl: category.thumbnailUrl,
+    iconUrl: category.iconUrl,
     count: categoryCounts.get(category.slug) ?? 0,
-    displayOrder: index,
+    displayOrder: category.sortOrder,
   }));
 
   const brands = [...brandCounts.entries()]
@@ -198,12 +201,12 @@ export async function getProductById(id: string): Promise<Product | null> {
   return prisma.product.findUnique({ where: { id } });
 }
 
-function normalizeProductInput(input: ProductInput) {
+async function normalizeProductInput(input: ProductInput) {
   const name = (input.name ?? "").trim();
   if (!name) throw new ProductError("Product name is required.");
   if (name.length > 200) throw new ProductError("Product name must be 200 characters or fewer.");
 
-  const category = findCategory(input.categorySlug);
+  const category = await findCategoryRecord(input.categorySlug);
   if (!category) throw new ProductError("Choose a valid category.");
 
   const description = (input.description ?? "").trim();
@@ -266,7 +269,7 @@ async function generateUniqueSlug(base: string, excludeId?: string): Promise<str
 }
 
 export async function createProduct(input: ProductInput): Promise<Product> {
-  const data = normalizeProductInput(input);
+  const data = await normalizeProductInput(input);
   const slug = input.slug?.trim() ? await generateUniqueSlug(input.slug) : await generateUniqueSlug(data.name);
   return prisma.product.create({
     data: {
@@ -281,7 +284,7 @@ export async function createProduct(input: ProductInput): Promise<Product> {
 export async function updateProduct(id: string, input: ProductInput): Promise<Product> {
   const existing = await prisma.product.findUnique({ where: { id } });
   if (!existing) throw new ProductError("Product not found.");
-  const data = normalizeProductInput(input);
+  const data = await normalizeProductInput(input);
   const slug = input.slug?.trim()
     ? await generateUniqueSlug(input.slug, id)
     : existing.slug;
@@ -333,6 +336,3 @@ export function parseTagsText(text: string): string[] {
   ];
 }
 
-export function categoryName(slug: string): string {
-  return CATEGORY_BY_SLUG[slug]?.name ?? slug;
-}

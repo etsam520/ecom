@@ -5,22 +5,26 @@ import { useRouter } from "next/navigation";
 import { useActionState, useEffect } from "react";
 import { createInquiryAction } from "@/app/actions/inquiry";
 import CategoryArt from "@/components/CategoryArt";
+import CategoryThumbnail from "@/components/CategoryThumbnail";
 import { useBasket } from "@/components/providers/BasketProvider";
 import SubmitButton from "@/components/SubmitButton";
 import { IDLE_ACTION_STATE } from "@/lib/action-state";
-import { categoryArt } from "@/lib/catalog";
+import { categoryArt, type ArtKey } from "@/lib/catalog";
 import { formatNumber } from "@/lib/format";
 
 type BasketUser = { name: string; role: string; company: string } | null;
+type BasketCategoryMedia = { art: ArtKey; thumbnailUrl: string; iconUrl?: string };
 
 export default function BasketCheckout({
   user,
   countries,
   defaultCountry,
+  categoryMedia,
 }: {
   user: BasketUser;
   countries: string[];
   defaultCountry: string;
+  categoryMedia: Record<string, BasketCategoryMedia>;
 }) {
   const router = useRouter();
   const { items, ready, count, remove, setQuantity, clear } = useBasket();
@@ -79,7 +83,12 @@ export default function BasketCheckout({
           {items.map((item) => (
             <li key={item.productId} className="card flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
               <Link href={item.slug ? `/products/${item.slug}` : "/products"} className="shrink-0">
-                <CategoryArt art={categoryArt(item.categorySlug)} className="h-24 w-full rounded-xl sm:w-36" />
+                <CategoryThumbnail
+                  category={
+                    categoryMedia[item.categorySlug] ?? { art: categoryArt(item.categorySlug), thumbnailUrl: "" }
+                  }
+                  className="h-24 w-full rounded-xl sm:w-36"
+                />
               </Link>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">

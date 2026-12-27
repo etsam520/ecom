@@ -42,8 +42,7 @@ export default async function AdminSyncPage() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="kicker">Admin console</span>
-          <h1 className="display mt-3 text-[clamp(26px,3vw,36px)]">Dealer sync</h1>
+          <h1 className="display text-[clamp(26px,3vw,36px)]">Dealer sync</h1>
           <p className="lead mt-2">
             Mirror the dealer directory from firmexpo.com into the marketplace and watch the sync and
             notification history.
@@ -90,7 +89,7 @@ export default async function AdminSyncPage() {
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <section className="flex flex-col gap-8">
+        <section className="flex min-w-0 flex-col gap-8">
           <div className="card card-pad">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-lg font-semibold text-ink">Run a sync now</h2>
@@ -111,124 +110,9 @@ export default async function AdminSyncPage() {
               </p>
             )}
           </div>
-
-          <div>
-            <h2 className="text-xl font-semibold text-ink">Sync history</h2>
-            {syncLogs.length === 0 ? (
-              <div className="card mt-4 px-6 py-10 text-center text-sm text-ink-soft">
-                No sync runs recorded yet. Use &ldquo;Run dealer sync now&rdquo; above to start the first one.
-              </div>
-            ) : (
-              <div className="card mt-4 overflow-hidden">
-                <div className="table-wrap">
-                  <table className="data-table">
-                    <thead>
-                      <tr>
-                        <th>Started</th>
-                        <th>Status</th>
-                        <th>Trigger</th>
-                        <th className="text-right">Total</th>
-                        <th className="text-right">Created</th>
-                        <th className="text-right">Updated</th>
-                        <th className="text-right">Deactivated</th>
-                        <th className="text-right">Skipped</th>
-                        <th>Took</th>
-                        <th>Message</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {syncLogs.map((log) => (
-                        <tr key={log.id}>
-                          <td className="whitespace-nowrap text-xs">
-                            {formatDate(log.startedAt)}
-                            <span className="block text-ink-soft">{formatRelative(log.startedAt)}</span>
-                          </td>
-                          <td>
-                            <StatusPill status={log.status} />
-                          </td>
-                          <td className="text-xs">
-                            <span className="badge badge-slate normal-case tracking-normal">
-                              {log.triggeredBy}
-                            </span>
-                          </td>
-                          <td className="text-right text-xs">{log.total}</td>
-                          <td className="text-right text-xs font-semibold text-ink">{log.created}</td>
-                          <td className="text-right text-xs font-semibold text-ink">{log.updated}</td>
-                          <td className="text-right text-xs">{log.deactivated}</td>
-                          <td className="text-right text-xs">{log.skipped}</td>
-                          <td className="whitespace-nowrap text-xs text-ink-soft">
-                            {durationMs(log.startedAt, log.finishedAt)}
-                          </td>
-                          <td className="max-w-[280px] text-xs text-ink-soft">{log.message}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-xl font-semibold text-ink">Notification email log</h2>
-              <span className="text-xs text-ink-soft">Latest {emailLogs.length} of {emailCount}</span>
-            </div>
-            {emailLogs.length === 0 ? (
-              <div className="card mt-4 px-6 py-10 text-center text-sm text-ink-soft">
-                No notification emails have been recorded yet.
-              </div>
-            ) : (
-              <div className="card mt-4 overflow-hidden">
-                <div className="table-wrap">
-                  <table className="data-table">
-                    <thead>
-                      <tr>
-                        <th>When</th>
-                        <th>To</th>
-                        <th>Subject</th>
-                        <th>Kind</th>
-                        <th>Status</th>
-                        <th>Detail</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {emailLogs.map((log) => (
-                        <tr key={log.id}>
-                          <td className="whitespace-nowrap text-xs">
-                            {formatDateTime(log.createdAt)}
-                          </td>
-                          <td className="text-xs">
-                            {log.toName || "—"}
-                            <span className="block break-all text-ink-soft">{log.toEmail}</span>
-                          </td>
-                          <td className="max-w-[260px] text-xs text-ink">{log.subject}</td>
-                          <td className="text-xs">
-                            <span className="badge badge-slate normal-case tracking-normal text-[10.5px]">
-                              {log.kind}
-                            </span>
-                          </td>
-                          <td>
-                            <StatusPill status={log.status} />
-                          </td>
-                          <td className="max-w-[220px] text-xs text-ink-soft">
-                            {log.status === "SENT"
-                              ? log.sentAt
-                                ? `Sent ${formatRelative(log.sentAt)}`
-                                : "Sent"
-                              : log.error || "Stored only — SMTP not configured"}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-          </div>
         </section>
 
-        <aside className="flex flex-col gap-5">
+        <aside className="flex min-w-0 flex-col gap-5">
           <div className="card card-pad">
             <h2 className="text-lg font-semibold text-ink">How syncing works</h2>
             <ul className="mt-3 flex list-disc flex-col gap-2 pl-4 text-[13px] leading-relaxed text-ink-soft">
@@ -298,6 +182,124 @@ export default async function AdminSyncPage() {
             </p>
           </div>
         </aside>
+      </div>
+
+      <div className="mt-8 flex flex-col gap-8">
+
+        <div>
+          <h2 className="text-xl font-semibold text-ink">Sync history</h2>
+          {syncLogs.length === 0 ? (
+            <div className="card mt-4 px-6 py-10 text-center text-sm text-ink-soft">
+              No sync runs recorded yet. Use &ldquo;Run dealer sync now&rdquo; above to start the first one.
+            </div>
+          ) : (
+            <div className="card mt-4 overflow-hidden">
+              <div className="table-wrap">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Started</th>
+                      <th>Status</th>
+                      <th>Trigger</th>
+                      <th className="text-right">Total</th>
+                      <th className="text-right">Created</th>
+                      <th className="text-right">Updated</th>
+                      <th className="text-right">Deactivated</th>
+                      <th className="text-right">Skipped</th>
+                      <th>Took</th>
+                      <th>Message</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {syncLogs.map((log) => (
+                      <tr key={log.id}>
+                        <td className="whitespace-nowrap text-xs">
+                          {formatDate(log.startedAt)}
+                          <span className="block text-ink-soft">{formatRelative(log.startedAt)}</span>
+                        </td>
+                        <td>
+                          <StatusPill status={log.status} />
+                        </td>
+                        <td className="text-xs">
+                          <span className="badge badge-slate normal-case tracking-normal">
+                            {log.triggeredBy}
+                          </span>
+                        </td>
+                        <td className="text-right text-xs">{log.total}</td>
+                        <td className="text-right text-xs font-semibold text-ink">{log.created}</td>
+                        <td className="text-right text-xs font-semibold text-ink">{log.updated}</td>
+                        <td className="text-right text-xs">{log.deactivated}</td>
+                        <td className="text-right text-xs">{log.skipped}</td>
+                        <td className="whitespace-nowrap text-xs text-ink-soft">
+                          {durationMs(log.startedAt, log.finishedAt)}
+                        </td>
+                        <td className="max-w-[120px] text-xs text-ink-soft xl:max-w-[280px]">{log.message}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl font-semibold text-ink">Notification email log</h2>
+            <span className="text-xs text-ink-soft">Latest {emailLogs.length} of {emailCount}</span>
+          </div>
+          {emailLogs.length === 0 ? (
+            <div className="card mt-4 px-6 py-10 text-center text-sm text-ink-soft">
+              No notification emails have been recorded yet.
+            </div>
+          ) : (
+            <div className="card mt-4 overflow-hidden">
+              <div className="table-wrap">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>When</th>
+                      <th>To</th>
+                      <th>Subject</th>
+                      <th>Kind</th>
+                      <th>Status</th>
+                      <th>Detail</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {emailLogs.map((log) => (
+                      <tr key={log.id}>
+                        <td className="whitespace-nowrap text-xs">
+                          {formatDateTime(log.createdAt)}
+                        </td>
+                        <td className="text-xs">
+                          {log.toName || "—"}
+                          <span className="block break-all text-ink-soft">{log.toEmail}</span>
+                        </td>
+                        <td className="max-w-[260px] text-xs text-ink">{log.subject}</td>
+                        <td className="text-xs">
+                          <span className="badge badge-slate normal-case tracking-normal text-[10.5px]">
+                            {log.kind}
+                          </span>
+                        </td>
+                        <td>
+                          <StatusPill status={log.status} />
+                        </td>
+                        <td className="max-w-[220px] text-xs text-ink-soft">
+                          {log.status === "SENT"
+                            ? log.sentAt
+                              ? `Sent ${formatRelative(log.sentAt)}`
+                              : "Sent"
+                            : log.error || "Stored only — SMTP not configured"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

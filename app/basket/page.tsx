@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BasketCheckout from "@/app/basket/BasketCheckout";
 import { getSessionUser } from "@/lib/auth";
+import { listCategories } from "@/lib/categories";
 import { COUNTRIES } from "@/lib/catalog";
 import { NOINDEX_ROBOTS } from "@/lib/seo";
 
@@ -12,7 +13,13 @@ export const metadata: Metadata = {
 };
 
 export default async function BasketPage() {
-  const user = await getSessionUser();
+  const [user, categories] = await Promise.all([getSessionUser(), listCategories()]);
+  const categoryMedia = Object.fromEntries(
+    categories.map((category) => [
+      category.slug,
+      { art: category.art, thumbnailUrl: category.thumbnailUrl, iconUrl: category.iconUrl },
+    ]),
+  );
   const defaultCountry =
     user && (COUNTRIES as readonly string[]).includes(user.country) ? user.country : "";
 
@@ -40,6 +47,7 @@ export default async function BasketPage() {
         }
         countries={[...COUNTRIES]}
         defaultCountry={defaultCountry}
+        categoryMedia={categoryMedia}
       />
     </div>
   );

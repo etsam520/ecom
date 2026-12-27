@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { CATALOG_CATEGORIES } from "@/lib/catalog";
+import { listActiveCategories } from "@/lib/categories";
 import { prisma } from "@/lib/prisma";
 import { site } from "@/lib/site";
 
@@ -21,9 +21,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const productEntries: MetadataRoute.Sitemap = [];
   const dealerEntries: MetadataRoute.Sitemap = [];
+  let categoryRows: { slug: string; updatedAt: Date }[] = [];
 
   try {
-    const [products, dealers] = await Promise.all([
+    const [products, dealers, activeCategories] = await Promise.all([
       prisma.product.findMany({
         where: { status: "PUBLISHED" },
         select: { slug: true, categorySlug: true, updatedAt: true },
@@ -35,7 +36,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         orderBy: { updatedAt: "desc" },
         take: 500,
       }),
+      listActiveCategories(),
     ]);
+    categoryRows = activeCategories;
+    for (const category of activeCategories) bump(category.updatedAt);
 
     for (const product of products) {
       bump(product.updatedAt);
@@ -71,9 +75,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/how-it-works`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
   ];
 
-  const categoryEntries: MetadataRoute.Sitemap = CATALOG_CATEGORIES.map((category) => ({
+  const categoryEntries: MetadataRoute.Sitemap = categoryRows.map((category) => ({
     url: `${base}/categories/${category.slug}`,
-    lastModified: categoryUpdates.get(category.slug) ?? contentUpdate,
+    lastModified: [category.updatedAt, categoryUpdates.get(category.slug)]
+      .filter((date): date is Date => Boolean(date))
+      .sort((a, b) => b.getTime() - a.getTime())[0] ?? contentUpdate,
     changeFrequency: "weekly",
     priority: 0.7,
   }));

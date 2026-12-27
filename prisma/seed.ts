@@ -8,6 +8,8 @@ import {
   DEMO_PRODUCTS,
   DEMO_REVIEWS,
 } from "../lib/demo-data";
+import { CATALOG_CATEGORIES } from "../lib/catalog";
+import { ensureDefaultCategories } from "../lib/categories";
 import { createProduct, updateProduct } from "../lib/products";
 import { syncDealers } from "../lib/sync";
 
@@ -238,9 +240,15 @@ async function seedDemoDealerLogin(dealerIdByKey: Map<string, string>) {
   console.log(`• Demo dealer login ready: ${user.email} / ${password} (${dealer.name})`);
 }
 
+async function seedCategories() {
+  const created = await ensureDefaultCategories();
+  console.log(`• Categories: ${created} added (${CATALOG_CATEGORIES.length} default categories)`);
+}
+
 async function main() {
   console.log("Seeding FirmExpo Ecom database...");
   await seedAdmin();
+  await seedCategories();
   await seedProducts();
 
   if (process.env.SEED_DEMO_DATA !== "false") {

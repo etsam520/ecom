@@ -6,7 +6,7 @@ import DealerCard from "@/components/DealerCard";
 import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
 import ProductMedia from "@/components/ProductMedia";
-import { findCategory } from "@/lib/catalog";
+import { findCategoryRecord } from "@/lib/categories";
 import { toPublicDealer } from "@/lib/dealers";
 import { formatNumber, truncate } from "@/lib/format";
 import { dealersForCategory } from "@/lib/matching";
@@ -61,7 +61,7 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
   const product = await getProductBySlug(slug);
   if (!product || product.status !== "PUBLISHED") notFound();
 
-  const category = findCategory(product.categorySlug);
+  const category = await findCategoryRecord(product.categorySlug);
   const [related, matchedDealers] = await Promise.all([
     getRelatedProducts(product.categorySlug, product.id, 4),
     dealersForCategory(product.categorySlug, { limit: 6 }),

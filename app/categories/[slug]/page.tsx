@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import CategoryArt from "@/components/CategoryArt";
+import CategoryThumbnail, { CategoryIcon } from "@/components/CategoryThumbnail";
 import DealerCard from "@/components/DealerCard";
 import JsonLd from "@/components/JsonLd";
 import Pagination from "@/components/Pagination";
 import ProductCard from "@/components/ProductCard";
-import { findCategory } from "@/lib/catalog";
+import { findCategoryRecord } from "@/lib/categories";
 import { toPublicDealer } from "@/lib/dealers";
 import { dealersForCategory } from "@/lib/matching";
 import { listPublicProducts } from "@/lib/products";
@@ -44,7 +44,7 @@ export async function generateMetadata({
   searchParams: SearchParams;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const category = findCategory(slug);
+  const category = await findCategoryRecord(slug);
   if (!category) return { title: "Category not found", robots: NOINDEX_ROBOTS };
   const page = pageFromSearch(await searchParams);
   const path = categoryPath(category.slug, page);
@@ -70,7 +70,7 @@ export default async function CategoryDetailPage({
   searchParams: SearchParams;
 }) {
   const { slug } = await params;
-  const category = findCategory(slug);
+  const category = await findCategoryRecord(slug);
   if (!category) notFound();
 
   const page = pageFromSearch(await searchParams);
@@ -128,7 +128,10 @@ export default async function CategoryDetailPage({
               <span className="text-white/90">{category.name}</span>
             </nav>
             <span className="kicker mt-4 !text-brand-soft">{category.tagline}</span>
-            <h1 className="display mt-3 text-[clamp(28px,3.8vw,46px)] !text-white">{category.name}</h1>
+            <div className="mt-3 flex items-center gap-3">
+              <CategoryIcon category={category} size="lg" />
+              <h1 className="display text-[clamp(28px,3.8vw,46px)] !text-white">{category.name}</h1>
+            </div>
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/75">{category.description}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link href={`/products?category=${category.slug}`} className="btn btn-primary">
@@ -154,7 +157,11 @@ export default async function CategoryDetailPage({
               </span>
             </div>
           </div>
-          <CategoryArt art={category.art} className="hidden h-56 rounded-2xl border border-white/10 shadow-2xl lg:block" />
+          <CategoryThumbnail
+            category={category}
+            className="hidden h-56 w-full rounded-2xl border border-white/10 shadow-2xl lg:block"
+            eager
+          />
         </div>
       </section>
 

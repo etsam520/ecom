@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import StatusPill from "@/components/StatusPill";
 import DeleteProductButton from "@/components/admin/DeleteProductButton";
 import ProductForm, { type ProductFormInitial } from "@/components/admin/ProductForm";
+import { listCategories } from "@/lib/categories";
 import { formatDateTime } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import { getProductById, productTags, specsToText } from "@/lib/products";
@@ -21,9 +22,10 @@ export default async function EditProductPage({ params }: PageProps) {
   const product = await getProductById(id);
   if (!product) notFound();
 
-  const inquiryItemCount = await prisma.inquiryItem.count({
-    where: { productId: product.id },
-  });
+  const [inquiryItemCount, categories] = await Promise.all([
+    prisma.inquiryItem.count({ where: { productId: product.id } }),
+    listCategories(),
+  ]);
 
   const initial: ProductFormInitial = {
     id: product.id,
@@ -81,7 +83,10 @@ export default async function EditProductPage({ params }: PageProps) {
       </div>
 
       <div className="mt-8">
-        <ProductForm initial={initial} />
+        <ProductForm
+          initial={initial}
+          categories={categories.map(({ slug, name, isActive }) => ({ slug, name, isActive }))}
+        />
       </div>
 
       <section className="card mt-10 border-[#f2c4bf] p-5">

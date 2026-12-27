@@ -4,8 +4,8 @@ import { prisma } from "@/lib/prisma";
 import {
   CURRENCIES,
   QUOTE_CONDITIONS,
-  findCategory,
 } from "@/lib/catalog";
+import { findCategoryRecord } from "@/lib/categories";
 import { formatCurrency, formatDate, parseStringList, truncate } from "@/lib/format";
 import {
   matchDealersForInquiry,
@@ -368,7 +368,7 @@ export async function createRequirementInquiry(
     throw new InquiryError("The required-by date cannot be in the past.");
   }
 
-  const category = findCategory(input.categorySlug);
+  const category = await findCategoryRecord(input.categorySlug);
   const matched = await matchDealersForRequirement({
     description,
     categorySlug: category?.slug ?? null,
@@ -1286,5 +1286,5 @@ export async function getDealerRfqList(dealerId: string) {
 }
 
 export async function getCategoryLabelForInquiryItem(categorySlug: string): Promise<string> {
-  return findCategory(categorySlug)?.name ?? categorySlug;
+  return (await findCategoryRecord(categorySlug))?.name ?? categorySlug;
 }

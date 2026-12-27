@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { updateDealerProfileAction } from "@/app/actions/dealer";
+import ImageUploader from "@/components/ImageUploader";
 import SubmitButton from "@/components/SubmitButton";
 import { IDLE_ACTION_STATE } from "@/lib/action-state";
 import { DEALER_VISIBILITY_FIELDS } from "@/lib/catalog";
@@ -346,38 +347,28 @@ export default function DealerProfileForm({
       <section className="card card-pad">
         <h2 className="text-lg font-semibold text-ink">Logo & cover image</h2>
         <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">
-          Paste public image URLs (https://…) or leave blank — we generate branded artwork from your
-          initials automatically.
+          Upload an image or paste a public image URL (https://…). Leave both blank and we generate
+          branded artwork from your initials automatically.
         </p>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <div>
-            <label className="label" htmlFor="profile-logoUrl">
-              Logo URL
-            </label>
-            <input
-              id="profile-logoUrl"
-              name="logoUrl"
-              type="url"
-              maxLength={2048}
-              defaultValue={initial.logoUrl}
-              placeholder="https://…/logo.png"
-              className="input"
-            />
-          </div>
-          <div>
-            <label className="label" htmlFor="profile-coverImageUrl">
-              Cover image URL
-            </label>
-            <input
-              id="profile-coverImageUrl"
-              name="coverImageUrl"
-              type="url"
-              maxLength={2048}
-              defaultValue={initial.coverImageUrl}
-              placeholder="https://…/banner.jpg"
-              className="input"
-            />
-          </div>
+        <div className="mt-4 grid gap-5 lg:grid-cols-2">
+          <ImageUploader
+            id="profile-logoUrl"
+            name="logoUrl"
+            label="Logo"
+            defaultValue={initial.logoUrl}
+            folder="dealers"
+            aspect="square"
+            placeholder="Upload a logo or paste a URL (https://…)"
+          />
+          <ImageUploader
+            id="profile-coverImageUrl"
+            name="coverImageUrl"
+            label="Cover image"
+            defaultValue={initial.coverImageUrl}
+            folder="dealers"
+            aspect="wide"
+            placeholder="Upload a banner or paste a URL (https://…)"
+          />
         </div>
       </section>
 

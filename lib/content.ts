@@ -13,7 +13,7 @@ export type ContentFaq = {
 export const BUYER_STEPS: ContentStep[] = [
   {
     title: "Build your inquiry list",
-    body: "Browse the 12 industrial categories and add every product you need, with the quantity you want quoted. Your list is kept on your device until you send it. If a search comes up empty, describe your requirement on the results page and matching dealers can still quote it.",
+    body: "Browse the industrial categories and add every product you need, with the quantity you want quoted. Your list is kept on your device until you send it. If a search comes up empty, describe your requirement on the results page and matching dealers can still quote it.",
   },
   {
     title: "Describe delivery & requirements",

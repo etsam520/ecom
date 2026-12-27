@@ -1,3 +1,41 @@
+export const ART_KEYS = [
+  "cnc",
+  "automation",
+  "servo",
+  "plc",
+  "obsolete",
+  "hydraulics",
+  "machinery",
+  "steel",
+  "handling",
+  "electrical",
+  "bearings",
+  "safety",
+] as const;
+
+export type ArtKey = (typeof ART_KEYS)[number];
+
+export const ART_LABELS: Record<ArtKey, string> = {
+  cnc: "CNC machine",
+  automation: "Robot arm",
+  servo: "Servo motor",
+  plc: "PLC rack",
+  obsolete: "Legacy module",
+  hydraulics: "Hydraulic cylinder",
+  machinery: "Heavy machine",
+  steel: "Steel beams",
+  handling: "Forklift & pallet",
+  electrical: "Electrical panel",
+  bearings: "Bearing",
+  safety: "Safety helmet",
+};
+
+export function normalizeArtKey(value: unknown): ArtKey {
+  return typeof value === "string" && (ART_KEYS as readonly string[]).includes(value)
+    ? (value as ArtKey)
+    : "machinery";
+}
+
 export type CatalogCategory = {
   slug: string;
   name: string;
@@ -6,20 +44,6 @@ export type CatalogCategory = {
   tags: string[];
   art: ArtKey;
 };
-
-export type ArtKey =
-  | "cnc"
-  | "automation"
-  | "servo"
-  | "plc"
-  | "obsolete"
-  | "hydraulics"
-  | "machinery"
-  | "steel"
-  | "handling"
-  | "electrical"
-  | "bearings"
-  | "safety";
 
 export const CATALOG_CATEGORIES: CatalogCategory[] = [
   {
@@ -135,22 +159,6 @@ export const CATALOG_CATEGORIES: CatalogCategory[] = [
 export const CATEGORY_BY_SLUG: Record<string, CatalogCategory> = Object.fromEntries(
   CATALOG_CATEGORIES.map((category) => [category.slug, category]),
 );
-
-export const CATEGORY_BY_NORMALIZED_NAME: Record<string, CatalogCategory> = Object.fromEntries(
-  CATALOG_CATEGORIES.flatMap((category) => [
-    [normalizeTerm(category.name), category],
-    [normalizeTerm(category.slug), category],
-  ]),
-);
-
-export function findCategory(value: string | null | undefined): CatalogCategory | null {
-  if (!value) return null;
-  return (
-    CATEGORY_BY_SLUG[value] ??
-    CATEGORY_BY_NORMALIZED_NAME[normalizeTerm(value)] ??
-    null
-  );
-}
 
 export function categoryArt(slug: string): ArtKey {
   return CATEGORY_BY_SLUG[slug]?.art ?? "machinery";

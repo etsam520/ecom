@@ -96,6 +96,12 @@ export default async function AdminOverviewPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Link href="/admin/categories" className="btn btn-outline btn-sm">
+            Categories
+          </Link>
+          <Link href="/admin/files" className="btn btn-outline btn-sm">
+            File library
+          </Link>
           <Link href="/admin/sync" className="btn btn-outline btn-sm">
             Dealer sync
           </Link>
@@ -118,7 +124,7 @@ export default async function AdminOverviewPage() {
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <section>
+        <section className="min-w-0">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-xl font-semibold text-ink">Recent inquiries</h2>
             <Link href="/admin/inquiries" className="link-ember text-sm">
@@ -219,7 +225,7 @@ export default async function AdminOverviewPage() {
           </div>
         </section>
 
-        <aside className="flex flex-col gap-5">
+        <aside className="flex min-w-0 flex-col gap-5">
           <div className="card card-pad">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-lg font-semibold text-ink">Dealer sync</h2>

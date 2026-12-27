@@ -165,6 +165,26 @@ model Dealer {
   @@map("dealers")
 }
 
+model Category {
+  id           String   @id @default(cuid())
+  slug         String   @unique @db.VarChar(140)
+  name         String   @db.VarChar(120)
+  tagline      String   @default("") @db.VarChar(200)
+  description  String   @db.Text
+  tags         Json
+  thumbnailUrl String   @default("") @db.VarChar(2048)
+  iconUrl      String   @default("") @db.VarChar(2048)
+  art          String   @default("machinery") @db.VarChar(40)
+  sortOrder    Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([isActive])
+  @@index([sortOrder])
+  @@map("categories")
+}
+
 model Product {
   id               String          @id @default(cuid())
   slug             String          @unique @db.VarChar(200)
