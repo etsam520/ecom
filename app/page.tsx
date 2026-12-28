@@ -2,42 +2,73 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CategoryArt from "@/components/CategoryArt";
 import CategoryThumbnail, { CategoryIcon } from "@/components/CategoryThumbnail";
-import DealerCard from "@/components/DealerCard";
 import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
-import { toPublicDealer } from "@/lib/dealers";
 import { prisma } from "@/lib/prisma";
 import { getCatalogFacets, getFeaturedProducts } from "@/lib/products";
 import {
   buildOpenGraph,
   buildTwitter,
+  faqLd,
   itemListLd,
   jsonLdGraph,
   ogImageUrl,
   webPageLd,
 } from "@/lib/seo";
-import { MAX_INQUIRY_DEALERS, site } from "@/lib/site";
+import { MAX_INQUIRY_DEALERS } from "@/lib/site";
 import { ensureFreshDealerSync } from "@/lib/sync";
 
-const HOME_TITLE = `${site.name} — ${site.tagline}`;
+const HOME_TITLE = "FirmExpo Ecom | Global Heavy Machinery & Industrial RFQ Marketplace";
+const HOME_DESCRIPTION =
+  "Source heavy machinery, CNC spares, automation parts & structural steel globally. Send one inquiry list and compare quotes from up to 20 dealers.";
+const HOME_KEYWORDS = [
+  "global B2B industrial sourcing marketplace",
+  "heavy machinery RFQ platform",
+  "multi-dealer industrial quotes",
+  "cross-border heavy equipment sourcing",
+  "industrial MRO procurement portal",
+  "heavy machinery ecommerce",
+  "heavy machinery equipment company",
+  "B2B heavy machinery",
+  "multi-sourcing industrial suppliers",
+  "nearshore and global machinery dealers",
+  "verified OEM and aftermarket spares",
+  "obsolete industrial parts global sourcing",
+  "traceable industrial supply chain",
+  "CNC spare parts distributors",
+  "servo drives and PLC controls wholesale",
+  "hydraulics and pneumatics suppliers",
+  "structural steel and heavy materials",
+  "material handling equipment quotes",
+  "compare industrial equipment quotes online",
+  "request quote for factory machinery",
+  "global dealer network for spares",
+  "no-checkout B2B machinery RFQ",
+  "FirmExpo Ecom",
+];
 const HOME_IMAGE = {
-  url: ogImageUrl({ kind: "site" }),
-  alt: `${site.name} — ${site.tagline}`,
+  url: ogImageUrl({
+    kind: "site",
+    title: "Global Heavy Machinery & Industrial RFQ Marketplace",
+    subtitle: "One RFQ list. Compare quotes from up to 20 dealers. No online checkout.",
+  }),
+  alt: "FirmExpo Ecom — Global Heavy Machinery & Industrial RFQ Marketplace",
 };
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
-  description: site.description,
+  description: HOME_DESCRIPTION,
+  keywords: HOME_KEYWORDS,
   alternates: { canonical: "/" },
   openGraph: buildOpenGraph({
     title: HOME_TITLE,
-    description: site.description,
+    description: HOME_DESCRIPTION,
     path: "/",
     image: HOME_IMAGE,
   }),
   twitter: buildTwitter({
     title: HOME_TITLE,
-    description: site.description,
+    description: HOME_DESCRIPTION,
     image: HOME_IMAGE,
   }),
 };
@@ -67,23 +98,64 @@ const STEPS = [
 
 const TRUST_POINTS = [
   {
-    title: "No direct buy button — by design",
-    body: "Heavy materials and industrial equipment are quoted, not added to a cart. Every price you receive is a dealer's real offer for your quantity and destination.",
+    title: "No-checkout B2B machinery RFQ",
+    body: "Heavy machinery and industrial materials are quoted, not added to a cart. Every price you receive is a dealer's real offer for your quantity and delivery destination.",
   },
   {
-    title: "Prime dealers come first",
-    body: "Prime Dealers are established suppliers with complete profiles. They are matched and notified before standard listings, and they carry a Prime badge across the marketplace.",
+    title: "Multi-dealer industrial quotes",
+    body: `Send one inquiry list and compare pricing, lead times, availability and payment terms from up to ${MAX_INQUIRY_DEALERS} matching dealers side by side.`,
   },
   {
-    title: "Dealers from the FirmExpo network",
-    body: "Listings are synchronised from the FirmExpo business directory, so you are reaching real industrial suppliers who exhibit and operate in this market.",
+    title: "Multi-source industrial suppliers",
+    body: "Benchmark several established suppliers on one requirement — including nearshore and global machinery dealers — with Prime Dealers profiled and notified first.",
+  },
+  {
+    title: "Verified OEM and aftermarket spares",
+    body: "Source OEM and aftermarket spares for CNC machines, automation, hydraulics and material handling from dealers synced with the FirmExpo business directory.",
+  },
+  {
+    title: "Obsolete industrial parts global sourcing",
+    body: "Need a hard-to-find legacy component? Describe the part and let matching dealers source obsolete industrial parts across borders.",
+  },
+  {
+    title: "Traceable industrial supply chain",
+    body: "Every inquiry, quote, message and award is tracked on FirmExpo Ecom, with reviews only from buyers who agreed a deal.",
   },
 ];
+
+function homeFaqs(categoryCount: number) {
+  return [
+    {
+      q: "How does the global heavy machinery RFQ platform work?",
+      a: `Build one RFQ list across ${categoryCount} industrial categories, add quantities and your delivery destination, and send it once. FirmExpo Ecom matches the list to up to ${MAX_INQUIRY_DEALERS} active dealers whose product lines fit, and those dealers send quotes you can compare side by side.`,
+    },
+    {
+      q: "Can I source obsolete industrial parts and aftermarket spares?",
+      a: "Yes. Alongside heavy machinery and equipment, the catalog covers CNC spares, servo drives and motors, PLC and controls, hydraulics and pneumatics, obsolete components, bearings, tools and MRO supplies. If a part is not listed, describe the requirement and matching dealers can quote it as a single lot.",
+    },
+    {
+      q: "Is FirmExpo Ecom a heavy machinery ecommerce store?",
+      a: "FirmExpo Ecom is a no-checkout B2B machinery RFQ marketplace rather than a retail store. There is no fixed price and no payment taken on the site: every price is a dealer quote based on your quantity, specification and delivery destination, with nearshore and global sourcing options.",
+    },
+    {
+      q: "Who supplies quotes through the global dealer network?",
+      a: "Dealers are synchronised from the FirmExpo business directory and include Prime Dealers and listed industrial suppliers across the globe. Prime Dealers are matched and notified first for every relevant inquiry, and you can review dealer profiles before sending your list.",
+    },
+    {
+      q: "Which categories can I source across borders?",
+      a: `You can source heavy machinery and equipment, steel and structural materials, material handling and logistics, electrical and power equipment, industrial automation parts, safety and industrial supplies and more — ${categoryCount} industrial categories in total — with cross-border heavy equipment sourcing where the dealer supplies it.`,
+    },
+    {
+      q: "Can I request a quote for factory machinery or plant-wide MRO?",
+      a: "Yes. Add multiple products to one inquiry list — from a single CNC spare to plant-wide MRO and factory machinery — and every matched dealer can quote the lines they supply. Buyers use the marketplace free of charge.",
+    },
+  ];
+}
 
 export default async function HomePage() {
   await ensureFreshDealerSync();
 
-  const [facets, featured, activeDealers, primeCount, reviewCount, awardedCount, primeRows] =
+  const [facets, featured, activeDealers, primeCount, reviewCount, awardedCount] =
     await Promise.all([
       getCatalogFacets(),
       getFeaturedProducts(6),
@@ -91,14 +163,9 @@ export default async function HomePage() {
       prisma.dealer.count({ where: { isActive: true, tier: "PRIME" } }),
       prisma.dealerReview.count(),
       prisma.inquiry.count({ where: { status: "AWARDED" } }),
-      prisma.dealer.findMany({
-        where: { isActive: true, tier: "PRIME" },
-        orderBy: [{ ratingAvg: "desc" }, { ratingCount: "desc" }, { name: "asc" }],
-        take: 4,
-      }),
     ]);
 
-  const primeDealers = primeRows.map(toPublicDealer);
+  const faqs = homeFaqs(facets.categories.length);
 
   return (
     <>
@@ -107,8 +174,9 @@ export default async function HomePage() {
           webPageLd({
             path: "/",
             name: HOME_TITLE,
-            description: site.description,
+            description: HOME_DESCRIPTION,
           }),
+          faqLd("/", faqs),
           itemListLd({
             idPath: "/",
             name: "Industrial sourcing categories",
@@ -123,15 +191,15 @@ export default async function HomePage() {
         <div className="pointer-events-none absolute right-0 top-0 h-full w-1/2 dot-grid opacity-40 [mask-image:linear-gradient(to_left,black,transparent)]" aria-hidden="true" />
         <div className="container-x relative grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
           <div className="animate-fade-up">
-            <span className="kicker">{site.tagline}</span>
+            <span className="kicker">Global B2B industrial sourcing marketplace</span>
             <h1 className="display mt-4 text-[clamp(34px,4.6vw,58px)]">
-              Source heavy materials &amp; equipment.{" "}
-              <span className="text-brand-deep">Get quotes from up to {MAX_INQUIRY_DEALERS} dealers.</span>
+              Global Heavy Machinery Sourcing.{" "}
+              <span className="text-brand-deep">Quotes from Up to {MAX_INQUIRY_DEALERS} Dealers.</span>
             </h1>
             <p className="lead mt-5 max-w-xl">
-              FirmExpo Ecom is the B2B sourcing marketplace for industrial buyers. Select the
-              products you need, send one inquiry, and matching Prime and listed dealers send you
-              real quotes to compare — no online checkout, no guesswork.
+              Build one RFQ list across {facets.categories.length} industrial categories and
+              compare pricing, lead times, and terms from matching global dealers—no online
+              checkout.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link href="/products" className="btn btn-primary btn-lg">
@@ -143,13 +211,13 @@ export default async function HomePage() {
             </div>
             <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-ink-soft">
               <li className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand" /> No online checkout
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand" /> No-checkout B2B machinery RFQ
               </li>
               <li className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand" /> One inquiry reaches many dealers
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand" /> Multi-dealer industrial quotes
               </li>
               <li className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand" /> Compare quotes &amp; message dealers
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand" /> Global dealer network for spares
               </li>
             </ul>
           </div>
@@ -204,7 +272,7 @@ export default async function HomePage() {
         <div className="max-w-2xl">
           <span className="kicker">How FirmExpo Ecom works</span>
           <h2 className="display mt-3 text-[clamp(26px,3vw,38px)]">
-            From product list to dealer quotes in four steps
+            From product list to multi-dealer quotes in four steps
           </h2>
           <p className="lead mt-3">
             You never pay online here. You describe what you need, dealers who supply it compete
@@ -241,7 +309,8 @@ export default async function HomePage() {
                   : "Categories built for heavy industry"}
               </h2>
               <p className="lead mt-3">
-                From CNC spares and servo drives to structural steel and material handling — pick a
+                From CNC spare parts and servo drives to PLC controls, hydraulics and pneumatics,
+                structural steel and heavy materials, and material handling equipment — pick a
                 category to see products and the dealers who supply them.
               </p>
             </div>
@@ -271,9 +340,27 @@ export default async function HomePage() {
                     <span className="badge badge-slate shrink-0">{category.count}</span>
                   </div>
                   <p className="text-xs leading-relaxed text-ink-soft">{category.tagline}</p>
+                  <p className="mt-auto pt-2 text-xs font-semibold text-brand-deep">
+                    View {category.name} suppliers →
+                  </p>
                 </div>
               </Link>
             ))}
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-soft">
+            <span className="font-semibold text-ink">Popular sourcing pages:</span>
+            <Link href="/products" className="link-ember">
+              Compare industrial equipment quotes online
+            </Link>
+            <Link href="/dealers" className="link-ember">
+              Global dealer directory
+            </Link>
+            <Link href="/how-it-works" className="link-ember">
+              How the RFQ process works
+            </Link>
+            <Link href="/basket" className="link-ember">
+              Request a quote for factory machinery
+            </Link>
           </div>
         </div>
       </section>
@@ -283,7 +370,7 @@ export default async function HomePage() {
           <div className="max-w-xl">
             <span className="kicker">Featured products</span>
             <h2 className="display mt-3 text-[clamp(26px,3vw,38px)]">
-              Popular lines buyers are requesting quotes for
+              Heavy machinery, spares &amp; industrial lines buyers are quoting
             </h2>
           </div>
           <Link href="/products" className="btn btn-outline">
@@ -297,33 +384,19 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* <section className="border-y border-rule bg-white py-16 sm:py-20">
-        <div className="container-x">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-xl">
-              <span className="kicker">Prime dealers</span>
-              <h2 className="display mt-3 text-[clamp(26px,3vw,38px)]">
-                Established suppliers, matched first
-              </h2>
-              <p className="lead mt-3">
-                Prime Dealers hold complete profiles and proven supply lines. When your inquiry is
-                sent, they are the first dealers we notify.
-              </p>
-            </div>
-            <Link href="/dealers" className="btn btn-outline">
-              Dealer directory
-            </Link>
-          </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {primeDealers.map((dealer) => (
-              <DealerCard key={dealer.id} dealer={dealer} />
-            ))}
-          </div>
-        </div>
-      </section> */}
-
       <section className="container-x py-16 sm:py-20">
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="max-w-2xl">
+          <span className="kicker">Global B2B industrial sourcing marketplace</span>
+          <h2 className="display mt-3 text-[clamp(26px,3vw,38px)]">
+            Built for multi-source industrial procurement
+          </h2>
+          <p className="lead mt-3">
+            FirmExpo Ecom combines a heavy machinery RFQ platform with an industrial MRO
+            procurement portal. Send one list and compare multi-dealer quotes for cross-border
+            heavy equipment sourcing, factory spares and plant-wide MRO — with no online checkout.
+          </p>
+        </div>
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {TRUST_POINTS.map((point) => (
             <div key={point.title} className="rounded-2xl border border-rule bg-paper p-6">
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-ink text-sm font-bold text-brand-soft">
@@ -340,6 +413,46 @@ export default async function HomePage() {
         </p>
       </section>
 
+      <section className="border-y border-rule bg-mist/60 py-16 sm:py-20">
+        <div className="container-x">
+          <div className="max-w-2xl">
+            <span className="kicker">Sourcing questions</span>
+            <h2 className="display mt-3 text-[clamp(26px,3vw,38px)]">
+              Global heavy machinery sourcing FAQs
+            </h2>
+            <p className="lead mt-3">
+              How multi-dealer RFQs, cross-border sourcing and quotes work on FirmExpo Ecom.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-4 lg:grid-cols-2">
+            {faqs.map((faq) => (
+              <details
+                key={faq.q}
+                className="card group p-5 open:shadow-[0_18px_40px_-28px_rgba(23,34,46,0.35)]"
+              >
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-[15px] font-semibold text-ink">
+                  <span>{faq.q}</span>
+                  <span
+                    className="mt-0.5 shrink-0 text-brand transition-transform group-open:rotate-45"
+                    aria-hidden="true"
+                  >
+                    ＋
+                  </span>
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-ink-soft">
+            More answers on{" "}
+            <Link href="/how-it-works" className="link-ember">
+              how FirmExpo Ecom works
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
       <section className="container-x pb-4">
         <div className="relative overflow-hidden rounded-3xl bg-ink px-6 py-12 text-white sm:px-12 sm:py-14">
           <div
@@ -351,7 +464,7 @@ export default async function HomePage() {
             <div>
               <span className="kicker !text-brand-soft">Ready when you are</span>
               <h2 className="display mt-3 text-[clamp(26px,3vw,40px)] !text-white">
-                Tell us what your plant needs. Let the right dealers come to you.
+                Tell us what your plant needs. Let matching global dealers quote you.
               </h2>
               <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/75">
                 Build your inquiry list from any category, send it once, and compare quotes from

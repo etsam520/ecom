@@ -27,9 +27,8 @@ type Params = Promise<{ id: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { id } = await params;
-  const found = await getPublicDealerById(id);
-  if (!found) return { title: "Dealer not found", robots: NOINDEX_ROBOTS };
-  const { dealer, raw } = found;
+  const dealer = await getPublicDealerById(id);
+  if (!dealer) return { title: "Dealer not found", robots: NOINDEX_ROBOTS };
   const description = dealer.description?.trim()
     ? truncate(dealer.description, 155)
     : `${dealer.name} supplies industrial products on ${site.name}. Send one inquiry and request a dealer quote.`;
@@ -40,7 +39,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       kind: "dealer",
       title: dealer.name,
       subtitle:
-        [...(dealer.categories ?? raw.categories).slice(0, 2), country].filter(Boolean).join(" · ") ||
+        [...(dealer.categories ?? []).slice(0, 2), country].filter(Boolean).join(" · ") ||
         (dealer.isPrime ? "Prime Dealer · FirmExpo network" : "Industrial supplier · FirmExpo network"),
     }),
     alt: `${dealer.name} — ${dealer.isPrime ? "Prime Dealer" : "industrial supplier"} on ${site.name}`,
@@ -56,15 +55,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function DealerDetailPage({ params }: { params: Params }) {
   const { id } = await params;
-  const found = await getPublicDealerById(id);
-  if (!found) notFound();
-  const { dealer, raw } = found;
+  const dealer = await getPublicDealerById(id);
+  if (!dealer) notFound();
 
   const allCategories = await listCategories();
-  const canonicalCategories = raw.categories
+  const canonicalCategories = (dealer.categories ?? [])
     .map((name) => resolveCategory(name, allCategories))
     .filter((category): category is NonNullable<typeof category> => Boolean(category));
   const categorySlugs = [...new Set(canonicalCategories.map((category) => category.slug))];
+  const categoryHref = categorySlugs[0] ? `/dealers?category=${categorySlugs[0]}` : "/dealers";
 
   const [reviews, products] = await Promise.all([
     prisma.dealerReview.findMany({
@@ -83,7 +82,7 @@ export default async function DealerDetailPage({ params }: { params: Params }) {
   ]);
 
   const country = dealer.address ? dealerCountry(dealer.address) : "";
-  const contactEmail = dealer.email || raw.email;
+  const contactEmail = dealer.email;
   const website = dealer.website;
   const hasContact = Boolean(dealer.contactName || dealer.phone || contactEmail || website || dealer.address);
   const dealerPath = `/dealers/${dealer.id}`;
@@ -110,9 +109,9 @@ export default async function DealerDetailPage({ params }: { params: Params }) {
             phone: dealer.phone,
             email: contactEmail,
             website,
-            logoUrl: dealer.logoUrl || raw.logoUrl,
-            categories: dealer.categories ?? raw.categories,
-            brands: dealer.brands ?? raw.brands,
+            logoUrl: dealer.logoUrl,
+            categories: dealer.categories,
+            brands: dealer.brands,
             areaServed: country || undefined,
             isPrime: dealer.isPrime,
             ratingAvg: dealer.ratingAvg,
@@ -168,7 +167,7 @@ export default async function DealerDetailPage({ params }: { params: Params }) {
               <Link href="/products" className="btn btn-primary btn-sm">
                 Send an inquiry
               </Link>
-              <Link href={`/dealers?category=${categorySlugs[0] ?? ""}`} className="btn btn-outline btn-sm">
+              <Link href={categoryHref} className="btn btn-outline btn-sm">
             {dealer.isPrime ? "More Prime dealers" : "Similar dealers"}
               </Link>
             </div>
@@ -405,7 +404,7 @@ export default async function DealerDetailPage({ params }: { params: Params }) {
                 Popular lines in {dealer.name}&apos;s categories
               </h2>
             </div>
-            <Link href={`/dealers?category=${categorySlugs[0] ?? ""}`} className="btn btn-outline btn-sm">
+            <Link href={categoryHref} className="btn btn-outline btn-sm">
               Back to directory
             </Link>
           </div>

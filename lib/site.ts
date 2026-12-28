@@ -7,7 +7,7 @@ export const site = {
   parentUrl: "https://firmexpo.com",
   tagline: "Industrial sourcing, quoted by dealers",
   description:
-    "FirmExpo Ecom is the B2B sourcing marketplace for heavy materials and industrial equipment. Select the products you need, send one inquiry, and receive quotes from up to 20 dealers who supply them.",
+    "Source heavy machinery, CNC spares, automation parts & structural steel globally. Send one inquiry list and compare quotes from up to 20 dealers.",
   email: "info@firmexpo.com",
   communityEmail: "community@firmexpo.com",
   locale: "en_US",
