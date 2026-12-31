@@ -1,10 +1,10 @@
 import AddToInquiry from "@/components/AddToInquiry";
 import ProductMedia from "@/components/ProductMedia";
 import { formatNumber, truncate } from "@/lib/format";
-import type { Product } from "@prisma/client";
+import type { ProductCardData } from "@/lib/products";
 import Link from "next/link";
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({ product }: { product: ProductCardData }) {
   return (
     <article className="card group flex flex-col overflow-hidden">
       <Link href={`/products/${product.slug}`} className="block overflow-hidden" aria-label={product.name}>

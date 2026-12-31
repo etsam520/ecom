@@ -26,7 +26,7 @@ export default function Stars({
         {[0, 1, 2, 3, 4].map((index) => {
           const fill = Math.max(0, Math.min(1, safe - index)) * 100;
           return (
-            <span key={index} className="relative inline-flex text-rule-strong">
+            <span key={index} className="relative inline-flex text-ink-muted">
               <StarShape size={size} />
               <span
                 className="absolute inset-y-0 left-0 overflow-hidden text-brand"

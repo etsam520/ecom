@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { saveProductAction } from "@/app/actions/admin";
-import ImageUploader from "@/components/ImageUploader";
+import ProductMediaFields from "@/components/admin/ProductMediaFields";
 import SubmitButton from "@/components/SubmitButton";
 import { IDLE_ACTION_STATE } from "@/lib/action-state";
 
@@ -17,7 +17,8 @@ export type ProductFormInitial = {
   description: string;
   specsText: string;
   tagsText: string;
-  imageUrl: string;
+  images: string[];
+  videoUrl: string;
   moq: number;
   unit: string;
   leadTimeDays: number;
@@ -209,6 +210,35 @@ export default function ProductForm({
       </section>
 
       <section className="card card-pad">
+        <h2 className="text-lg font-semibold text-ink">Product media</h2>
+        <div className="mt-4 flex flex-col gap-5">
+          <ProductMediaFields initialImages={initial?.images ?? []} />
+          <div>
+            <label className="label" htmlFor="product-video">
+              Video link{" "}
+              <span className="font-normal normal-case tracking-normal">(optional)</span>
+            </label>
+            <input
+              id="product-video"
+              name="videoUrl"
+              type="url"
+              inputMode="url"
+              maxLength={2048}
+              defaultValue={initial?.videoUrl ?? ""}
+              placeholder="https://www.youtube.com/watch?v=…"
+              className="input"
+              autoComplete="off"
+              spellCheck={false}
+            />
+            <p className="mt-1 text-[11px] leading-relaxed text-ink-soft">
+              Paste a YouTube, Vimeo or direct video URL. YouTube and Vimeo play inline on the
+              product page; any other link appears as a “View video link” button.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="card card-pad">
         <h2 className="text-lg font-semibold text-ink">Ordering &amp; merchandising</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -253,22 +283,6 @@ export default function ProductForm({
               step={1}
               defaultValue={initial?.leadTimeDays ?? 14}
               className="input"
-            />
-          </div>
-          <div className="sm:col-span-2 lg:col-span-4">
-            <ImageUploader
-              id="product-image"
-              name="imageUrl"
-              label={
-                <>
-                  Product image{" "}
-                  <span className="font-normal normal-case tracking-normal">(optional)</span>
-                </>
-              }
-              defaultValue={initial?.imageUrl ?? ""}
-              folder="products"
-              aspect="wide"
-              placeholder="Choose from the library or paste a URL (https://…)"
             />
           </div>
           <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-rule bg-paper px-3.5 py-2.5 text-sm text-ink sm:col-span-2 lg:col-span-4">

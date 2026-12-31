@@ -7,6 +7,7 @@
   --color-brand-deep: #171717;
   --color-ink: #171717;
   --color-ink-soft: #5c5c5c;
+  --color-ink-muted: #6b6b66;
   --color-paper: #f4f4f2;
   --color-mist: #f4f4f2;
   --color-rule: #dadad7;
@@ -30,6 +31,7 @@
   --white: #ffffff;
   --ink: #171717;
   --ink-soft: #5c5c5c;
+  --ink-muted: #6b6b66;
   --rule: #dadad7;
   --rule-strong: #c4c4bf;
   --ember: #171717;
@@ -57,12 +59,27 @@ body {
   overflow-x: clip;
 }
 
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: -0.025em;
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h1,
+  h2 {
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
 }
 
 ::selection {
@@ -83,26 +100,29 @@ h4 {
     line-height: 1.06;
     letter-spacing: -0.035em;
     color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .display-sub {
+    display: block;
+    margin-top: 0.22em;
+    font-size: 0.64em;
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--ink-soft);
+    text-wrap: balance;
   }
 
   .kicker {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
     font-family: var(--font-inter), sans-serif;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--ink-soft);
-  }
-
-  .kicker::before {
-    content: "";
-    width: 22px;
-    height: 2px;
-    background: var(--ember);
-    border-radius: 0;
   }
 
   .lead {
@@ -239,7 +259,7 @@ h4 {
 
   .input::placeholder,
   .textarea::placeholder {
-    color: #7a7a75;
+    color: var(--ink-muted);
   }
 
   .input:hover,
@@ -458,15 +478,6 @@ h4 {
   .dot-grid {
     background-image: radial-gradient(rgba(23, 23, 23, 0.12) 1px, transparent 1px);
     background-size: 20px 20px;
-  }
-
-  .hero-glow {
-    background-color: var(--paper);
-    background-image:
-      linear-gradient(rgba(23, 23, 23, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(23, 23, 23, 0.04) 1px, transparent 1px);
-    background-size: 64px 64px;
-    background-position: center top;
   }
 }
 

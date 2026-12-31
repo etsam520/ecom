@@ -7,7 +7,13 @@ import ProductForm, { type ProductFormInitial } from "@/components/admin/Product
 import { listCategories } from "@/lib/categories";
 import { formatDateTime } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
-import { getProductById, productTags, specsToText } from "@/lib/products";
+import {
+  getProductById,
+  productImages,
+  productTags,
+  productVideoUrl,
+  specsToText,
+} from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Edit product",
@@ -37,7 +43,8 @@ export default async function EditProductPage({ params }: PageProps) {
     description: product.description,
     specsText: specsToText(product.specs),
     tagsText: productTags(product).join(", "),
-    imageUrl: product.imageUrl,
+    images: productImages(product),
+    videoUrl: productVideoUrl(product),
     moq: product.moq,
     unit: product.unit,
     leadTimeDays: product.leadTimeDays,

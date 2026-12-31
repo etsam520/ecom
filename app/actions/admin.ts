@@ -173,6 +173,9 @@ export async function resetDealerVisibilityAction(
 }
 
 function productInputFromForm(formData: FormData): ProductInput {
+  const images = formData
+    .getAll("images")
+    .filter((value): value is string => typeof value === "string");
   return {
     name: formString(formData, "name"),
     slug: formString(formData, "slug") || undefined,
@@ -182,7 +185,8 @@ function productInputFromForm(formData: FormData): ProductInput {
     description: formString(formData, "description"),
     specs: parseSpecsText(formString(formData, "specsText")),
     tags: parseTagsText(formString(formData, "tagsText")),
-    imageUrl: formString(formData, "imageUrl"),
+    images,
+    videoUrl: formString(formData, "videoUrl"),
     moq: Number(formString(formData, "moq")) || 1,
     unit: formString(formData, "unit"),
     leadTimeDays: Number(formString(formData, "leadTimeDays")),

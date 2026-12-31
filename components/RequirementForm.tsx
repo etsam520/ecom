@@ -253,7 +253,10 @@ export default function RequirementForm({
       </div>
 
       <div className="flex flex-col gap-2">
-        <SubmitButton className="btn btn-primary btn-lg w-full" pendingText="Sending your requirement…">
+        <SubmitButton
+          className="btn btn-primary btn-lg w-full whitespace-normal"
+          pendingText="Sending your requirement…"
+        >
           Send requirement to matching dealers
         </SubmitButton>
         <p className="text-center text-xs leading-relaxed text-ink-soft">

@@ -70,7 +70,7 @@ export default function HowItWorksPage() {
           }),
         )}
       />
-      <section className="hero-glow border-b border-rule">
+      <section className="border-b border-rule">
         <div className="container-x py-12 sm:py-16">
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-[13px] text-ink-soft">
             <Link href="/" className="hover:text-ink">Home</Link>
@@ -80,7 +80,10 @@ export default function HowItWorksPage() {
           <div className="max-w-3xl">
             <span className="kicker">Buying guide</span>
             <h1 className="display mt-3 text-[clamp(30px,3.8vw,48px)]">
-              One inquiry in. Up to {MAX_INQUIRY_DEALERS} dealer quotes out.
+              One inquiry in.
+              <span className="display-sub">
+                Up to {MAX_INQUIRY_DEALERS} dealer quotes out.
+              </span>
             </h1>
             <p className="lead mt-4">
               FirmExpo Ecom is built for industrial sourcing. You never pay online — you describe
@@ -100,7 +103,7 @@ export default function HowItWorksPage() {
         <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {BUYER_STEPS.map((step, index) => (
             <li key={step.title} id={`step-${index + 1}`} className="card flex scroll-mt-24 flex-col gap-2.5 p-6">
-              <span className="font-manrope text-3xl font-bold leading-none text-rule-strong">
+              <span className="font-manrope text-3xl font-bold leading-none text-ink-muted">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h3 className="text-lg font-semibold leading-snug text-ink">{step.title}</h3>
@@ -117,7 +120,7 @@ export default function HowItWorksPage() {
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {DEALER_STEPS.map((step, index) => (
               <div key={step.title} className="card flex flex-col gap-2.5 p-6">
-                <span className="font-manrope text-3xl font-bold leading-none text-rule-strong">
+                <span className="font-manrope text-3xl font-bold leading-none text-ink-muted">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <h3 className="text-[17px] font-semibold leading-snug text-ink">{step.title}</h3>

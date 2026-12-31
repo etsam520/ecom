@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "products" ADD COLUMN "images" JSONB,
+ADD COLUMN "videoUrl" VARCHAR(2048) NOT NULL DEFAULT '';

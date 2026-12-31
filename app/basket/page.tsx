@@ -27,7 +27,10 @@ export default async function BasketPage() {
     <div className="container-x py-10 sm:py-12">
       <div className="max-w-3xl">
         <span className="kicker">Your inquiry list</span>
-        <h1 className="display mt-3 text-[clamp(28px,3.4vw,42px)]">Send one request, get dealer quotes</h1>
+        <h1 className="display mt-3 text-[clamp(28px,3.4vw,42px)]">
+          Send one request,
+          <span className="display-sub">get dealer quotes</span>
+        </h1>
         <p className="lead mt-3">
           There is no checkout here. Confirm the products and quantities you need, tell us where
           they should be delivered, and we will notify up to 20 matching dealers — Prime Dealers

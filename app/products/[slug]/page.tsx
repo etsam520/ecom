@@ -5,7 +5,8 @@ import AddToInquiry from "@/components/AddToInquiry";
 import DealerCard from "@/components/DealerCard";
 import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
-import ProductMedia from "@/components/ProductMedia";
+import ProductGallery from "@/components/ProductGallery";
+import ProductVideo from "@/components/ProductVideo";
 import { findCategoryRecord } from "@/lib/categories";
 import { toPublicDealer } from "@/lib/dealers";
 import { formatNumber, truncate } from "@/lib/format";
@@ -13,8 +14,10 @@ import { dealersForCategory } from "@/lib/matching";
 import {
   getProductBySlug,
   getRelatedProducts,
+  productImages,
   productSpecs,
   productTags,
+  productVideoUrl,
 } from "@/lib/products";
 import {
   NOINDEX_ROBOTS,
@@ -69,6 +72,8 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
   const dealers = matchedDealers.map((match) => toPublicDealer(match.dealer));
   const specs = productSpecs(product);
   const tags = productTags(product);
+  const images = productImages(product);
+  const videoUrl = productVideoUrl(product);
   const paragraphs = product.description
     .split(/\n{2,}/)
     .map((paragraph) => paragraph.trim())
@@ -113,10 +118,10 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="flex flex-col gap-5">
-          <ProductMedia
-            product={product}
-            className="aspect-[16/11] w-full overflow-hidden border border-rule"
-          />
+          <ProductGallery product={product} images={images} />
+          {videoUrl ? (
+            <ProductVideo url={videoUrl} title={product.name} poster={images[0]} />
+          ) : null}
           <div className="grid grid-cols-3 gap-3">
             <div className="card p-4">
               <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-ink-soft">Min. order</p>

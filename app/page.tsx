@@ -187,14 +187,16 @@ export default async function HomePage() {
           }),
         )}
       />
-      <section className="hero-glow relative overflow-hidden">
+      <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute right-0 top-0 h-full w-1/2 dot-grid opacity-40 [mask-image:linear-gradient(to_left,black,transparent)]" aria-hidden="true" />
         <div className="container-x relative grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
           <div className="animate-fade-up">
             <span className="kicker">Global B2B industrial sourcing marketplace</span>
             <h1 className="display mt-4 text-[clamp(34px,4.6vw,58px)]">
-              Global Heavy Machinery Sourcing.{" "}
-              <span className="text-ink-soft">Quotes from Up to {MAX_INQUIRY_DEALERS} Dealers.</span>
+              Global Heavy Machinery Sourcing.
+              <span className="display-sub">
+                Quotes from Up to {MAX_INQUIRY_DEALERS} Dealers.
+              </span>
             </h1>
             <p className="lead mt-5 max-w-xl">
               Build one RFQ list across {facets.categories.length} industrial categories and
@@ -285,7 +287,7 @@ export default async function HomePage() {
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step) => (
             <li key={step.tag} className="card relative flex flex-col gap-3 p-6">
-              <span className="font-manrope text-4xl font-bold leading-none text-rule-strong">{step.tag}</span>
+              <span className="font-manrope text-4xl font-bold leading-none text-ink-muted">{step.tag}</span>
               <h3 className="text-lg font-semibold leading-snug text-ink">{step.title}</h3>
               <p className="text-sm leading-relaxed text-ink-soft">{step.body}</p>
             </li>
@@ -461,9 +463,12 @@ export default async function HomePage() {
           <div className="pointer-events-none absolute inset-0 dot-grid opacity-20" aria-hidden="true" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1.3fr_0.7fr]">
             <div>
-              <span className="kicker !text-white/70 [&::before]:bg-white/50">Ready when you are</span>
+              <span className="kicker !text-white/70">Ready when you are</span>
               <h2 className="display mt-3 text-[clamp(26px,3vw,40px)] !text-white">
-                Tell us what your plant needs. Let matching global dealers quote you.
+                Tell us what your plant needs.
+                <span className="display-sub !text-white/70">
+                  Let matching global dealers quote you.
+                </span>
               </h2>
               <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/70">
                 Build your inquiry list from any category, send it once, and compare quotes from

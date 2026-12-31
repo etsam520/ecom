@@ -198,6 +198,8 @@ model Product {
   specs            Json
   tags             Json
   imageUrl         String          @default("") @db.VarChar(2048)
+  images           Json?
+  videoUrl         String          @default("") @db.VarChar(2048)
   moq              Int             @default(1)
   unit             String          @default("units") @db.VarChar(40)
   leadTimeDays     Int             @default(14)

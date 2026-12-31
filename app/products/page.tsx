@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import InfiniteProductGrid from "@/components/InfiniteProductGrid";
 import JsonLd from "@/components/JsonLd";
-import Pagination from "@/components/Pagination";
-import ProductCard from "@/components/ProductCard";
+import MobileProductFilters from "@/components/MobileProductFilters";
+import ProductFiltersPanel, { SORT_OPTIONS } from "@/components/ProductFiltersPanel";
 import RequirementForm from "@/components/RequirementForm";
 import { getSessionUser } from "@/lib/auth";
 import { findCategoryRecord } from "@/lib/categories";
 import { COUNTRIES } from "@/lib/catalog";
 import { truncate } from "@/lib/format";
-import { getCatalogFacets, listPublicProducts, type ProductListFilters } from "@/lib/products";
+import {
+  PRODUCT_PAGE_SIZE,
+  getCatalogFacets,
+  listPublicProducts,
+  toProductCardData,
+  type ProductListFilters,
+} from "@/lib/products";
 import {
   type Crumb,
   NOINDEX_FOLLOW_ROBOTS,
@@ -84,14 +91,6 @@ export async function generateMetadata({
   };
 }
 
-const SORT_OPTIONS: { value: NonNullable<ProductListFilters["sort"]>; label: string }[] = [
-  { value: "featured", label: "Featured first" },
-  { value: "name-asc", label: "Name (A–Z)" },
-  { value: "newest", label: "Newest first" },
-  { value: "moq-asc", label: "Lowest minimum order" },
-  { value: "lead-asc", label: "Shortest lead time" },
-];
-
 function first(value: string | string[] | undefined): string {
   if (Array.isArray(value)) return value[0] ?? "";
   return value ?? "";
@@ -110,13 +109,15 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
 
   const [facets, result, user] = await Promise.all([
     getCatalogFacets(),
-    listPublicProducts({ search: q, category, brand, sort, page, pageSize: 9 }),
+    listPublicProducts({ search: q, category, brand, sort, page, pageSize: PRODUCT_PAGE_SIZE }),
     getSessionUser(),
   ]);
 
   const hasFilters = Boolean(q || category || brand);
   const openRequirement = hasFilters || first(sp.requirement) === "1";
   const activeCategory = facets.categories.find((item) => item.slug === category);
+  const activeFilterCount = [q, category, brand, sort === "featured" ? "" : sort].filter(Boolean).length;
+  const filterKey = `${q}|${category}|${brand}|${sort}`;
 
   const requirementParams = new URLSearchParams();
   if (q) requirementParams.set("q", q);
@@ -218,7 +219,14 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
       <div className="max-w-3xl">
         <span className="kicker">Product catalog</span>
         <h1 className="display mt-3 text-[clamp(28px,3.4vw,42px)]">
-          {activeCategory ? activeCategory.name : "Industrial products, quoted by dealers"}
+          {activeCategory ? (
+            activeCategory.name
+          ) : (
+            <>
+              Industrial products,
+              <span className="display-sub">quoted by dealers</span>
+            </>
+          )}
         </h1>
         <p className="lead mt-3">
           {activeCategory
@@ -228,116 +236,48 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[280px_1fr]">
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <form method="GET" action="/products" className="card flex flex-col gap-4 p-5">
-            <div>
-              <label className="label" htmlFor="product-search">
-                Search products
-              </label>
-              <input
-                id="product-search"
-                name="q"
-                type="search"
-                defaultValue={q}
-                placeholder="e.g. servo motor, steel plate…"
-                className="input"
-              />
-            </div>
-            <div>
-              <label className="label" htmlFor="product-category">
-                Category
-              </label>
-              <select id="product-category" name="category" defaultValue={category} className="select">
-                <option value="">All categories</option>
-                {facets.categories.map((item) => (
-                  <option key={item.slug} value={item.slug}>
-                    {item.name} ({item.count})
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="label" htmlFor="product-brand">
-                Brand
-              </label>
-              <select id="product-brand" name="brand" defaultValue={brand} className="select">
-                <option value="">All brands</option>
-                {facets.brands.map((item) => (
-                  <option key={item.name} value={item.name}>
-                    {item.name} ({item.count})
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="label" htmlFor="product-sort">
-                Sort by
-              </label>
-              <select id="product-sort" name="sort" defaultValue={sort} className="select">
-                {SORT_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="flex items-center gap-2">
-              <button type="submit" className="btn btn-primary flex-1">
-                Apply filters
-              </button>
-              {hasFilters && (
-                <Link href="/products" className="btn btn-ghost">
-                  Clear
-                </Link>
-              )}
-            </div>
-          </form>
-
-          <div className="card mt-5 p-5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-soft">
-              Browse categories
-            </p>
-            <ul className="mt-3 flex flex-col gap-1">
-              {facets.categories.map((item) => (
-                <li key={item.slug}>
-                  <Link
-                    href={`/products?category=${item.slug}`}
-                    className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] transition-colors ${
-                      category === item.slug
-                        ? "bg-mist font-semibold text-ink"
-                        : "text-ink/85 hover:bg-mist"
-                    }`}
-                  >
-                    <span>{item.name}</span>
-                    <span className="text-xs text-ink-soft">{item.count}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <aside className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
+          <ProductFiltersPanel
+            categories={facets.categories}
+            brands={facets.brands}
+            q={q}
+            category={category}
+            brand={brand}
+            sort={sort}
+            hasFilters={hasFilters}
+          />
         </aside>
 
-        <section>
+        <section className="min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-ink-soft">
-              Showing <strong className="text-ink">{result.total}</strong>{" "}
-              {result.total === 1 ? "product" : "products"}
+              <strong className="text-ink">{result.total}</strong>{" "}
+              {result.total === 1 ? "product" : "products"} available
               {q && (
                 <>
                   {" "}for <strong className="text-ink">“{q}”</strong>
                 </>
               )}
-              {result.totalPages > 1 && (
-                <span className="text-ink-soft">
-                  {" "}· page {result.page} of {result.totalPages}
-                </span>
-              )}
             </p>
-            {hasFilters && (
-              <Link href="/products" className="link-ember text-sm">
-                Clear all filters
-              </Link>
-            )}
+            <div className="flex items-center gap-3">
+              <MobileProductFilters activeKey={filterKey} activeCount={activeFilterCount}>
+                <ProductFiltersPanel
+                  categories={facets.categories}
+                  brands={facets.brands}
+                  q={q}
+                  category={category}
+                  brand={brand}
+                  sort={sort}
+                  hasFilters={hasFilters}
+                  idPrefix="mobile-product"
+                />
+              </MobileProductFilters>
+              {hasFilters && (
+                <Link href="/products" className="link-ember text-sm">
+                  Clear all filters
+                </Link>
+              )}
+            </div>
           </div>
 
           {hasFilters && result.items.length > 0 && (
@@ -362,7 +302,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
           {result.items.length === 0 ? (
             <div className="card mt-6 px-6 py-10 sm:px-8 sm:py-12">
               <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
-                <span className="font-manrope text-3xl font-bold text-rule-strong">0</span>
+                <span className="font-manrope text-3xl font-bold text-ink-muted">0</span>
                 <h2 className="text-xl font-semibold text-ink sm:text-2xl">
                   {q ? <>No products match “{truncate(q, 60)}”</> : "No products match those filters"}
                 </h2>
@@ -399,11 +339,14 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
             </div>
           ) : (
             <>
-              <div className="mt-5 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                {result.items.map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
+              <InfiniteProductGrid
+                key={`${q}|${category}|${brand}|${sort}|${result.page}`}
+                initialItems={result.items.map(toProductCardData)}
+                initialPage={result.page}
+                initialTotalPages={result.totalPages}
+                total={result.total}
+                filters={{ q, category, brand, sort }}
+              />
 
               <div id="requirement" className="card mt-8 scroll-mt-24 px-5 py-6 sm:px-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -438,13 +381,6 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
               </div>
             </>
           )}
-
-          <Pagination
-            page={result.page}
-            totalPages={result.totalPages}
-            basePath="/products"
-            searchParams={{ q, category, brand, sort: sort === "featured" ? "" : sort }}
-          />
         </section>
       </div>
     </div>

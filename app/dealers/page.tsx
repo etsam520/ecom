@@ -240,7 +240,7 @@ export default async function DealersPage({ searchParams }: { searchParams: Sear
 
       {result.dealers.length === 0 ? (
         <div className="card mt-6 flex flex-col items-center gap-3 px-6 py-16 text-center">
-          <span className="font-manrope text-3xl font-bold text-rule-strong">0</span>
+          <span className="font-manrope text-3xl font-bold text-ink-muted">0</span>
           <h2 className="text-xl font-semibold text-ink">No dealers match those filters</h2>
           <p className="max-w-md text-sm text-ink-soft">
             Try a different category, search a brand name, or view all active dealers. You can also

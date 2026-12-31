@@ -3,6 +3,12 @@ import { prisma } from "@/lib/prisma";
 import type { ArtKey } from "@/lib/catalog";
 import { findCategoryRecord, listActiveCategories } from "@/lib/categories";
 import { parseJsonObject, parseStringList } from "@/lib/format";
+import {
+  PRODUCT_IMAGE_LIMIT,
+  isAllowedMediaUrl,
+  isHttpMediaUrl,
+  normalizeProductImages,
+} from "@/lib/product-media";
 
 export class ProductError extends Error {
   constructor(message: string) {
@@ -21,6 +27,8 @@ export type ProductInput = {
   specs?: Record<string, string>;
   tags?: string[];
   imageUrl?: string;
+  images?: string[];
+  videoUrl?: string;
   moq?: number;
   unit?: string;
   leadTimeDays?: number;
@@ -45,7 +53,54 @@ export function productTags(product: Pick<Product, "tags">): string[] {
   return parseStringList(product.tags);
 }
 
-const PRODUCT_PAGE_SIZE = 9;
+export function productImages(product: {
+  images?: unknown;
+  imageUrl?: string | null;
+}): string[] {
+  return normalizeProductImages(parseStringList(product.images), product.imageUrl);
+}
+
+export function productVideoUrl(product: { videoUrl?: string | null }): string {
+  const value = (product.videoUrl ?? "").trim();
+  return value && isHttpMediaUrl(value) ? value : "";
+}
+
+export const PRODUCT_PAGE_SIZE = 9;
+
+export type ProductCardData = Pick<
+  Product,
+  | "id"
+  | "slug"
+  | "name"
+  | "category"
+  | "categorySlug"
+  | "brand"
+  | "shortDescription"
+  | "description"
+  | "imageUrl"
+  | "moq"
+  | "unit"
+  | "leadTimeDays"
+  | "featured"
+>;
+
+export function toProductCardData(product: Product): ProductCardData {
+  return {
+    id: product.id,
+    slug: product.slug,
+    name: product.name,
+    category: product.category,
+    categorySlug: product.categorySlug,
+    brand: product.brand,
+    shortDescription: product.shortDescription,
+    description: product.description,
+    imageUrl: product.imageUrl,
+    moq: product.moq,
+    unit: product.unit,
+    leadTimeDays: product.leadTimeDays,
+    featured: product.featured,
+  };
+}
 
 export type ProductListFilters = {
   search?: string;
@@ -215,7 +270,35 @@ async function normalizeProductInput(input: ProductInput) {
 
   const shortDescription = (input.shortDescription ?? "").trim().slice(0, 500);
   const brand = (input.brand ?? "").trim().slice(0, 120);
-  const imageUrl = (input.imageUrl ?? "").trim().slice(0, 2048);
+
+  const rawImages = input.images !== undefined ? input.images : input.imageUrl ? [input.imageUrl] : [];
+  const requestedImages: string[] = [];
+  for (const value of rawImages) {
+    if (typeof value !== "string") continue;
+    const trimmed = value.trim();
+    if (!trimmed) continue;
+    if (!isAllowedMediaUrl(trimmed)) {
+      throw new ProductError("Each image must be a valid image URL or uploaded file path.");
+    }
+    if (!requestedImages.includes(trimmed)) requestedImages.push(trimmed);
+  }
+  if (requestedImages.length > PRODUCT_IMAGE_LIMIT) {
+    throw new ProductError(`Add up to ${PRODUCT_IMAGE_LIMIT} product images.`);
+  }
+  const images = requestedImages;
+  const imageUrl = images[0] ?? "";
+
+  let videoUrl = (input.videoUrl ?? "").trim();
+  if (videoUrl) {
+    if (videoUrl.length > 2048) {
+      throw new ProductError("The video link must be 2048 characters or fewer.");
+    }
+    if (!isHttpMediaUrl(videoUrl)) {
+      throw new ProductError("The video link must be a valid http(s) URL.");
+    }
+    videoUrl = videoUrl.slice(0, 2048);
+  }
+
   const moq = Number.isFinite(Number(input.moq)) ? Math.max(1, Math.trunc(Number(input.moq))) : 1;
   const leadTimeDays = Number.isFinite(Number(input.leadTimeDays))
     ? Math.max(0, Math.min(3650, Math.trunc(Number(input.leadTimeDays))))
@@ -249,6 +332,8 @@ async function normalizeProductInput(input: ProductInput) {
     specs,
     tags,
     imageUrl,
+    images,
+    videoUrl,
     moq,
     unit,
     leadTimeDays,
@@ -277,6 +362,7 @@ export async function createProduct(input: ProductInput): Promise<Product> {
       slug,
       specs: data.specs as Prisma.InputJsonValue,
       tags: data.tags as Prisma.InputJsonValue,
+      images: data.images as Prisma.InputJsonValue,
     },
   });
 }
@@ -295,6 +381,7 @@ export async function updateProduct(id: string, input: ProductInput): Promise<Pr
       slug,
       specs: data.specs as Prisma.InputJsonValue,
       tags: data.tags as Prisma.InputJsonValue,
+      images: data.images as Prisma.InputJsonValue,
     },
   });
 }
