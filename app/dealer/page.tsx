@@ -79,7 +79,7 @@ export default async function DealerOverviewPage() {
       </div>
 
       {dealer.tier === "PRIME" ? (
-        <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-[#f3d5ba] bg-[#fff8f0] px-5 py-3.5">
+        <div className="mt-6 flex flex-wrap items-center gap-3 border border-rule bg-white px-5 py-3.5">
           <StatusPill status="PRIME" />
           <p className="text-sm leading-relaxed text-ink">
             <strong>Prime Dealer.</strong> Your dealership is prioritised in matching and notified
@@ -87,7 +87,7 @@ export default async function DealerOverviewPage() {
           </p>
         </div>
       ) : (
-        <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-rule bg-white px-5 py-3.5">
+        <div className="mt-6 flex flex-wrap items-center gap-3 border border-rule bg-white px-5 py-3.5">
           <StatusPill status="STANDARD" />
           <p className="text-sm leading-relaxed text-ink-soft">
             <strong className="text-ink">Listed Dealer.</strong> Prime Dealers are notified first for
@@ -104,8 +104,8 @@ export default async function DealerOverviewPage() {
         {stats.map((stat) => (
           <div key={stat.label} className="card p-4 sm:p-5">
             <p
-              className={`font-laila text-3xl font-bold ${
-                stat.highlight ? "text-brand-deep" : "text-ink"
+              className={`font-manrope text-3xl font-bold ${
+                "text-ink"
               }`}
             >
               {stat.value}
@@ -127,7 +127,7 @@ export default async function DealerOverviewPage() {
           {awaiting.length === 0 ? (
             <div className="card mt-4 flex flex-col items-center gap-3 px-6 py-12 text-center">
               <span
-                className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#fff1e3] text-brand-deep"
+                className="inline-flex h-12 w-12 items-center justify-center bg-mist text-ink"
                 aria-hidden="true"
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -175,7 +175,7 @@ export default async function DealerOverviewPage() {
                         <h3 className="mt-1.5 text-[17px] font-semibold leading-snug text-ink">
                           <Link
                             href={`/dealer/rfqs/${rfq.inquiryId}`}
-                            className="hover:text-brand-deep"
+                            className="hover:underline hover:decoration-1 hover:underline-offset-4"
                           >
                             {rfq.inquiry.title}
                           </Link>
@@ -234,7 +234,7 @@ export default async function DealerOverviewPage() {
                           <td>
                             <Link
                               href={`/dealer/rfqs/${rfq.inquiryId}`}
-                              className="font-semibold text-ink hover:text-brand-deep"
+                              className="font-semibold text-ink hover:underline hover:decoration-1 hover:underline-offset-4"
                             >
                               {rfq.inquiry.title}
                             </Link>
@@ -290,7 +290,7 @@ export default async function DealerOverviewPage() {
               <h2 className="text-lg font-semibold text-ink">
                 Notifications{" "}
                 {unreadCount > 0 && (
-                  <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 align-middle text-[11px] font-bold text-white">
+                  <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center bg-ink px-1.5 align-middle text-[11px] font-bold text-white">
                     {unreadCount}
                   </span>
                 )}
@@ -314,12 +314,12 @@ export default async function DealerOverviewPage() {
             ) : (
               <ul className="mt-3 flex flex-col gap-3">
                 {notifications.map((notification) => (
-                  <li key={notification.id} className="rounded-xl border border-rule bg-paper p-3.5">
+                  <li key={notification.id} className="border border-rule bg-mist p-3.5">
                     <div className="flex items-start justify-between gap-2">
                       <p className="text-[13px] font-semibold leading-snug text-ink">
                         {!notification.readAt && (
                           <span
-                            className="mr-1.5 inline-block h-2 w-2 rounded-full bg-brand align-middle"
+                            className="mr-1.5 inline-block h-2 w-2 bg-ink align-middle"
                             aria-label="Unread"
                           />
                         )}
@@ -361,7 +361,7 @@ export default async function DealerOverviewPage() {
             ) : (
               <ul className="mt-3 flex flex-col gap-3">
                 {reviews.map((review) => (
-                  <li key={review.id} className="rounded-xl border border-rule bg-paper p-3.5">
+                  <li key={review.id} className="border border-rule bg-mist p-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <Stars rating={review.rating} size={13} showValue />
                       <span className="text-[11px] text-ink-soft">{formatDate(review.createdAt)}</span>

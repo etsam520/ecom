@@ -13,7 +13,7 @@ export type ContentFaq = {
 export const BUYER_STEPS: ContentStep[] = [
   {
     title: "Build your inquiry list",
-    body: "Browse the industrial categories and add every product you need, with the quantity you want quoted. Your list is kept on your device until you send it. If a search comes up empty, describe your requirement on the results page and matching dealers can still quote it.",
+    body: "Browse the industrial categories and add every product you need, with the quantity you want quoted. Your list is kept on your device until you send it. If a search comes up empty or the exact product is not listed, describe your requirement with its specifications and matching dealers can still quote it.",
   },
   {
     title: "Describe delivery & requirements",
@@ -63,7 +63,7 @@ export const FAQS: ContentFaq[] = [
   },
   {
     q: "What if the product I need is not listed?",
-    a: "When a product search returns no results, describe your requirement in the form on that page — quantity, specifications, brand preferences and delivery details. We match it to active dealers who supply the relevant categories or brands, or to Prime Dealers when nothing more specific matches. Dealers quote the requirement as a single lot, and you can message them to clarify the specification just like any other inquiry.",
+    a: "When a product search returns no results or the product you need is unavailable, use the requirement form on the products page to describe what you need — quantity, specifications, brand preferences and delivery details. We match it to active dealers who supply the relevant categories or brands, or to Prime Dealers when nothing more specific matches. Dealers quote the requirement as a single lot, and you can message them to clarify the specification just like any other inquiry.",
   },
   {
     q: "What is a Prime Dealer?",

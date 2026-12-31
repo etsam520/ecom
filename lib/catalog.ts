@@ -295,17 +295,73 @@ export const DEALER_VISIBILITY_FIELDS = [
 export type DealerVisibilityField = (typeof DEALER_VISIBILITY_FIELDS)[number];
 export type DealerVisibility = Record<DealerVisibilityField, boolean>;
 
+export const DEALER_VISIBILITY_COPY: Record<
+  DealerVisibilityField,
+  { label: string; hint: string }
+> = {
+  companyName: { label: "Company name", hint: "Public company name shown to buyers." },
+  supplyRange: { label: "Supply range & regions", hint: "Where the dealer supplies to." },
+  logoUrl: { label: "Logo", hint: "Uploaded logo (or generated initials) on the profile." },
+  coverImageUrl: { label: "Cover image", hint: "Banner shown at the top of the profile." },
+  description: { label: "About", hint: "Description of what the dealer supplies." },
+  brands: { label: "Brands", hint: "Brand lines buyers can search by." },
+  categories: { label: "Product categories", hint: "Categories the dealer is matched to." },
+  highlights: { label: "Highlights", hint: "Bullet points on the dealer profile." },
+  contactName: { label: "Contact name", hint: "The person buyers can address." },
+  contactRole: { label: "Contact role", hint: "Job title next to the contact name." },
+  email: { label: "Business email", hint: "Direct email link on the dealer profile." },
+  phone: { label: "Phone", hint: "Phone and WhatsApp link on the dealer profile." },
+  website: { label: "Website", hint: "Link to the dealer's company website." },
+  address: { label: "Address", hint: "Shown as the dealer's location." },
+};
+
+function visibilityRecord(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
+}
+
 export function normalizeVisibility(value: unknown): DealerVisibility {
-  const record =
-    value && typeof value === "object" && !Array.isArray(value)
-      ? (value as Record<string, unknown>)
-      : null;
+  const record = visibilityRecord(value);
   const visibility = {} as DealerVisibility;
   for (const field of DEALER_VISIBILITY_FIELDS) {
     visibility[field] =
       record && typeof record[field] === "boolean" ? (record[field] as boolean) : true;
   }
   return visibility;
+}
+
+export function visibilityWithOverrides(base: unknown, overrides: unknown): DealerVisibility {
+  const visibility = normalizeVisibility(base);
+  const record = visibilityRecord(overrides);
+  if (!record) return visibility;
+  for (const field of DEALER_VISIBILITY_FIELDS) {
+    if (typeof record[field] === "boolean") {
+      visibility[field] = record[field] as boolean;
+    }
+  }
+  return visibility;
+}
+
+export function visibilityOverridesFor(
+  base: DealerVisibility,
+  next: DealerVisibility,
+): Partial<DealerVisibility> | null {
+  const overrides: Partial<DealerVisibility> = {};
+  let hasOverride = false;
+  for (const field of DEALER_VISIBILITY_FIELDS) {
+    if (next[field] !== base[field]) {
+      overrides[field] = next[field];
+      hasOverride = true;
+    }
+  }
+  return hasOverride ? overrides : null;
+}
+
+export function visibilityOverrideFields(value: unknown): DealerVisibilityField[] {
+  const record = visibilityRecord(value);
+  if (!record) return [];
+  return DEALER_VISIBILITY_FIELDS.filter((field) => typeof record[field] === "boolean");
 }
 
 export const COUNTRIES = [

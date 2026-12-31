@@ -1,32 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #ec740a;
-  --color-brand-bright: #f67a0a;
-  --color-brand-soft: #f79445;
-  --color-brand-deep: #b45309;
-  --color-ink: #17222e;
-  --color-ink-soft: #5d6874;
-  --color-paper: #fffdf9;
-  --color-mist: #f7f4ef;
-  --color-rule: #e4ded6;
-  --color-rule-strong: #d6cec3;
-  --font-laila: "Laila", ui-serif, Georgia, serif;
+  --color-brand: #171717;
+  --color-brand-bright: #2e2e2e;
+  --color-brand-soft: #dadad7;
+  --color-brand-deep: #171717;
+  --color-ink: #171717;
+  --color-ink-soft: #5c5c5c;
+  --color-paper: #f4f4f2;
+  --color-mist: #f4f4f2;
+  --color-rule: #dadad7;
+  --color-rule-strong: #c4c4bf;
+  --font-manrope: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --radius: 0px;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+  --radius-full: 0px;
 }
 
 :root {
-  --paper: #ffffff;
+  --paper: #f4f4f2;
   --white: #ffffff;
-  --ink: #17222e;
-  --ink-soft: #5d6874;
-  --rule: #e4ded6;
-  --rule-strong: #d6cec3;
-  --ember: #ec740a;
-  --ember-deep: #b45309;
-  --ember-soft: #f79445;
-  --mist: #f7f4ef;
-  --navy-soft: #22303f;
+  --ink: #171717;
+  --ink-soft: #5c5c5c;
+  --rule: #dadad7;
+  --rule-strong: #c4c4bf;
+  --ember: #171717;
+  --ember-deep: #171717;
+  --ember-soft: #dadad7;
+  --mist: #f4f4f2;
+  --navy-soft: #2a2a2a;
   --green: #157347;
   --green-bg: #e8f7ee;
   --red: #b42318;
@@ -51,11 +61,12 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-laila), "Laila", Georgia, serif;
+  font-family: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em;
 }
 
 ::selection {
-  background: rgba(236, 116, 10, 0.22);
+  background: rgba(23, 23, 23, 0.14);
 }
 
 @layer components {
@@ -67,10 +78,10 @@ h4 {
   }
 
   .display {
-    font-family: var(--font-laila), "Laila", Georgia, serif;
+    font-family: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
     font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.01em;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
     color: var(--ink);
   }
 
@@ -79,11 +90,11 @@ h4 {
     align-items: center;
     gap: 8px;
     font-family: var(--font-inter), sans-serif;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--ember-deep);
+    color: var(--ink-soft);
   }
 
   .kicker::before {
@@ -91,7 +102,7 @@ h4 {
     width: 22px;
     height: 2px;
     background: var(--ember);
-    border-radius: 2px;
+    border-radius: 0;
   }
 
   .lead {
@@ -106,7 +117,7 @@ h4 {
     justify-content: center;
     gap: 8px;
     padding: 11px 20px;
-    border-radius: 10px;
+    border-radius: 0;
     border: 1px solid transparent;
     font-family: var(--font-inter), sans-serif;
     font-size: 14px;
@@ -116,15 +127,13 @@ h4 {
     white-space: nowrap;
     cursor: pointer;
     transition:
-      background-color 0.18s ease,
-      border-color 0.18s ease,
-      color 0.18s ease,
-      box-shadow 0.18s ease,
-      transform 0.18s ease;
+      background-color 0.16s ease,
+      border-color 0.16s ease,
+      color 0.16s ease;
   }
 
   .btn:disabled {
-    opacity: 0.6;
+    opacity: 0.55;
     cursor: not-allowed;
   }
 
@@ -134,29 +143,30 @@ h4 {
   .textarea:focus-visible,
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid var(--ember);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
 
   .btn-primary {
-    background: var(--ember);
+    background: var(--ink);
     color: #fff;
-    box-shadow: 0 8px 18px -8px rgba(236, 116, 10, 0.65);
+    border-color: var(--ink);
   }
 
   .btn-primary:hover:not(:disabled) {
-    background: var(--ember-deep);
-    transform: translateY(-1px);
+    background: #2e2e2e;
+    border-color: #2e2e2e;
   }
 
   .btn-dark {
     background: var(--ink);
     color: #fff;
+    border-color: var(--ink);
   }
 
   .btn-dark:hover:not(:disabled) {
-    background: var(--navy-soft);
-    transform: translateY(-1px);
+    background: #2e2e2e;
+    border-color: #2e2e2e;
   }
 
   .btn-outline {
@@ -176,12 +186,12 @@ h4 {
   }
 
   .btn-ghost:hover:not(:disabled) {
-    background: var(--mist);
+    background: rgba(255, 255, 255, 0.75);
   }
 
   .btn-danger {
     background: #fff;
-    border-color: #f2c4bf;
+    border-color: #e6b8b2;
     color: var(--red);
   }
 
@@ -196,19 +206,18 @@ h4 {
 
   .btn-green:hover:not(:disabled) {
     background: #115c39;
-    transform: translateY(-1px);
   }
 
   .btn-sm {
     padding: 7px 13px;
     font-size: 12.5px;
-    border-radius: 8px;
+    border-radius: 0;
   }
 
   .btn-lg {
     padding: 14px 26px;
     font-size: 15px;
-    border-radius: 12px;
+    border-radius: 0;
   }
 
   .input,
@@ -217,7 +226,7 @@ h4 {
     width: 100%;
     background: var(--white);
     border: 1px solid var(--rule-strong);
-    border-radius: 10px;
+    border-radius: 0;
     padding: 10px 12px;
     font-family: var(--font-inter), sans-serif;
     font-size: 14px;
@@ -230,15 +239,21 @@ h4 {
 
   .input::placeholder,
   .textarea::placeholder {
-    color: #98a2ad;
+    color: #7a7a75;
+  }
+
+  .input:hover,
+  .select:hover,
+  .textarea:hover {
+    border-color: #a3a39d;
   }
 
   .input:focus,
   .select:focus,
   .textarea:focus {
     outline: none;
-    border-color: var(--ember);
-    box-shadow: 0 0 0 3px rgba(236, 116, 10, 0.14);
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.08);
   }
 
   .textarea {
@@ -249,7 +264,7 @@ h4 {
   .label {
     display: block;
     margin-bottom: 6px;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -259,8 +274,8 @@ h4 {
   .card {
     background: var(--white);
     border: 1px solid var(--rule);
-    border-radius: 16px;
-    box-shadow: 0 1px 2px rgba(23, 34, 46, 0.04);
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .card-pad {
@@ -271,8 +286,8 @@ h4 {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 3px 10px;
-    border-radius: 999px;
+    padding: 3px 8px;
+    border-radius: 0;
     border: 1px solid transparent;
     font-family: var(--font-inter), sans-serif;
     font-size: 10.5px;
@@ -284,49 +299,49 @@ h4 {
   }
 
   .badge-ember {
-    background: #fff1e3;
-    border-color: #f8cf9c;
-    color: var(--ember-deep);
+    background: #ededea;
+    border-color: #bdbdb7;
+    color: var(--ink);
   }
 
   .badge-prime {
-    background: linear-gradient(135deg, #fff6e6, #ffe8c7);
-    border-color: #f0c17a;
-    color: #92400e;
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
   }
 
   .badge-green {
     background: var(--green-bg);
-    border-color: #bfe5cf;
+    border-color: #b9ddc8;
     color: var(--green);
   }
 
   .badge-red {
     background: var(--red-bg);
-    border-color: #f2c4bf;
+    border-color: #e6b8b2;
     color: var(--red);
   }
 
   .badge-slate {
-    background: #eef1f4;
-    border-color: #dbe1e8;
-    color: #44546a;
+    background: var(--mist);
+    border-color: var(--rule);
+    color: #4d4d4d;
   }
 
   .badge-blue {
     background: var(--blue-bg);
-    border-color: #c4d8f2;
+    border-color: #bdd1eb;
     color: var(--blue);
   }
 
   .badge-dark {
-    background: rgba(23, 34, 46, 0.92);
-    border-color: rgba(255, 255, 255, 0.14);
+    background: var(--ink);
+    border-color: var(--ink);
     color: #fff;
   }
 
   .alert {
-    border-radius: 12px;
+    border-radius: 0;
     padding: 12px 14px;
     font-size: 13.5px;
     line-height: 1.5;
@@ -335,26 +350,26 @@ h4 {
 
   .alert-error {
     background: var(--red-bg);
-    border-color: #f2c4bf;
+    border-color: #e6b8b2;
     color: #8f1d14;
   }
 
   .alert-success {
     background: var(--green-bg);
-    border-color: #bfe5cf;
+    border-color: #b9ddc8;
     color: #105c37;
   }
 
   .alert-info {
-    background: #fff7ec;
-    border-color: #f6d6ae;
-    color: #7a430b;
+    background: var(--white);
+    border-color: var(--rule);
+    color: var(--ink-soft);
   }
 
   .table-wrap {
     overflow-x: auto;
     border: 1px solid var(--rule);
-    border-radius: 14px;
+    border-radius: 0;
     background: var(--white);
   }
 
@@ -388,17 +403,20 @@ h4 {
   }
 
   .data-table tbody tr:hover td {
-    background: #fcfaf6;
+    background: #fafaf8;
   }
 
   .link-ember {
-    color: var(--ember-deep);
+    color: var(--ink);
     font-weight: 600;
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
   }
 
   .link-ember:hover {
-    text-decoration: underline;
+    text-decoration-color: var(--ink);
   }
 
   .prose-copy p {
@@ -429,23 +447,42 @@ h4 {
     background: var(--ink);
     color: #fff;
     padding: 12px 16px;
-    border-radius: 12px;
-    box-shadow: 0 18px 40px -12px rgba(23, 34, 46, 0.5);
+    border-radius: 0;
+    border: 1px solid var(--ink);
+    box-shadow: 0 12px 28px -16px rgba(23, 23, 23, 0.45);
     font-size: 13.5px;
     max-width: min(92vw, 420px);
     animation: toast-in 0.25s ease both;
   }
 
   .dot-grid {
-    background-image: radial-gradient(rgba(23, 34, 46, 0.14) 1px, transparent 1px);
-    background-size: 18px 18px;
+    background-image: radial-gradient(rgba(23, 23, 23, 0.12) 1px, transparent 1px);
+    background-size: 20px 20px;
   }
 
   .hero-glow {
-    background:
-      radial-gradient(circle at 12% 12%, rgba(236, 116, 10, 0.13), transparent 36%),
-      radial-gradient(circle at 88% 20%, rgba(23, 34, 46, 0.09), transparent 40%),
-      linear-gradient(180deg, var(--paper), #ffffff);
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(rgba(23, 23, 23, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23, 23, 23, 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: center top;
+  }
+}
+
+@layer utilities {
+  .rounded,
+  .rounded-full,
+  .rounded-sm,
+  .rounded-md,
+  .rounded-lg,
+  .rounded-xl,
+  .rounded-2xl,
+  .rounded-3xl,
+  .rounded-4xl,
+  .rounded-br-md,
+  .rounded-bl-md {
+    border-radius: 0 !important;
   }
 }
 

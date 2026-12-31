@@ -31,7 +31,7 @@ export default function AdminNav() {
             aria-current={active ? "page" : undefined}
             className={`shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
               active
-                ? "bg-white text-ink shadow-[0_1px_2px_rgba(0,0,0,0.25)]"
+                ? "bg-white text-ink"
                 : "text-white/65 hover:bg-white/10 hover:text-white"
             }`}
           >

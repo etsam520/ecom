@@ -12,8 +12,8 @@ export const site = {
   communityEmail: "community@firmexpo.com",
   locale: "en_US",
   language: "en",
-  themeColor: "#ec740a",
-  backgroundColor: "#fffdf9",
+  themeColor: "#171717",
+  backgroundColor: "#f4f4f2",
 } as const;
 
 export const MAX_INQUIRY_DEALERS = Math.max(

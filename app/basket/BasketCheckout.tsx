@@ -7,6 +7,7 @@ import { createInquiryAction } from "@/app/actions/inquiry";
 import CategoryArt from "@/components/CategoryArt";
 import CategoryThumbnail from "@/components/CategoryThumbnail";
 import { useBasket } from "@/components/providers/BasketProvider";
+import RequirementForm from "@/components/RequirementForm";
 import SubmitButton from "@/components/SubmitButton";
 import { IDLE_ACTION_STATE } from "@/lib/action-state";
 import { categoryArt, type ArtKey } from "@/lib/catalog";
@@ -48,20 +49,41 @@ export default function BasketCheckout({
 
   if (items.length === 0) {
     return (
-      <div className="card mt-8 flex flex-col items-center gap-4 px-6 py-16 text-center">
-        <CategoryArt art="handling" className="h-28 w-44 rounded-2xl opacity-95" />
-        <h2 className="text-xl font-semibold text-ink">Your inquiry list is empty</h2>
-        <p className="max-w-md text-sm leading-relaxed text-ink-soft">
-          Browse the catalog and add the products you need with the quantities you want to quote.
-          You can add items from several categories in one inquiry.
-        </p>
-        <div className="flex flex-wrap justify-center gap-2">
-          <Link href="/products" className="btn btn-primary">
-            Browse products
-          </Link>
-          <Link href="/categories" className="btn btn-outline">
-            Shop by category
-          </Link>
+      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_420px] lg:items-start">
+        <div className="card flex flex-col items-center gap-4 px-6 py-12 text-center">
+          <CategoryArt art="handling" className="h-28 w-44 border border-rule" />
+          <h2 className="text-xl font-semibold text-ink">Your inquiry list is empty</h2>
+          <p className="max-w-md text-sm leading-relaxed text-ink-soft">
+            Browse the catalog and add the products you need with the quantities you want to quote.
+            You can add items from several categories in one inquiry.
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Link href="/products" className="btn btn-primary">
+              Browse products
+            </Link>
+            <Link href="/categories" className="btn btn-outline">
+              Shop by category
+            </Link>
+          </div>
+        </div>
+
+        <div id="requirement" className="card scroll-mt-24 p-5 sm:p-6">
+          <span className="kicker">Can’t find the product?</span>
+          <h2 className="mt-2 text-lg font-semibold text-ink">
+            Describe your requirement and let dealers quote
+          </h2>
+          <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">
+            If the product you need is not listed or unavailable, tell us what you are after —
+            include specifications, quantity and delivery details. Matching dealers are notified
+            and their quotes arrive on your inquiry page.
+          </p>
+          <RequirementForm
+            user={user}
+            countries={countries}
+            defaultCountry={defaultCountry}
+            nextPath="/basket"
+            contextKey="basket-empty"
+          />
         </div>
       </div>
     );
@@ -87,7 +109,7 @@ export default function BasketCheckout({
                   category={
                     categoryMedia[item.categorySlug] ?? { art: categoryArt(item.categorySlug), thumbnailUrl: "" }
                   }
-                  className="h-24 w-full rounded-xl sm:w-36"
+                  className="h-24 w-full border border-rule sm:w-36"
                 />
               </Link>
               <div className="min-w-0 flex-1">
@@ -99,7 +121,7 @@ export default function BasketCheckout({
                 </div>
                 <Link
                   href={item.slug ? `/products/${item.slug}` : "/products"}
-                  className="mt-1.5 block text-[15px] font-semibold leading-snug text-ink hover:text-brand-deep"
+                  className="mt-1.5 block text-[15px] font-semibold leading-snug text-ink hover:underline hover:decoration-1 hover:underline-offset-4"
                 >
                   {item.name}
                 </Link>
@@ -180,7 +202,7 @@ export default function BasketCheckout({
                 name="items"
                 value={JSON.stringify(items.map((item) => ({ productId: item.productId, quantity: item.quantity })))}
               />
-              <div className="rounded-xl bg-mist px-3.5 py-2.5 text-[13px] text-ink-soft">
+              <div className="border border-rule bg-mist px-3.5 py-2.5 text-[13px] text-ink-soft">
                 Sending as <strong className="text-ink">{user.name}</strong>
                 {user.company ? ` · ${user.company}` : ""}
                 {user.role !== "BUYER" ? ` (${user.role.toLowerCase()} account)` : ""}

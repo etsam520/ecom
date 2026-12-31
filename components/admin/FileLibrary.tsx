@@ -229,7 +229,7 @@ export default function FileLibrary({
           if (dropped.length > 0) void handleFiles(dropped);
         }}
         className={`rounded-2xl border-2 border-dashed p-6 text-center transition-colors ${
-          dragging ? "border-ember bg-ember/5" : "border-rule bg-paper"
+          dragging ? "border-ink bg-mist" : "border-rule bg-paper"
         }`}
       >
         <input
@@ -325,7 +325,7 @@ export default function FileLibrary({
                 </option>
               ))}
             </select>
-            <div className="flex rounded-full border border-rule bg-white p-0.5" role="group" aria-label="Filter by type">
+            <div className="flex border border-rule bg-white p-0.5" role="group" aria-label="Filter by type">
               {(
                 [
                   { value: "all", label: "All" },
@@ -338,7 +338,7 @@ export default function FileLibrary({
                   type="button"
                   onClick={() => setTypeFilter(option.value)}
                   aria-pressed={typeFilter === option.value}
-                  className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`px-3 py-1.5 text-xs font-semibold transition-colors ${
                     typeFilter === option.value ? "bg-ink text-white" : "text-ink-soft hover:text-ink"
                   }`}
                 >
@@ -389,7 +389,7 @@ export default function FileLibrary({
                     />
                   ) : (
                     <span className="flex h-full w-full flex-col items-center justify-center gap-1 px-3 text-center">
-                      <span className="font-laila text-2xl font-bold tracking-wide text-ink">
+                      <span className="font-manrope text-2xl font-bold tracking-wide text-ink">
                         {file.format || "FILE"}
                       </span>
                       <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
@@ -397,7 +397,7 @@ export default function FileLibrary({
                       </span>
                     </span>
                   )}
-                  <span className="absolute left-2 top-2 rounded-full bg-ink/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
+                  <span className="absolute left-2 top-2 bg-ink/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
                     {file.folder}
                   </span>
                 </a>

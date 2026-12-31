@@ -137,7 +137,7 @@ export default function RequirementForm({
       )}
 
       {user ? (
-        <div className="rounded-xl bg-mist px-3.5 py-2.5 text-[13px] text-ink-soft">
+        <div className="border border-rule bg-mist px-3.5 py-2.5 text-[13px] text-ink-soft">
           Sending as <strong className="text-ink">{user.name}</strong>
           {user.company ? ` · ${user.company}` : ""}
           {user.role !== "BUYER" ? ` (${user.role.toLowerCase()} account)` : ""}

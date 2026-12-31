@@ -100,7 +100,7 @@ export default function HowItWorksPage() {
         <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {BUYER_STEPS.map((step, index) => (
             <li key={step.title} id={`step-${index + 1}`} className="card flex scroll-mt-24 flex-col gap-2.5 p-6">
-              <span className="font-laila text-3xl font-bold text-brand/35">
+              <span className="font-manrope text-3xl font-bold leading-none text-rule-strong">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h3 className="text-lg font-semibold leading-snug text-ink">{step.title}</h3>
@@ -117,7 +117,7 @@ export default function HowItWorksPage() {
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {DEALER_STEPS.map((step, index) => (
               <div key={step.title} className="card flex flex-col gap-2.5 p-6">
-                <span className="font-laila text-3xl font-bold text-brand/35">
+                <span className="font-manrope text-3xl font-bold leading-none text-rule-strong">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <h3 className="text-[17px] font-semibold leading-snug text-ink">{step.title}</h3>
@@ -133,10 +133,10 @@ export default function HowItWorksPage() {
         <h2 className="display mt-3 text-[clamp(26px,3vw,36px)]">Frequently asked</h2>
         <div className="mt-8 grid gap-4 lg:grid-cols-2">
           {FAQS.map((faq) => (
-            <details key={faq.q} className="card group p-5 open:shadow-[0_18px_40px_-28px_rgba(23,34,46,0.35)]">
+            <details key={faq.q} className="card group p-5">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-[15px] font-semibold text-ink">
                 <span>{faq.q}</span>
-                <span className="mt-0.5 shrink-0 text-brand transition-transform group-open:rotate-45" aria-hidden="true">
+                <span className="mt-0.5 shrink-0 text-ink transition-transform group-open:rotate-45" aria-hidden="true">
                   ＋
                 </span>
               </summary>
@@ -144,18 +144,18 @@ export default function HowItWorksPage() {
             </details>
           ))}
         </div>
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl bg-ink p-6 text-white sm:flex-row sm:items-center sm:p-8">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 bg-ink p-6 text-white sm:flex-row sm:items-center sm:p-8">
           <div>
             <h2 className="text-xl font-semibold !text-white">Still have a question?</h2>
             <p className="mt-1 text-sm text-white/70">
               Write to us at{" "}
-              <a href="mailto:info@firmexpo.com" className="text-brand-soft underline">info@firmexpo.com</a>{" "}
+              <a href="mailto:info@firmexpo.com" className="text-white underline decoration-white/40 underline-offset-2 hover:decoration-white">info@firmexpo.com</a>{" "}
               or{" "}
-              <a href="mailto:community@firmexpo.com" className="text-brand-soft underline">community@firmexpo.com</a>{" "}
+              <a href="mailto:community@firmexpo.com" className="text-white underline decoration-white/40 underline-offset-2 hover:decoration-white">community@firmexpo.com</a>{" "}
               for dealer listing help.
             </p>
           </div>
-          <Link href="/basket" className="btn btn-primary shrink-0">Start an inquiry</Link>
+          <Link href="/basket" className="btn shrink-0 border border-white bg-white text-ink hover:bg-white/90">Start an inquiry</Link>
         </div>
       </section>
     </div>

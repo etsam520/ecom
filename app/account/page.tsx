@@ -56,7 +56,7 @@ export default async function AccountPage() {
           { value: awardedCount, label: "Deals agreed" },
         ].map((stat) => (
           <div key={stat.label} className="card p-4 sm:p-5">
-            <p className="font-laila text-3xl font-bold text-ink">{stat.value}</p>
+            <p className="font-manrope text-3xl font-bold text-ink">{stat.value}</p>
             <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-soft">
               {stat.label}
             </p>
@@ -73,7 +73,7 @@ export default async function AccountPage() {
 
           {inquiries.length === 0 ? (
             <div className="card mt-4 flex flex-col items-center gap-3 px-6 py-14 text-center">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#fff1e3] text-2xl text-brand-deep">⇄</span>
+              <span className="inline-flex h-12 w-12 items-center justify-center bg-mist text-2xl text-ink">⇄</span>
               <h3 className="text-lg font-semibold text-ink">You have not sent an inquiry yet</h3>
               <p className="max-w-md text-sm leading-relaxed text-ink-soft">
                 Add products to your inquiry list and send one request. Matching dealers — Prime
@@ -90,7 +90,7 @@ export default async function AccountPage() {
                   .join(" · ");
                 const extra = inquiry.items.length > 2 ? ` +${inquiry.items.length - 2} more` : "";
                 return (
-                  <article key={inquiry.id} className="card p-5 transition-shadow hover:shadow-[0_18px_40px_-28px_rgba(23,34,46,0.35)]">
+                  <article key={inquiry.id} className="card p-5">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
@@ -98,7 +98,7 @@ export default async function AccountPage() {
                           <StatusPill status={inquiry.status} />
                         </div>
                         <h3 className="mt-1.5 text-[17px] font-semibold leading-snug text-ink">
-                          <Link href={`/inquiries/${inquiry.id}`} className="hover:text-brand-deep">
+                          <Link href={`/inquiries/${inquiry.id}`} className="hover:underline hover:decoration-1 hover:underline-offset-4">
                             {inquiry.title}
                           </Link>
                         </h3>
@@ -112,7 +112,7 @@ export default async function AccountPage() {
                           {inquiry._count.quotes === 1 ? "quote" : "quotes"}
                         </p>
                         {inquiry.awardedQuote && (
-                          <p className="mt-2.5 inline-flex flex-wrap items-center gap-2 rounded-lg bg-[#e8f7ee] px-3 py-1.5 text-[13px] font-medium text-[#105c37]">
+                          <p className="mt-2.5 inline-flex flex-wrap items-center gap-2 bg-[#e8f7ee] px-3 py-1.5 text-[13px] font-medium text-[#105c37]">
                             Deal agreed with {inquiry.awardedQuote.dealer.name} —{" "}
                             {formatCurrency(inquiry.awardedQuote.totalAmount, inquiry.awardedQuote.currency)}
                           </p>
@@ -135,7 +135,7 @@ export default async function AccountPage() {
               <h2 className="text-lg font-semibold text-ink">
                 Notifications{" "}
                 {unreadCount > 0 && (
-                  <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 align-middle text-[11px] font-bold text-white">
+                  <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center bg-ink px-1.5 align-middle text-[11px] font-bold text-white">
                     {unreadCount}
                   </span>
                 )}
@@ -156,11 +156,11 @@ export default async function AccountPage() {
             ) : (
               <ul className="mt-3 flex flex-col gap-3">
                 {notifications.map((notification) => (
-                  <li key={notification.id} className="rounded-xl border border-rule bg-paper p-3.5">
+                  <li key={notification.id} className="border border-rule bg-mist p-3.5">
                     <div className="flex items-start justify-between gap-2">
                       <p className="text-[13px] font-semibold leading-snug text-ink">
                         {!notification.readAt && (
-                          <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-brand align-middle" aria-label="Unread" />
+                          <span className="mr-1.5 inline-block h-2 w-2 bg-ink align-middle" aria-label="Unread" />
                         )}
                         {notification.title}
                       </p>
@@ -208,7 +208,7 @@ export default async function AccountPage() {
                 </div>
               )}
             </dl>
-            <p className="mt-4 rounded-xl bg-mist p-3 text-xs leading-relaxed text-ink-soft">
+            <p className="mt-4 border border-rule bg-mist p-3 text-xs leading-relaxed text-ink-soft">
               Your email and phone are shared with a dealer only after you accept their quote. Until
               then, dealers see your name, company and delivery destination.
             </p>

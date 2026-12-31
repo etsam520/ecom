@@ -115,7 +115,7 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
         <div className="flex flex-col gap-5">
           <ProductMedia
             product={product}
-            className="aspect-[16/11] w-full overflow-hidden rounded-2xl border border-rule shadow-sm"
+            className="aspect-[16/11] w-full overflow-hidden border border-rule"
           />
           <div className="grid grid-cols-3 gap-3">
             <div className="card p-4">
@@ -227,7 +227,7 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
                 <Link
                   key={tag}
                   href={`/products?q=${encodeURIComponent(tag)}`}
-                  className="badge badge-slate normal-case tracking-normal hover:border-brand-soft hover:text-brand-deep"
+                  className="badge badge-slate normal-case tracking-normal hover:border-ink hover:text-ink"
                 >
                   {tag}
                 </Link>

@@ -1,7 +1,7 @@
 import type { Dealer as PrismaDealer, DealerTier, DealerSource, SupplyRange } from "@prisma/client";
 import {
   SUPPLY_REGION_LABELS,
-  normalizeVisibility,
+  visibilityWithOverrides,
   type DealerVisibility,
 } from "@/lib/catalog";
 import { parseStringList } from "@/lib/format";
@@ -28,6 +28,7 @@ export type DealerLike = Pick<
   | "supplyRange"
   | "supplyRegions"
   | "visibility"
+  | "adminVisibility"
   | "isActive"
   | "tier"
   | "ratingAvg"
@@ -73,8 +74,10 @@ function isSafeUrl(value: string): boolean {
   }
 }
 
-export function dealerVisibility(row: Pick<DealerLike, "visibility">): DealerVisibility {
-  return normalizeVisibility(row.visibility);
+export function dealerVisibility(
+  row: Pick<DealerLike, "visibility" | "adminVisibility">,
+): DealerVisibility {
+  return visibilityWithOverrides(row.visibility, row.adminVisibility);
 }
 
 export function toPublicDealer(row: DealerLike): PublicDealer {

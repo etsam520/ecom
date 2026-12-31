@@ -22,8 +22,8 @@ export default function RegisterForm({
   const [dealerState, dealerAction] = useActionState(claimDealerAction, IDLE_ACTION_STATE);
 
   const tabClass = (value: Tab) =>
-    `flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
-      tab === value ? "bg-ink text-white shadow-sm" : "text-ink-soft hover:bg-mist hover:text-ink"
+    `flex-1 px-4 py-2.5 text-sm font-semibold transition-colors ${
+      tab === value ? "bg-ink text-white" : "text-ink-soft hover:bg-white hover:text-ink"
     }`;
 
   return (
@@ -37,7 +37,7 @@ export default function RegisterForm({
           : "Already listed in the FirmExpo dealer directory? Register with the business email on your listing to activate your dealer portal."}
       </p>
 
-      <div className="mt-5 flex gap-1.5 rounded-2xl border border-rule bg-paper p-1.5" role="tablist" aria-label="Account type">
+      <div className="mt-5 flex gap-1.5 border border-rule bg-mist p-1.5" role="tablist" aria-label="Account type">
         <button type="button" role="tab" aria-selected={tab === "buyer"} className={tabClass("buyer")} onClick={() => setTab("buyer")}>
           I&apos;m a buyer
         </button>

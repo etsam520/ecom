@@ -37,7 +37,7 @@ export default function DeleteCategoryButton({
   return (
     <form
       action={formAction}
-      className="flex w-72 max-w-full flex-col gap-2 rounded-xl border border-[#f2c4bf] bg-[#fdf3f2] p-3 text-left"
+      className="flex w-72 max-w-full flex-col gap-2 rounded-xl border border-[#e6b8b2] bg-[#fdf3f2] p-3 text-left"
     >
       <input type="hidden" name="id" value={categoryId} />
       <p className="text-xs leading-relaxed text-ink">

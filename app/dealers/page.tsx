@@ -233,19 +233,25 @@ export default async function DealersPage({ searchParams }: { searchParams: Sear
             </>
           )}
         </p>
-        <Link href="/products" className="link-ember text-sm">
-          Send an inquiry instead →
+        <Link href="/products?requirement=1#requirement" className="link-ember text-sm">
+          Post a requirement instead →
         </Link>
       </div>
 
       {result.dealers.length === 0 ? (
         <div className="card mt-6 flex flex-col items-center gap-3 px-6 py-16 text-center">
-          <span className="font-laila text-3xl font-bold text-brand/40">0</span>
+          <span className="font-manrope text-3xl font-bold text-rule-strong">0</span>
           <h2 className="text-xl font-semibold text-ink">No dealers match those filters</h2>
           <p className="max-w-md text-sm text-ink-soft">
-            Try a different category, search a brand name, or view all active dealers.
+            Try a different category, search a brand name, or view all active dealers. You can also
+            describe your requirement and matching dealers can still quote it.
           </p>
-          <Link href="/dealers" className="btn btn-primary mt-2">Show all dealers</Link>
+          <div className="mt-2 flex flex-wrap justify-center gap-2">
+            <Link href="/dealers" className="btn btn-primary">Show all dealers</Link>
+            <Link href="/products?requirement=1#requirement" className="btn btn-outline">
+              Post a requirement
+            </Link>
+          </div>
         </div>
       ) : (
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -255,15 +261,15 @@ export default async function DealersPage({ searchParams }: { searchParams: Sear
         </div>
       )}
 
-      <div className="mt-14 flex flex-col items-start justify-between gap-4 rounded-2xl bg-ink p-6 text-white sm:flex-row sm:items-center sm:p-8">
+      <div className="mt-14 flex flex-col items-start justify-between gap-4 bg-ink p-6 text-white sm:flex-row sm:items-center sm:p-8">
         <div>
           <h2 className="text-xl font-semibold !text-white">Are you a dealer listed with FirmExpo?</h2>
-          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-white/70">
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-white/65">
             Claim your dealership with the business email on your profile to receive matching quote
             requests, submit quotes and build your review score on FirmExpo Ecom.
           </p>
         </div>
-        <Link href="/register?tab=dealer" className="btn btn-primary shrink-0">
+        <Link href="/register?tab=dealer" className="btn shrink-0 border border-white bg-white text-ink hover:bg-white/90">
           Claim your dealership
         </Link>
       </div>

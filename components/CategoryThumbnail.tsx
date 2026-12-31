@@ -45,7 +45,7 @@ export function CategoryIcon({
   const box = size === "lg" ? "h-11 w-11" : size === "sm" ? "h-6 w-6" : "h-8 w-8";
   return (
     <span
-      className={`inline-flex ${box} shrink-0 items-center justify-center overflow-hidden rounded-lg border border-rule bg-white ${className}`}
+      className={`inline-flex ${box} shrink-0 items-center justify-center overflow-hidden border border-rule bg-white ${className}`}
     >
       <img
         src={category.iconUrl}

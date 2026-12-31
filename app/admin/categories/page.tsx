@@ -91,7 +91,7 @@ export default async function AdminCategoriesPage({ searchParams }: PageProps) {
                         <div className="min-w-0">
                           <Link
                             href={`/admin/categories/${category.id}`}
-                            className="inline-flex items-center gap-2 font-semibold text-ink hover:text-brand-deep"
+                            className="inline-flex items-center gap-2 font-semibold text-ink hover:underline hover:decoration-1 hover:underline-offset-4"
                           >
                             <CategoryIcon category={category} size="sm" />
                             {category.name}

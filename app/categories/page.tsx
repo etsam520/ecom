@@ -94,7 +94,7 @@ export default async function CategoriesPage() {
           <Link
             key={category.slug}
             href={`/categories/${category.slug}`}
-            className="card group flex flex-col overflow-hidden transition-shadow duration-200 hover:shadow-[0_18px_40px_-24px_rgba(23,34,46,0.35)]"
+            className="card group flex flex-col overflow-hidden"
           >
             <CategoryThumbnail
               category={category}
@@ -104,7 +104,7 @@ export default async function CategoriesPage() {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <CategoryIcon category={category} />
-                  <h2 className="text-lg font-semibold leading-snug text-ink group-hover:text-brand-deep">
+                  <h2 className="text-lg font-semibold leading-snug text-ink group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
                     {category.name}
                   </h2>
                 </div>
@@ -112,27 +112,32 @@ export default async function CategoriesPage() {
                   {category.count} {category.count === 1 ? "product" : "products"}
                 </span>
               </div>
-              <p className="text-[13px] font-semibold text-brand-deep">{category.tagline}</p>
+              <p className="text-[13px] font-medium text-ink-soft">{category.tagline}</p>
               <p className="text-sm leading-relaxed text-ink-soft">{category.description}</p>
               <span className="mt-auto pt-3 text-sm font-semibold text-ink">
-                Browse category <span className="text-brand">→</span>
+                Browse category <span aria-hidden="true">→</span>
               </span>
             </div>
           </Link>
         ))}
       </div>
 
-      <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-rule bg-mist/70 p-6 sm:flex-row sm:items-center">
+      <div className="mt-12 flex flex-col items-start justify-between gap-4 border border-rule bg-white p-6 sm:flex-row sm:items-center">
         <div>
           <h2 className="text-lg font-semibold text-ink">Can&apos;t find the exact product?</h2>
           <p className="mt-1 text-sm text-ink-soft">
-            Add the closest product to your inquiry list and describe what you need in the notes —
-            dealers will quote to your requirement.
+            If a product is not listed or available, describe your requirement — quantity,
+            specifications and delivery details — and matching dealers can still quote it.
           </p>
         </div>
-        <Link href="/products" className="btn btn-primary shrink-0">
-          Search all products
-        </Link>
+        <div className="flex shrink-0 flex-wrap gap-2">
+          <Link href="/products" className="btn btn-outline">
+            Search all products
+          </Link>
+          <Link href="/products?requirement=1#requirement" className="btn btn-primary">
+            Post a requirement
+          </Link>
+        </div>
       </div>
     </div>
   );

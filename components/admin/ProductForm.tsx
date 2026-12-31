@@ -276,7 +276,7 @@ export default function ProductForm({
               type="checkbox"
               name="featured"
               defaultChecked={initial?.featured ?? false}
-              className="h-4 w-4 shrink-0 accent-[#ec740a]"
+              className="h-4 w-4 shrink-0 accent-[#171717]"
             />
             <span>
               <span className="font-medium">Featured product</span>

@@ -76,7 +76,7 @@ export async function GET() {
   push(`- One inquiry reaches up to ${MAX_INQUIRY_DEALERS} active dealers whose categories or brands match the selected products. Prime Dealers are matched and notified first.`);
   push("- Dealers quote per line item with unit price, currency, lead time, availability, condition, validity, payment and delivery terms, and can revise the quote while the inquiry is open.");
   push("- Buyers compare quotes side by side, message dealers privately and accept one quote. Only then are buyer contact details shared with the winning dealer; other dealers are told the inquiry is closed.");
-  push("- Buyers who cannot find a product in the catalog can describe their requirement on the empty search results page (/products). Matching dealers — or Prime Dealers when no specific match exists — are invited to quote it as a single lot.");
+  push("- Buyers who cannot find a product in the catalog — or whose search returns no or insufficient results — can describe their requirement with its specifications on the products page (/products). Matching dealers — or Prime Dealers when no specific match exists — are invited to quote it as a single lot.");
   push("- Only a buyer who agreed a deal with a dealer can review that dealer, once per deal.");
   push("- Dealer listings are synchronised from the FirmExpo business directory (https://firmexpo.com).");
   if (productCount > 0 || dealerCount > 0) {
@@ -86,7 +86,7 @@ export async function GET() {
   push("## Key pages");
   push();
   push(`- [Home](${base}/): overview of the RFQ marketplace, categories, featured products and Prime Dealers.`);
-  push(`- [Products](${base}/products): full product catalog with search, category, brand and sort filters. When a search finds no products, the page offers a requirement description form that sends the buyer's need to matching dealers for quotes.`);
+  push(`- [Products](${base}/products): full product catalog with search, category, brand and sort filters. When a search finds no products, or when the exact product is unavailable, the page offers a requirement description form that sends the buyer's need to matching dealers for quotes.`);
   push(`- [Categories](${base}/categories): all ${categories.length} industrial sourcing categories.`);
   push(`- [Dealer directory](${base}/dealers): Prime Dealers and listed industrial suppliers, searchable by category and tier.`);
   push(`- [How it works](${base}/how-it-works): six-step buyer guide, dealer steps and frequently asked questions.`);

@@ -27,7 +27,7 @@ function StarButton({
       onFocus={onHover}
       aria-label={`${index + 1} star${index === 0 ? "" : "s"}`}
       aria-pressed={active}
-      className={`rounded-md p-0.5 transition-transform hover:scale-110 ${active ? "text-brand" : "text-rule-strong"}`}
+      className={`p-0.5 transition-transform hover:scale-110 ${active ? "text-brand" : "text-rule-strong"}`}
     >
       <svg width="26" height="26" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path d="M10 1.6l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.62 4.9 17.3l.97-5.68L1.75 7.6l5.7-.83z" />
@@ -61,7 +61,7 @@ export default function ReviewForm({
   const shown = hovered || rating;
 
   return (
-    <form action={formAction} className="mt-4 flex flex-col gap-3 rounded-xl border border-rule bg-paper p-4">
+    <form action={formAction} className="mt-4 flex flex-col gap-3 border border-rule bg-mist p-4">
       <input type="hidden" name="inquiryId" value={inquiryId} />
       <input type="hidden" name="dealerId" value={dealerId} />
       <input type="hidden" name="rating" value={rating} />

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect } from "react";
 import { setDealerActiveAction, setDealerTierAction } from "@/app/actions/admin";
@@ -35,6 +36,13 @@ export default function DealerAdminControls({
   return (
     <div className="flex flex-col items-end gap-1.5">
       <div className="flex flex-nowrap items-center justify-end gap-1.5">
+        <Link
+          href={`/admin/dealers/${dealerId}`}
+          className="btn btn-ghost btn-sm"
+          title={`Choose what buyers can see for ${dealerName}`}
+        >
+          Visibility
+        </Link>
         <form action={tierFormAction}>
           <input type="hidden" name="dealerId" value={dealerId} />
           <input type="hidden" name="tier" value={nextTier} />

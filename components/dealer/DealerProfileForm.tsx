@@ -6,7 +6,7 @@ import { updateDealerProfileAction } from "@/app/actions/dealer";
 import ImageUploader from "@/components/ImageUploader";
 import SubmitButton from "@/components/SubmitButton";
 import { IDLE_ACTION_STATE } from "@/lib/action-state";
-import { DEALER_VISIBILITY_FIELDS } from "@/lib/catalog";
+import { DEALER_VISIBILITY_COPY, DEALER_VISIBILITY_FIELDS } from "@/lib/catalog";
 
 export type DealerProfileInitial = {
   companyName: string;
@@ -24,23 +24,6 @@ export type DealerProfileInitial = {
   categories: string[];
   supplyRegions: string[];
   visibility: Record<string, boolean>;
-};
-
-const VISIBILITY_COPY: Record<string, { label: string; hint: string }> = {
-  companyName: { label: "Company name", hint: "Your public company name." },
-  supplyRange: { label: "Supply range & regions", hint: "Where you supply to." },
-  logoUrl: { label: "Logo", hint: "Your uploaded logo or generated initials." },
-  coverImageUrl: { label: "Cover image", hint: "Banner shown at the top of your profile." },
-  description: { label: "About", hint: "Your description of what you supply." },
-  brands: { label: "Brands", hint: "Brand lines buyers can search by." },
-  categories: { label: "Product categories", hint: "Categories you are matched to." },
-  highlights: { label: "Highlights", hint: "Bullet points on your profile." },
-  contactName: { label: "Contact name", hint: "The person buyers can address." },
-  contactRole: { label: "Contact role", hint: "Job title next to the contact name." },
-  email: { label: "Business email", hint: "Direct email link on your profile." },
-  phone: { label: "Phone", hint: "Phone and WhatsApp link on your profile." },
-  website: { label: "Website", hint: "Link to your company website." },
-  address: { label: "Address", hint: "Shown as your location on your profile." },
 };
 
 export default function DealerProfileForm({
@@ -261,7 +244,7 @@ export default function DealerProfileForm({
                 name="categories"
                 value={option.value}
                 defaultChecked={initial.categories.includes(option.value)}
-                className="mt-0.5 h-4 w-4 shrink-0 accent-[#ec740a]"
+                className="mt-0.5 h-4 w-4 shrink-0 accent-[#171717]"
               />
               <span className="leading-snug">{option.label}</span>
             </label>
@@ -276,7 +259,7 @@ export default function DealerProfileForm({
                 name="categories"
                 value={category}
                 defaultChecked
-                className="mt-0.5 h-4 w-4 shrink-0 accent-[#ec740a]"
+                className="mt-0.5 h-4 w-4 shrink-0 accent-[#171717]"
               />
               <span className="leading-snug">{category}</span>
             </label>
@@ -297,7 +280,7 @@ export default function DealerProfileForm({
               value="WORLDWIDE"
               checked={supplyRange === "WORLDWIDE"}
               onChange={() => setSupplyRange("WORLDWIDE")}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-[#ec740a]"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#171717]"
             />
             <span>
               <span className="block font-semibold">Worldwide</span>
@@ -313,7 +296,7 @@ export default function DealerProfileForm({
               value="SELECTED_REGION"
               checked={supplyRange === "SELECTED_REGION"}
               onChange={() => setSupplyRange("SELECTED_REGION")}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-[#ec740a]"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#171717]"
             />
             <span>
               <span className="block font-semibold">Selected regions</span>
@@ -334,7 +317,7 @@ export default function DealerProfileForm({
                     name="regions"
                     value={region.value}
                     defaultChecked={initial.supplyRegions.includes(region.value)}
-                    className="h-4 w-4 shrink-0 accent-[#ec740a]"
+                    className="h-4 w-4 shrink-0 accent-[#171717]"
                   />
                   {region.label}
                 </label>
@@ -380,7 +363,7 @@ export default function DealerProfileForm({
         </p>
         <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
           {DEALER_VISIBILITY_FIELDS.map((field) => {
-            const copy = VISIBILITY_COPY[field] ?? { label: field, hint: "" };
+            const copy = DEALER_VISIBILITY_COPY[field];
             return (
               <label
                 key={field}
@@ -390,7 +373,7 @@ export default function DealerProfileForm({
                   type="checkbox"
                   name={`vis_${field}`}
                   defaultChecked={initial.visibility[field] !== false}
-                  className="mt-0.5 h-4 w-4 shrink-0 accent-[#ec740a]"
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-[#171717]"
                 />
                 <span>
                   <span className="block font-medium leading-snug">{copy.label}</span>

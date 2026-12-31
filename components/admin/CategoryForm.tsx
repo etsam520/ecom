@@ -209,7 +209,7 @@ export default function CategoryForm({ initial }: { initial?: CategoryFormInitia
               type="checkbox"
               name="isActive"
               defaultChecked={initial?.isActive ?? true}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-[#ec740a]"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#171717]"
             />
             <span>
               <span className="font-medium">Listed publicly</span>

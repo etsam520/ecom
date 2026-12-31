@@ -7,7 +7,8 @@ import DealerProfileForm, {
 } from "@/components/dealer/DealerProfileForm";
 import { requireRole } from "@/lib/auth";
 import { listActiveCategories } from "@/lib/categories";
-import { SUPPLY_REGION_LABELS, normalizeVisibility } from "@/lib/catalog";
+import { SUPPLY_REGION_LABELS } from "@/lib/catalog";
+import { dealerVisibility } from "@/lib/dealers";
 import { formatDate, parseStringList } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 
@@ -36,7 +37,7 @@ export default async function DealerProfilePage() {
   const brands = parseStringList(dealer.brands);
   const highlights = parseStringList(dealer.highlights);
   const regions = parseStringList(dealer.supplyRegions);
-  const visibility = normalizeVisibility(dealer.visibility);
+  const visibility = dealerVisibility(dealer);
   const isSynced = dealer.source === "FIRMEXPO";
   const hiddenFields = Object.entries(visibility)
     .filter(([, shown]) => !shown)
@@ -227,7 +228,7 @@ export default async function DealerProfilePage() {
                 View public profile →
               </Link>
             </div>
-            <div className="card card-pad bg-[#fff8f0]">
+            <div className="card card-pad bg-white">
               <h3 className="text-sm font-semibold text-ink">How you get matched</h3>
               <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-4 text-[13px] leading-relaxed text-ink-soft">
                 <li>Buyer inquiries are scored against your categories, brands and their product tags.</li>

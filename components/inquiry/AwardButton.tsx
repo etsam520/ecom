@@ -43,7 +43,7 @@ export default function AwardButton({
   return (
     <form
       action={formAction}
-      className="flex flex-col gap-3 rounded-xl border border-[#bfe5cf] bg-[#f3fbf6] p-4"
+      className="flex flex-col gap-3 rounded-xl border border-[#b9ddc8] bg-[#f1faf5] p-4"
     >
       <input type="hidden" name="quoteId" value={quoteId} />
       <input type="hidden" name="inquiryId" value={inquiryId} />

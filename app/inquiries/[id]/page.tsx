@@ -62,11 +62,11 @@ function QuoteCard({
   const amountLabel = formatCurrency(quote.totalAmount, quote.currency);
 
   const cardClass = accepted
-    ? "card overflow-hidden border-[#8fd3aa] shadow-[0_18px_40px_-28px_rgba(21,115,71,0.45)]"
+    ? "card overflow-hidden border-[#8fd3aa]"
     : rejected
       ? "card overflow-hidden opacity-80"
       : "card overflow-hidden";
-  const headerClass = accepted ? "border-[#bfe5cf] bg-[#f1faf5]" : "border-rule bg-mist/60";
+  const headerClass = accepted ? "border-[#b9ddc8] bg-[#f1faf5]" : "border-rule bg-white";
 
   return (
     <article className={cardClass}>
@@ -78,7 +78,7 @@ function QuoteCard({
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   href={`/dealers/${quote.dealer.id}`}
-                  className="truncate text-[16px] font-semibold leading-snug text-ink hover:text-brand-deep"
+                  className="truncate text-[16px] font-semibold leading-snug text-ink hover:underline hover:decoration-1 hover:underline-offset-4"
                 >
                   {quote.dealer.name}
                 </Link>
@@ -95,7 +95,7 @@ function QuoteCard({
             <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-ink-soft">
               Total for {quote.items.length} {quote.items.length === 1 ? "line" : "lines"}
             </p>
-            <p className="font-laila text-[28px] font-bold leading-tight text-ink">{amountLabel}</p>
+            <p className="font-manrope text-[28px] font-bold leading-tight text-ink">{amountLabel}</p>
             <p className="text-[11px] text-ink-soft">{quote.currency}</p>
           </div>
         </div>
@@ -115,15 +115,15 @@ function QuoteCard({
         )}
 
         {quote.message && (
-          <blockquote className="rounded-xl border-l-[3px] border-brand bg-[#fff8f0] px-4 py-3 text-sm leading-relaxed text-ink">
-            <span className="mb-1 block text-[10.5px] font-bold uppercase tracking-[0.1em] text-brand-deep">
+          <blockquote className="border-l-[3px] border-ink bg-mist px-4 py-3 text-sm leading-relaxed text-ink">
+            <span className="mb-1 block text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-soft">
               Message from {quote.dealer.name}
             </span>
             <span className="whitespace-pre-line">{quote.message}</span>
           </blockquote>
         )}
 
-        <dl className="grid gap-x-6 gap-y-3 rounded-xl border border-rule bg-paper p-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="grid gap-x-6 gap-y-3 border border-rule bg-mist p-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
           <div>
             <dt className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-soft">Lead time</dt>
             <dd className="mt-0.5 font-semibold text-ink">
@@ -359,10 +359,10 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
       )}
 
       {inquiry.status === "AWARDED" && awardedDealer && awardedQuoteFull && (
-        <section className="mt-6 rounded-2xl border border-[#8fd3aa] bg-[#f1faf5] p-5">
+        <section className="mt-6 border border-[#b9ddc8] bg-[#f1faf5] p-5">
           <div className="flex flex-wrap items-start gap-4">
             <span
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#157347] text-white"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center bg-[#157347] text-white"
               aria-hidden="true"
             >
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -381,7 +381,7 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
                 FirmExpo Ecom does not take payment and adds no commission.
               </p>
               {isOwner && (
-                <dl className="mt-4 grid gap-3 border-t border-[#bfe5cf] pt-4 text-sm sm:grid-cols-3">
+                <dl className="mt-4 grid gap-3 border-t border-[#b9ddc8] pt-4 text-sm sm:grid-cols-3">
                   <div>
                     <dt className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-soft">Contact</dt>
                     <dd className="mt-0.5 font-medium text-ink">
@@ -403,7 +403,7 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
                     <dt className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-soft">Phone</dt>
                     <dd className="mt-0.5 font-medium text-ink">
                       {awardedDealer.phone ? (
-                        <a href={`tel:${awardedDealer.phone}`} className="hover:text-brand-deep">
+                        <a href={`tel:${awardedDealer.phone}`} className="hover:underline hover:decoration-1 hover:underline-offset-4">
                           {awardedDealer.phone}
                         </a>
                       ) : (
@@ -454,7 +454,7 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
                         {item.productId && item.productSlug ? (
                           <Link
                             href={`/products/${item.productSlug}`}
-                            className="font-semibold text-ink hover:text-brand-deep"
+                            className="font-semibold text-ink hover:underline hover:decoration-1 hover:underline-offset-4"
                           >
                             {item.productName}
                           </Link>
@@ -508,7 +508,7 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
                 <div className="card mt-4 p-6">
                   <div className="flex items-start gap-3.5">
                     <span
-                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#fff1e3] text-brand-deep"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-mist text-ink"
                       aria-hidden="true"
                     >
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -525,16 +525,16 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
                         notification each time a quote arrives.
                       </p>
                       <div className="mt-4 grid grid-cols-3 gap-3">
-                        <div className="rounded-xl bg-mist px-3 py-2.5">
-                          <p className="font-laila text-xl font-bold text-ink">{recipients.length}</p>
+                        <div className="border border-rule bg-mist px-3 py-2.5">
+                          <p className="font-manrope text-xl font-bold text-ink">{recipients.length}</p>
                           <p className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink-soft">Notified</p>
                         </div>
-                        <div className="rounded-xl bg-mist px-3 py-2.5">
-                          <p className="font-laila text-xl font-bold text-ink">{viewedCount}</p>
+                        <div className="border border-rule bg-mist px-3 py-2.5">
+                          <p className="font-manrope text-xl font-bold text-ink">{viewedCount}</p>
                           <p className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink-soft">Viewed</p>
                         </div>
-                        <div className="rounded-xl bg-mist px-3 py-2.5">
-                          <p className="font-laila text-xl font-bold text-ink">{declinedCount}</p>
+                        <div className="border border-rule bg-mist px-3 py-2.5">
+                          <p className="font-manrope text-xl font-bold text-ink">{declinedCount}</p>
                           <p className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink-soft">Declined</p>
                         </div>
                       </div>
@@ -593,7 +593,7 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
                           href={`/dealers/${recipient.dealer.id}`}
-                          className="truncate text-sm font-semibold text-ink hover:text-brand-deep"
+                          className="truncate text-sm font-semibold text-ink hover:underline hover:decoration-1 hover:underline-offset-4"
                         >
                           {recipient.dealer.name}
                         </Link>
@@ -633,7 +633,7 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
                         key={recipient.id}
                         href={`/inquiries/${inquiry.id}?thread=${recipient.dealerId}#messages`}
                         aria-current={active ? "true" : undefined}
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                        className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-semibold transition-colors ${
                           active
                             ? "border-ink bg-ink text-white"
                             : "border-rule bg-white text-ink hover:border-ink/40"
@@ -655,7 +655,7 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
 
                 <div className="flex flex-col gap-3 px-5 py-5">
                   {threadMessages.length === 0 ? (
-                    <p className="rounded-xl bg-mist px-4 py-6 text-center text-sm text-ink-soft">
+                    <p className="border border-rule bg-mist px-4 py-6 text-center text-sm text-ink-soft">
                       No messages with {threadDealer.name} yet.
                       {canMessage ? " Start the conversation below." : ""}
                     </p>
@@ -668,10 +668,10 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
                           className={`flex ${fromBuyer ? "justify-end" : "justify-start"}`}
                         >
                           <div
-                            className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed sm:max-w-[75%] ${
+                            className={`max-w-[88%] px-4 py-3 text-sm leading-relaxed sm:max-w-[75%] ${
                               fromBuyer
-                                ? "rounded-br-md bg-ink text-white"
-                                : "rounded-bl-md border border-rule bg-paper text-ink"
+                                ? "bg-ink text-white"
+                                : "border border-rule bg-mist text-ink"
                             }`}
                           >
                             <p
@@ -734,7 +734,7 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
               </div>
 
               {awardedReview ? (
-                <div className="mt-4 rounded-xl border border-rule bg-paper p-4">
+                <div className="mt-4 border border-rule bg-mist p-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <Stars rating={awardedReview.rating} showValue size={14} />
                     <span className="text-xs text-ink-soft">
@@ -797,7 +797,7 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
               )}
             </dl>
             {inquiry.notes && (
-              <div className="mt-4 rounded-xl bg-mist p-3.5">
+              <div className="mt-4 border border-rule bg-mist p-3.5">
                 <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-soft">
                   Notes for dealers
                 </p>
@@ -808,7 +808,7 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
             )}
           </div>
 
-          <div className="card card-pad bg-[#fff8f0]">
+          <div className="card card-pad bg-white">
             <h3 className="text-sm font-semibold text-ink">How the deal works</h3>
             <ol className="mt-2.5 flex list-decimal flex-col gap-1.5 pl-4 text-[13px] leading-relaxed text-ink-soft">
               <li>Matching dealers review your request and send itemised quotes.</li>

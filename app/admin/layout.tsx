@@ -17,7 +17,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   return (
     <FilePickerProvider>
       <div className="flex min-h-screen flex-col bg-mist/40">
-        <header className="sticky top-0 z-40 border-b border-white/10 bg-ink text-white shadow-[0_12px_30px_-24px_rgba(23,34,46,0.9)]">
+        <header className="sticky top-0 z-40 border-b border-white/15 bg-ink text-white">
           <div className="container-x">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3 py-3.5">
               <Link
@@ -26,7 +26,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
                 aria-label="Admin console overview"
               >
                 <span
-                  className="grid h-9 w-9 place-items-center rounded-xl bg-ember text-white shadow-[0_8px_20px_-10px_rgba(236,116,10,0.9)]"
+                  className="grid h-9 w-9 place-items-center bg-ember text-white"
                   aria-hidden="true"
                 >
                   <svg

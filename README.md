@@ -11,7 +11,7 @@ The app is a standalone Next.js 15 application with its own PostgreSQL database 
 - Prisma 6 with PostgreSQL (`pg` driver for the dealer sync)
 - Session-cookie authentication with bcrypt password hashes
 - Zod validation, Nodemailer (optional SMTP)
-- Fonts bundled locally via `@fontsource/laila` and `@fontsource/inter`
+- Fonts bundled locally via `@fontsource/manrope` and `@fontsource/inter`
 
 ## Quick start
 

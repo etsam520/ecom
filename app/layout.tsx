@@ -3,10 +3,10 @@ import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
-import "@fontsource/laila/400.css";
-import "@fontsource/laila/500.css";
-import "@fontsource/laila/600.css";
-import "@fontsource/laila/700.css";
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import "@fontsource/manrope/800.css";
 import "./globals.css";
 
 import BasketToast from "@/components/BasketToast";

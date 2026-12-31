@@ -170,7 +170,7 @@ export default function QuoteForm({
         </p>
         <div className="mt-3 flex flex-col gap-3">
           {parsed.map(({ item, line, total, valid }) => (
-            <div key={item.id} className="rounded-xl border border-rule bg-paper p-4">
+            <div key={item.id} className="border border-rule bg-mist p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="text-sm font-semibold leading-snug text-ink">{item.productName}</p>
@@ -184,7 +184,7 @@ export default function QuoteForm({
                     </p>
                   )}
                 </div>
-                <p className="whitespace-nowrap rounded-lg bg-mist px-2.5 py-1 text-xs font-semibold text-ink">
+                <p className="whitespace-nowrap border border-rule bg-white px-2.5 py-1 text-xs font-semibold text-ink">
                   Qty {formatNumber(item.quantity)} {item.unit}
                 </p>
               </div>
@@ -393,7 +393,7 @@ export default function QuoteForm({
           <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-ink-soft">
             Your quote total
           </p>
-          <p className="font-laila text-[28px] font-bold leading-tight text-ink">
+          <p className="font-manrope text-[28px] font-bold leading-tight text-ink">
             {money(grandTotal, currency)}
           </p>
           <p className="text-xs text-ink-soft">

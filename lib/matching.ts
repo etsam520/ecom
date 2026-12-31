@@ -1,6 +1,7 @@
 import type { Dealer } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { normalizeTerm, singularize, termTokens } from "@/lib/catalog";
+import { dealerVisibility } from "@/lib/dealers";
 import { listCategories, resolveCategory, type CategoryMatchInfo } from "@/lib/categories";
 import { parseStringList } from "@/lib/format";
 import { MAX_INQUIRY_DEALERS } from "@/lib/site";
@@ -166,7 +167,7 @@ export function sortMatchedDealers(a: MatchedDealer, b: MatchedDealer): number {
 
 export async function matchDealersForInquiry(
   products: MatchProduct[],
-  options: { limit?: number; categories?: CategoryMatchInfo[] } = {},
+  options: { limit?: number; categories?: CategoryMatchInfo[]; publicFieldsOnly?: boolean } = {},
 ): Promise<MatchedDealer[]> {
   const limit = Math.max(1, Math.min(20, options.limit ?? MAX_INQUIRY_DEALERS));
   const [dealers, categories] = await Promise.all([
@@ -176,7 +177,17 @@ export async function matchDealersForInquiry(
 
   const matched: MatchedDealer[] = [];
   for (const dealer of dealers) {
-    const { score, reasons } = scoreDealerForProducts(dealer, products, categories);
+    const scoringDealer = options.publicFieldsOnly
+      ? (() => {
+          const visibility = dealerVisibility(dealer);
+          return {
+            ...dealer,
+            categories: visibility.categories ? dealer.categories : [],
+            brands: visibility.brands ? dealer.brands : [],
+          };
+        })()
+      : dealer;
+    const { score, reasons } = scoreDealerForProducts(scoringDealer, products, categories);
     if (score > 0) matched.push({ dealer, score, reasons });
   }
 
@@ -200,7 +211,7 @@ export async function dealersForCategory(
         tags: canonical?.tags ?? [],
       },
     ],
-    { limit: options.limit ?? 12, categories },
+    { limit: options.limit ?? 12, categories, publicFieldsOnly: true },
   );
 }
 

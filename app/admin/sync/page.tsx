@@ -58,21 +58,21 @@ export default async function AdminSyncPage() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-soft">
             FirmExpo-sourced dealers
           </p>
-          <p className="mt-1.5 font-laila text-3xl font-bold text-ink">{firmexpoCount}</p>
+          <p className="mt-1.5 font-manrope text-3xl font-bold text-ink">{firmexpoCount}</p>
           <p className="mt-1 text-xs text-ink-soft">{activeDealers} dealers active in total</p>
         </div>
         <div className="card p-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-soft">
             Demo &amp; manual dealers
           </p>
-          <p className="mt-1.5 font-laila text-3xl font-bold text-ink">{localCount}</p>
+          <p className="mt-1.5 font-manrope text-3xl font-bold text-ink">{localCount}</p>
           <p className="mt-1 text-xs text-ink-soft">Never modified or deactivated by sync</p>
         </div>
         <div className="card p-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-soft">
             Sync runs
           </p>
-          <p className="mt-1.5 font-laila text-3xl font-bold text-ink">{syncCount}</p>
+          <p className="mt-1.5 font-manrope text-3xl font-bold text-ink">{syncCount}</p>
           <p className="mt-1 text-xs text-ink-soft">
             {latestSync
               ? `Last success or failure ${formatRelative(latestSync.startedAt)}`
@@ -83,7 +83,7 @@ export default async function AdminSyncPage() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-soft">
             Emails logged
           </p>
-          <p className="mt-1.5 font-laila text-3xl font-bold text-ink">{emailCount}</p>
+          <p className="mt-1.5 font-manrope text-3xl font-bold text-ink">{emailCount}</p>
           <p className="mt-1 text-xs text-ink-soft">Logged when SMTP is not configured</p>
         </div>
       </div>
@@ -172,7 +172,7 @@ export default async function AdminSyncPage() {
             </p>
           </div>
 
-          <div className="card card-pad bg-[#fff8f0]">
+          <div className="card card-pad bg-white">
             <h3 className="text-sm font-semibold text-ink">Notification emails</h3>
             <p className="mt-2 text-[13px] leading-relaxed text-ink-soft">
               Every notification (new inquiry, new quote, award, message, review) writes an entry to the

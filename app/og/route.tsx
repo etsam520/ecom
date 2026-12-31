@@ -33,40 +33,27 @@ export async function GET(request: Request) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px 72px",
-          background: "linear-gradient(135deg, #17222e 0%, #1c2a39 52%, #2b1c0f 100%)",
-          color: "#fffdf9",
+          padding: "60px 72px",
+          background: "#f4f4f2",
+          color: "#171717",
           fontFamily: "sans-serif",
           position: "relative",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            right: -140,
-            top: -160,
-            width: 520,
-            height: 520,
-            borderRadius: 9999,
-            background: "radial-gradient(circle, rgba(236,116,10,0.55) 0%, rgba(236,116,10,0) 70%)",
-            display: "flex",
-          }}
-        />
-
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center" }}>
             <div
               style={{
                 width: 58,
                 height: 58,
-                borderRadius: 16,
-                background: "#ec740a",
+                background: "#171717",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 26,
+                fontSize: 24,
                 fontWeight: 800,
-                color: "#fffdf9",
+                letterSpacing: -0.5,
+                color: "#ffffff",
                 marginRight: 18,
               }}
             >
@@ -79,12 +66,11 @@ export async function GET(request: Request) {
           <div
             style={{
               display: "flex",
-              padding: "10px 22px",
-              borderRadius: 9999,
-              border: "1px solid rgba(236,116,10,0.6)",
-              background: "rgba(236,116,10,0.14)",
-              color: "#ffb072",
-              fontSize: 19,
+              padding: "10px 20px",
+              border: "1px solid #dadad7",
+              background: "#ffffff",
+              color: "#5c5c5c",
+              fontSize: 18,
               fontWeight: 600,
               letterSpacing: 1.5,
               textTransform: "uppercase",
@@ -94,15 +80,23 @@ export async function GET(request: Request) {
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", maxWidth: 1030 }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            maxWidth: 1030,
+            borderLeft: "4px solid #171717",
+            paddingLeft: 34,
+          }}
+        >
           <div
             style={{
               display: "flex",
               fontSize: titleSize,
               fontWeight: 800,
-              lineHeight: 1.08,
+              lineHeight: 1.06,
               letterSpacing: -1.5,
-              color: "#fffdf9",
+              color: "#171717",
             }}
           >
             {title}
@@ -112,22 +106,30 @@ export async function GET(request: Request) {
               display: "flex",
               marginTop: 24,
               fontSize: 28,
-              lineHeight: 1.35,
-              color: "rgba(255,253,249,0.74)",
+              lineHeight: 1.4,
+              color: "#5c5c5c",
             }}
           >
             {subtitle}
           </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            borderTop: "1px solid #dadad7",
+            paddingTop: 28,
+          }}
+        >
           <div style={{ display: "flex", alignItems: "center" }}>
-            <div style={{ width: 64, height: 6, borderRadius: 3, background: "#ec740a", marginRight: 18 }} />
-            <div style={{ display: "flex", fontSize: 22, color: "rgba(255,253,249,0.62)" }}>
-              One inquiry · Up to {MAX_INQUIRY_DEALERS} dealer quotes · Compare and deal
+            <div style={{ width: 56, height: 4, background: "#171717", marginRight: 18 }} />
+            <div style={{ display: "flex", fontSize: 21, color: "#5c5c5c" }}>
+              One inquiry · Up to {MAX_INQUIRY_DEALERS} dealer quotes · No online checkout
             </div>
           </div>
-          <div style={{ display: "flex", fontSize: 24, fontWeight: 700, color: "#ffb072" }}>
+          <div style={{ display: "flex", fontSize: 23, fontWeight: 700, color: "#171717" }}>
             {site.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
           </div>
         </div>

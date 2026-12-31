@@ -173,7 +173,7 @@ export default async function AdminInquiriesPage({ searchParams }: PageProps) {
                       </p>
                       <Link
                         href={`/inquiries/${inquiry.id}`}
-                        className="mt-0.5 block font-semibold text-ink hover:text-brand-deep"
+                        className="mt-0.5 block font-semibold text-ink hover:underline hover:decoration-1 hover:underline-offset-4"
                       >
                         {inquiry.title}
                       </Link>

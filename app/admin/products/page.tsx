@@ -197,7 +197,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps) {
                         <div className="min-w-0">
                           <Link
                             href={`/admin/products/${product.id}`}
-                            className="font-semibold text-ink hover:text-brand-deep"
+                            className="font-semibold text-ink hover:underline hover:decoration-1 hover:underline-offset-4"
                           >
                             {product.name}
                           </Link>

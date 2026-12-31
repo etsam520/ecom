@@ -109,7 +109,7 @@ export default async function DealerRfqsPage({ searchParams }: PageProps) {
               key={tab.key}
               href={tabHref(tab.key)}
               aria-current={active ? "page" : undefined}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors ${
+              className={`inline-flex items-center gap-1.5 border px-3.5 py-2 text-sm font-semibold transition-colors ${
                 active
                   ? "border-ink bg-ink text-white"
                   : "border-rule bg-white text-ink hover:border-ink/40"
@@ -194,7 +194,7 @@ export default async function DealerRfqsPage({ searchParams }: PageProps) {
                     <h2 className="mt-1.5 text-[17px] font-semibold leading-snug text-ink">
                       <Link
                         href={`/dealer/rfqs/${rfq.inquiryId}`}
-                        className="hover:text-brand-deep"
+                        className="hover:underline hover:decoration-1 hover:underline-offset-4"
                       >
                         {rfq.inquiry.title}
                       </Link>
@@ -211,7 +211,7 @@ export default async function DealerRfqsPage({ searchParams }: PageProps) {
                       {rfq.inquiry.items.length === 1 ? "item" : "items"}
                     </p>
                     {rfq.quote && (
-                      <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-mist px-3.5 py-2.5 text-xs">
+                      <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 border border-rule bg-mist px-3.5 py-2.5 text-xs">
                         <span className="font-semibold text-ink">
                           Your quote {rfq.quote.reference}
                         </span>

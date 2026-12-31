@@ -113,11 +113,11 @@ export default async function AdminOverviewPage() {
 
       <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map((stat) => (
-          <Link key={stat.label} href={stat.href} className="card p-4 transition-shadow hover:shadow-[0_18px_40px_-28px_rgba(23,34,46,0.35)] sm:p-5">
+          <Link key={stat.label} href={stat.href} className="card p-4 sm:p-5">
             <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-soft">
               {stat.label}
             </p>
-            <p className="mt-1.5 font-laila text-3xl font-bold text-ink">{stat.value}</p>
+            <p className="mt-1.5 font-manrope text-3xl font-bold text-ink">{stat.value}</p>
             <p className="mt-1 text-xs text-ink-soft">{stat.detail}</p>
           </Link>
         ))}
@@ -159,7 +159,7 @@ export default async function AdminOverviewPage() {
                           </p>
                           <Link
                             href={`/inquiries/${inquiry.id}`}
-                            className="mt-0.5 block font-semibold text-ink hover:text-brand-deep"
+                            className="mt-0.5 block font-semibold text-ink hover:underline hover:decoration-1 hover:underline-offset-4"
                           >
                             {inquiry.title}
                           </Link>
@@ -208,19 +208,19 @@ export default async function AdminOverviewPage() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-soft">
                 Registered buyers
               </p>
-              <p className="mt-1 font-laila text-2xl font-bold text-ink">{buyerCount}</p>
+              <p className="mt-1 font-manrope text-2xl font-bold text-ink">{buyerCount}</p>
             </div>
             <div className="card p-4">
               <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-soft">
                 Dealer reviews
               </p>
-              <p className="mt-1 font-laila text-2xl font-bold text-ink">{reviewCount}</p>
+              <p className="mt-1 font-manrope text-2xl font-bold text-ink">{reviewCount}</p>
             </div>
             <div className="card p-4">
               <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-soft">
                 Quotes in play
               </p>
-              <p className="mt-1 font-laila text-2xl font-bold text-ink">{submittedQuotes}</p>
+              <p className="mt-1 font-manrope text-2xl font-bold text-ink">{submittedQuotes}</p>
             </div>
           </div>
         </section>
@@ -286,7 +286,7 @@ export default async function AdminOverviewPage() {
             </Link>
           </div>
 
-          <div className="card card-pad bg-[#fff8f0]">
+          <div className="card card-pad bg-white">
             <h3 className="text-sm font-semibold text-ink">Admin quick guide</h3>
             <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-4 text-[13px] leading-relaxed text-ink-soft">
               <li>Prime Dealers are matched and notified first for every inquiry.</li>

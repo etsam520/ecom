@@ -4,6 +4,8 @@ import DealerAvatar from "@/components/DealerAvatar";
 import Pagination from "@/components/Pagination";
 import StatusPill from "@/components/StatusPill";
 import DealerAdminControls from "@/components/admin/DealerAdminControls";
+import { DEALER_VISIBILITY_FIELDS } from "@/lib/catalog";
+import { dealerVisibility } from "@/lib/dealers";
 import { formatRelative, parseStringList } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 
@@ -152,7 +154,7 @@ export default async function AdminDealersPage({ searchParams }: PageProps) {
       ) : (
         <div className="card mt-6 overflow-hidden">
           <div className="table-wrap">
-            <table className="data-table min-w-[1140px]">
+            <table className="data-table min-w-[1240px]">
               <thead>
                 <tr>
                   <th>Dealer</th>
@@ -166,6 +168,8 @@ export default async function AdminDealersPage({ searchParams }: PageProps) {
               <tbody>
                 {rows.map((dealer) => {
                   const categories = parseStringList(dealer.categories);
+                  const visibility = dealerVisibility(dealer);
+                  const hiddenCount = DEALER_VISIBILITY_FIELDS.filter((field) => !visibility[field]).length;
                   return (
                     <tr key={dealer.id} className={dealer.isActive ? "" : "bg-mist/40"}>
                       <td>
@@ -178,7 +182,7 @@ export default async function AdminDealersPage({ searchParams }: PageProps) {
                           <div className="min-w-0">
                             <Link
                               href={`/dealers/${dealer.id}`}
-                              className="font-semibold text-ink hover:text-brand-deep"
+                              className="font-semibold text-ink hover:underline hover:decoration-1 hover:underline-offset-4"
                             >
                               {dealer.name}
                             </Link>
@@ -239,6 +243,11 @@ export default async function AdminDealersPage({ searchParams }: PageProps) {
                           ) : (
                             <span className="badge badge-red">Inactive</span>
                           )}
+                          <span className="text-[11px] leading-snug text-ink-soft">
+                            {hiddenCount === 0
+                              ? "All info public"
+                              : `${hiddenCount} field${hiddenCount === 1 ? "" : "s"} hidden`}
+                          </span>
                         </div>
                       </td>
                       <td className="whitespace-nowrap text-xs">

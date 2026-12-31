@@ -36,7 +36,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Sea
       </div>
       <aside className="flex flex-col gap-5">
         <div className="card card-pad">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-deep">Buyer accounts</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-soft">Buyer accounts</p>
           <h2 className="mt-1.5 text-lg font-semibold text-ink">Source with confidence</h2>
           <ul className="mt-3 flex flex-col gap-2 text-sm text-ink-soft">
             <li>• One inquiry reaches up to 20 matching dealers</li>
@@ -46,7 +46,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Sea
           </ul>
         </div>
         <div className="card card-pad">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-deep">Dealer accounts</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-soft">Dealer accounts</p>
           <h2 className="mt-1.5 text-lg font-semibold text-ink">Get RFQs that fit your lines</h2>
           <ul className="mt-3 flex flex-col gap-2 text-sm text-ink-soft">
             <li>• Claim the listing already synced from FirmExpo</li>

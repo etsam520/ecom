@@ -194,7 +194,7 @@ export default async function HomePage() {
             <span className="kicker">Global B2B industrial sourcing marketplace</span>
             <h1 className="display mt-4 text-[clamp(34px,4.6vw,58px)]">
               Global Heavy Machinery Sourcing.{" "}
-              <span className="text-brand-deep">Quotes from Up to {MAX_INQUIRY_DEALERS} Dealers.</span>
+              <span className="text-ink-soft">Quotes from Up to {MAX_INQUIRY_DEALERS} Dealers.</span>
             </h1>
             <p className="lead mt-5 max-w-xl">
               Build one RFQ list across {facets.categories.length} industrial categories and
@@ -205,32 +205,35 @@ export default async function HomePage() {
               <Link href="/products" className="btn btn-primary btn-lg">
                 Browse products
               </Link>
-              <Link href="#how-it-works" className="btn btn-outline btn-lg">
+              <Link href="/products?requirement=1#requirement" className="btn btn-outline btn-lg">
+                Post a requirement
+              </Link>
+              <Link href="#how-it-works" className="btn btn-ghost btn-lg">
                 See how it works
               </Link>
             </div>
             <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-ink-soft">
               <li className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand" /> No-checkout B2B machinery RFQ
+                <span className="inline-block h-1.5 w-1.5 bg-brand" /> No-checkout B2B machinery RFQ
               </li>
               <li className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand" /> Multi-dealer industrial quotes
+                <span className="inline-block h-1.5 w-1.5 bg-brand" /> Multi-dealer industrial quotes
               </li>
               <li className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand" /> Global dealer network for spares
+                <span className="inline-block h-1.5 w-1.5 bg-brand" /> Global dealer network for spares
               </li>
             </ul>
           </div>
 
           <div className="relative animate-fade-up pb-6 pl-2 pr-2 sm:pb-10" style={{ animationDelay: "120ms" }}>
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              <CategoryArt art="cnc" className="h-40 rounded-2xl shadow-lg sm:h-52" />
-              <CategoryArt art="steel" className="mt-7 h-40 rounded-2xl shadow-lg sm:mt-10 sm:h-52" />
-              <CategoryArt art="handling" className="h-40 rounded-2xl shadow-lg sm:h-52" />
-              <CategoryArt art="automation" className="mt-7 h-40 rounded-2xl shadow-lg sm:mt-10 sm:h-52" />
+              <CategoryArt art="cnc" className="h-40 border border-rule sm:h-52" />
+              <CategoryArt art="steel" className="mt-7 h-40 border border-rule sm:mt-10 sm:h-52" />
+              <CategoryArt art="handling" className="h-40 border border-rule sm:h-52" />
+              <CategoryArt art="automation" className="mt-7 h-40 border border-rule sm:mt-10 sm:h-52" />
             </div>
-            <div className="card absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-3 px-4 py-3 shadow-xl sm:px-5 sm:py-4">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#fff1e3] text-lg text-brand-deep">
+            <div className="card absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-3 px-4 py-3 sm:px-5 sm:py-4">
+              <span className="inline-flex h-10 w-10 items-center justify-center bg-ink text-lg text-white">
                 ⇄
               </span>
               <div>
@@ -238,19 +241,19 @@ export default async function HomePage() {
                 <p className="text-sm font-bold text-ink sm:text-base">Up to {MAX_INQUIRY_DEALERS} dealer quotes</p>
               </div>
             </div>
-            <div className="card absolute -left-1 top-2 hidden items-center gap-2 px-3 py-2 shadow-lg sm:flex">
+            <div className="card absolute -left-1 top-2 hidden items-center gap-2 px-3 py-2 sm:flex">
               <span className="badge badge-prime">Prime</span>
               <span className="text-xs font-semibold text-ink">Dealers notified first</span>
             </div>
-            <div className="card absolute -right-1 bottom-0 hidden items-center gap-2 px-3 py-2 shadow-lg sm:flex">
-              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#e8f7ee] text-[12px] font-bold text-[#157347]">✓</span>
+            <div className="card absolute -right-1 bottom-0 hidden items-center gap-2 px-3 py-2 sm:flex">
+              <span className="inline-flex h-6 w-6 items-center justify-center bg-mist text-[12px] font-bold text-ink">✓</span>
               <span className="text-xs font-semibold text-ink">Compare offers side by side</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="border-y border-rule bg-white/70">
+      <section className="border-y border-rule bg-white">
         <div className="container-x grid grid-cols-2 gap-6 py-8 md:grid-cols-4">
           {[
             { value: facets.totalProducts, label: "Products listed for inquiry" },
@@ -259,7 +262,7 @@ export default async function HomePage() {
             { value: facets.categories.length, label: "Industrial categories" },
           ].map((stat) => (
             <div key={stat.label} className="flex flex-col">
-              <span className="font-laila text-3xl font-bold text-ink sm:text-4xl">{stat.value}</span>
+              <span className="font-manrope text-3xl font-bold text-ink sm:text-4xl">{stat.value}</span>
               <span className="mt-1 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-ink-soft">
                 {stat.label}
               </span>
@@ -282,7 +285,7 @@ export default async function HomePage() {
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step) => (
             <li key={step.tag} className="card relative flex flex-col gap-3 p-6">
-              <span className="font-laila text-4xl font-bold text-brand/30">{step.tag}</span>
+              <span className="font-manrope text-4xl font-bold leading-none text-rule-strong">{step.tag}</span>
               <h3 className="text-lg font-semibold leading-snug text-ink">{step.title}</h3>
               <p className="text-sm leading-relaxed text-ink-soft">{step.body}</p>
             </li>
@@ -298,7 +301,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-rule bg-mist/70 py-16 sm:py-20">
+      <section className="border-y border-rule bg-white py-16 sm:py-20">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-xl">
@@ -323,7 +326,7 @@ export default async function HomePage() {
               <Link
                 key={category.slug}
                 href={`/categories/${category.slug}`}
-                className="card group flex flex-col overflow-hidden transition-shadow duration-200 hover:shadow-[0_18px_40px_-24px_rgba(23,34,46,0.35)]"
+                className="card group flex flex-col overflow-hidden"
               >
                 <CategoryThumbnail
                   category={category}
@@ -333,14 +336,14 @@ export default async function HomePage() {
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <CategoryIcon category={category} size="sm" />
-                      <h3 className="text-[15px] font-semibold leading-snug text-ink group-hover:text-brand-deep">
+                      <h3 className="text-[15px] font-semibold leading-snug text-ink group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
                         {category.name}
                       </h3>
                     </div>
                     <span className="badge badge-slate shrink-0">{category.count}</span>
                   </div>
                   <p className="text-xs leading-relaxed text-ink-soft">{category.tagline}</p>
-                  <p className="mt-auto pt-2 text-xs font-semibold text-brand-deep">
+                  <p className="mt-auto pt-2 text-xs font-semibold text-ink-soft group-hover:text-ink">
                     View {category.name} suppliers →
                   </p>
                 </div>
@@ -398,8 +401,8 @@ export default async function HomePage() {
         </div>
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {TRUST_POINTS.map((point) => (
-            <div key={point.title} className="rounded-2xl border border-rule bg-paper p-6">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-ink text-sm font-bold text-brand-soft">
+            <div key={point.title} className="card p-6">
+              <span className="inline-flex h-9 w-9 items-center justify-center bg-ink text-sm font-bold text-white">
                 ✦
               </span>
               <h3 className="mt-4 text-lg font-semibold leading-snug text-ink">{point.title}</h3>
@@ -413,7 +416,7 @@ export default async function HomePage() {
         </p>
       </section>
 
-      <section className="border-y border-rule bg-mist/60 py-16 sm:py-20">
+      <section className="border-y border-rule bg-white py-16 sm:py-20">
         <div className="container-x">
           <div className="max-w-2xl">
             <span className="kicker">Sourcing questions</span>
@@ -428,12 +431,12 @@ export default async function HomePage() {
             {faqs.map((faq) => (
               <details
                 key={faq.q}
-                className="card group p-5 open:shadow-[0_18px_40px_-28px_rgba(23,34,46,0.35)]"
+                className="card group p-5"
               >
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-[15px] font-semibold text-ink">
                   <span>{faq.q}</span>
                   <span
-                    className="mt-0.5 shrink-0 text-brand transition-transform group-open:rotate-45"
+                    className="mt-0.5 shrink-0 text-ink transition-transform group-open:rotate-45"
                     aria-hidden="true"
                   >
                     ＋
@@ -454,24 +457,20 @@ export default async function HomePage() {
       </section>
 
       <section className="container-x pb-4">
-        <div className="relative overflow-hidden rounded-3xl bg-ink px-6 py-12 text-white sm:px-12 sm:py-14">
-          <div
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-60 blur-3xl"
-            style={{ background: "radial-gradient(circle, rgba(236,116,10,0.55), transparent 70%)" }}
-            aria-hidden="true"
-          />
+        <div className="relative overflow-hidden bg-ink px-6 py-12 text-white sm:px-12 sm:py-14">
+          <div className="pointer-events-none absolute inset-0 dot-grid opacity-20" aria-hidden="true" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1.3fr_0.7fr]">
             <div>
-              <span className="kicker !text-brand-soft">Ready when you are</span>
+              <span className="kicker !text-white/70 [&::before]:bg-white/50">Ready when you are</span>
               <h2 className="display mt-3 text-[clamp(26px,3vw,40px)] !text-white">
                 Tell us what your plant needs. Let matching global dealers quote you.
               </h2>
-              <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/75">
+              <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/70">
                 Build your inquiry list from any category, send it once, and compare quotes from
                 up to {MAX_INQUIRY_DEALERS} matching dealers. Free for buyers.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/products" className="btn btn-primary btn-lg">
+                <Link href="/products" className="btn btn-lg border border-white bg-white text-ink hover:bg-white/90">
                   Start an inquiry
                 </Link>
                 <Link href="/dealers" className="btn btn-lg border border-white/25 bg-white/5 text-white hover:bg-white/10">
@@ -479,11 +478,11 @@ export default async function HomePage() {
                 </Link>
               </div>
             </div>
-            <div className="rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-sm">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-soft">
+            <div className="border border-white/20 bg-white/5 p-6">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/60">
                 Are you a dealer?
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-white/80">
+              <p className="mt-2 text-sm leading-relaxed text-white/70">
                 If your dealership is listed in the FirmExpo directory, claim your profile to
                 receive matching quote requests and respond with quotes.
               </p>

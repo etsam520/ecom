@@ -137,14 +137,7 @@ export default async function DealerDetailPage({ params }: { params: Params }) {
           {dealer.coverImageUrl ? (
             <img src={dealer.coverImageUrl} alt="" className="h-full w-full object-cover" />
           ) : (
-            <>
-              <div className="absolute inset-0 dot-grid opacity-20" aria-hidden="true" />
-              <div
-                className="absolute -right-16 -top-20 h-64 w-64 rounded-full opacity-60 blur-3xl"
-                style={{ background: "radial-gradient(circle, rgba(236,116,10,0.65), transparent 70%)" }}
-                aria-hidden="true"
-              />
-            </>
+            <div className="absolute inset-0 dot-grid opacity-20" aria-hidden="true" />
           )}
         </div>
         <div className="relative px-5 pb-6 sm:px-8">
@@ -152,7 +145,7 @@ export default async function DealerDetailPage({ params }: { params: Params }) {
             <div className="flex items-end gap-4">
               <DealerAvatar
                 dealer={{ name: dealer.name, logoUrl: dealer.logoUrl }}
-                className="h-20 w-20 border-4 border-white shadow-lg sm:h-24 sm:w-24"
+                className="h-20 w-20 border-4 border-white sm:h-24 sm:w-24"
                 textClassName="text-2xl"
               />
               <div className="pb-1">
@@ -216,7 +209,7 @@ export default async function DealerDetailPage({ params }: { params: Params }) {
               <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
                 {dealer.highlights.map((highlight) => (
                   <li key={highlight} className="flex items-start gap-2.5 text-sm text-ink">
-                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e8f7ee] text-[11px] font-bold text-[#157347]">
+                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center bg-mist text-[11px] font-bold text-ink">
                       ✓
                     </span>
                     <span>{highlight}</span>
@@ -238,7 +231,7 @@ export default async function DealerDetailPage({ params }: { params: Params }) {
                       <Link
                         key={categoryName}
                         href={`/categories/${canonical.slug}`}
-                        className="badge badge-ember normal-case tracking-normal hover:border-brand-deep"
+                        className="badge badge-ember normal-case tracking-normal hover:border-ink hover:text-ink"
                       >
                         {categoryName}
                       </Link>
@@ -257,7 +250,7 @@ export default async function DealerDetailPage({ params }: { params: Params }) {
                     {dealer.brands.map((brand) => (
                       <span
                         key={brand}
-                        className="rounded-lg border border-rule bg-mist px-2.5 py-1 text-[13px] font-medium text-ink"
+                        className="border border-rule bg-mist px-2.5 py-1 text-[13px] font-medium text-ink"
                       >
                         {brand}
                       </span>
@@ -281,7 +274,7 @@ export default async function DealerDetailPage({ params }: { params: Params }) {
             ) : (
               <ul className="mt-5 flex flex-col gap-4">
                 {reviews.map((review) => (
-                  <li key={review.id} className="rounded-xl border border-rule bg-paper p-4">
+                  <li key={review.id} className="border border-rule bg-mist p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <Stars rating={review.rating} size={14} />
                       <span className="text-xs text-ink-soft">{formatDate(review.createdAt)}</span>
@@ -356,7 +349,7 @@ export default async function DealerDetailPage({ params }: { params: Params }) {
                 Contact details are shared privately when you send an inquiry through FirmExpo Ecom.
               </p>
             )}
-            <div className="mt-5 rounded-xl bg-[#fff7ec] p-3.5 text-[13px] leading-relaxed text-[#7a430b]">
+            <div className="mt-5 border border-rule bg-mist p-3.5 text-[13px] leading-relaxed text-ink-soft">
               <strong>Get a quote:</strong> add products to your inquiry list and send one request.
               If this dealer supplies those categories, they will be notified to quote you.
             </div>

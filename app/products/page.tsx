@@ -115,6 +115,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
   ]);
 
   const hasFilters = Boolean(q || category || brand);
+  const openRequirement = hasFilters || first(sp.requirement) === "1";
   const activeCategory = facets.categories.find((item) => item.slug === category);
 
   const requirementParams = new URLSearchParams();
@@ -126,6 +127,21 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
   const requirementNextPath = requirementQuery ? `/products?${requirementQuery}` : "/products";
   const defaultCountry =
     user && (COUNTRIES as readonly string[]).includes(user.country) ? user.country : "";
+  const requirementForm = (
+    <RequirementForm
+      user={
+        user
+          ? { name: user.name, role: user.role, company: user.company }
+          : null
+      }
+      countries={[...COUNTRIES]}
+      defaultCountry={defaultCountry}
+      nextPath={requirementNextPath}
+      query={q}
+      categorySlug={activeCategory?.slug ?? category}
+      contextKey={`${q.toLowerCase()}|${(activeCategory?.slug ?? category).toLowerCase()}|${brand.toLowerCase()}`}
+    />
+  );
 
   const listPath = buildListPath({ category: activeCategory?.slug, brand, page });
   const listName = activeCategory
@@ -288,7 +304,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
                     href={`/products?category=${item.slug}`}
                     className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] transition-colors ${
                       category === item.slug
-                        ? "bg-[#fff1e3] font-semibold text-brand-deep"
+                        ? "bg-mist font-semibold text-ink"
                         : "text-ink/85 hover:bg-mist"
                     }`}
                   >
@@ -324,10 +340,29 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
             )}
           </div>
 
+          {hasFilters && result.items.length > 0 && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border border-rule bg-white px-4 py-3 text-[13px] leading-relaxed text-ink-soft">
+              <span>
+                {q ? (
+                  <>
+                    Can’t find <strong className="text-ink">“{truncate(q, 60)}”</strong> in these
+                    results?
+                  </>
+                ) : (
+                  <>Don’t see the exact product you need?</>
+                )}{" "}
+                Describe your requirement and matching dealers can still quote it.
+              </span>
+              <Link href="#requirement" className="link-ember shrink-0 font-semibold">
+                Post a requirement →
+              </Link>
+            </div>
+          )}
+
           {result.items.length === 0 ? (
             <div className="card mt-6 px-6 py-10 sm:px-8 sm:py-12">
               <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
-                <span className="font-laila text-3xl font-bold text-brand/40">0</span>
+                <span className="font-manrope text-3xl font-bold text-rule-strong">0</span>
                 <h2 className="text-xl font-semibold text-ink sm:text-2xl">
                   {q ? <>No products match “{truncate(q, 60)}”</> : "No products match those filters"}
                 </h2>
@@ -346,7 +381,10 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
                 </div>
               </div>
 
-              <div className="mx-auto mt-8 max-w-2xl rounded-2xl border border-rule bg-paper p-5 sm:p-6">
+              <div
+                id="requirement"
+                className="card mx-auto mt-8 max-w-2xl scroll-mt-24 p-5 sm:p-6"
+              >
                 <span className="kicker">Send a requirement instead</span>
                 <h3 className="mt-2 text-lg font-semibold text-ink">
                   Can’t find it? Describe it and let dealers quote
@@ -356,27 +394,49 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
                   delivered. One request reaches up to {MAX_INQUIRY_DEALERS} matching dealers —
                   Prime Dealers first — and their quotes arrive on your inquiry page.
                 </p>
-                <RequirementForm
-                  user={
-                    user
-                      ? { name: user.name, role: user.role, company: user.company }
-                      : null
-                  }
-                  countries={[...COUNTRIES]}
-                  defaultCountry={defaultCountry}
-                  nextPath={requirementNextPath}
-                  query={q}
-                  categorySlug={activeCategory?.slug ?? category}
-                  contextKey={`${q.toLowerCase()}|${(activeCategory?.slug ?? category).toLowerCase()}|${brand.toLowerCase()}`}
-                />
+                {requirementForm}
               </div>
             </div>
           ) : (
-            <div className="mt-5 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {result.items.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            <>
+              <div className="mt-5 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+                {result.items.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+
+              <div id="requirement" className="card mt-8 scroll-mt-24 px-5 py-6 sm:px-6">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="max-w-2xl">
+                    <span className="kicker">Can’t find the exact product?</span>
+                    <h2 className="mt-2 text-lg font-semibold text-ink">
+                      {q ? (
+                        <>Post a requirement for “{truncate(q, 60)}”</>
+                      ) : (
+                        "Describe your requirement and let dealers quote"
+                      )}
+                    </h2>
+                    <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">
+                      If the product you need is not listed, describe it here — include quantity,
+                      specifications, brand preferences and delivery details. We send it to up to{" "}
+                      {MAX_INQUIRY_DEALERS} matching dealers, Prime Dealers first.
+                    </p>
+                  </div>
+                  <span className="badge badge-slate normal-case tracking-normal text-[11px]">
+                    Free for buyers
+                  </span>
+                </div>
+                <details className="group mt-4" open={openRequirement}>
+                  <summary className="btn btn-outline cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
+                    <span className="group-open:hidden">Post a requirement with description</span>
+                    <span className="hidden group-open:inline">Hide requirement form</span>
+                  </summary>
+                  <div className="mt-4 border border-rule bg-mist/40 p-5 sm:p-6">
+                    {requirementForm}
+                  </div>
+                </details>
+              </div>
+            </>
           )}
 
           <Pagination

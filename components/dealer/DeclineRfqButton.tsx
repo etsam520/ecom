@@ -37,7 +37,7 @@ export default function DeclineRfqButton({ inquiryId }: { inquiryId: string }) {
   return (
     <form
       action={formAction}
-      className="flex flex-col gap-3 rounded-xl border border-[#f2c4bf] bg-[#fdf3f2] p-4"
+      className="flex flex-col gap-3 rounded-xl border border-[#e6b8b2] bg-[#fdf3f2] p-4"
     >
       <input type="hidden" name="inquiryId" value={inquiryId} />
       <p className="text-[13px] leading-relaxed text-ink">

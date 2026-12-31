@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="card group flex flex-col overflow-hidden transition-shadow duration-200 hover:shadow-[0_18px_40px_-24px_rgba(23,34,46,0.35)]">
+    <article className="card group flex flex-col overflow-hidden">
       <Link href={`/products/${product.slug}`} className="block overflow-hidden" aria-label={product.name}>
         <ProductMedia
           product={product}
@@ -17,7 +17,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href={`/categories/${product.categorySlug}`}
-            className="badge badge-slate transition-colors hover:border-brand-soft hover:text-brand-deep"
+            className="badge badge-slate transition-colors hover:border-ink hover:text-ink"
           >
             {product.category}
           </Link>
@@ -25,7 +25,7 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
         <div>
           <Link href={`/products/${product.slug}`} className="block">
-            <h3 className="text-[17px] font-semibold leading-snug text-ink transition-colors group-hover:text-brand-deep">
+            <h3 className="text-[17px] font-semibold leading-snug text-ink transition-colors group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
               {product.name}
             </h3>
           </Link>

@@ -7,7 +7,7 @@ import { dealerCountry, type PublicDealer } from "@/lib/dealers";
 export default function DealerCard({ dealer }: { dealer: PublicDealer }) {
   const country = dealer.address ? dealerCountry(dealer.address) : "";
   return (
-    <article className="card group flex flex-col gap-3.5 p-5 transition-shadow duration-200 hover:shadow-[0_18px_40px_-24px_rgba(23,34,46,0.35)]">
+    <article className="card group flex flex-col gap-3.5 p-5">
       <div className="flex items-start gap-3">
         <DealerAvatar
           dealer={{ name: dealer.name, logoUrl: dealer.logoUrl }}
@@ -23,7 +23,7 @@ export default function DealerCard({ dealer }: { dealer: PublicDealer }) {
             )}
             <Stars rating={dealer.ratingAvg} count={dealer.ratingCount} showValue size={13} />
           </div>
-          <h3 className="mt-1.5 truncate text-[16px] font-semibold leading-snug text-ink transition-colors group-hover:text-brand-deep">
+          <h3 className="mt-1.5 truncate text-[16px] font-semibold leading-snug text-ink transition-colors group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
             {dealer.name}
           </h3>
           <p className="text-xs text-ink-soft">

@@ -258,7 +258,7 @@ export default function FilePicker({
           role="dialog"
           aria-modal="true"
           aria-label={dialogTitle}
-          className={`my-auto flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-rule bg-white shadow-[0_30px_80px_-30px_rgba(23,34,46,0.55)] transition-opacity duration-150 ${
+          className={`my-auto flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-rule bg-white shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)] transition-opacity duration-150 ${
             draggingCard ? "pointer-events-none opacity-0" : "opacity-100"
           }`}
         >
@@ -339,7 +339,7 @@ export default function FilePicker({
                                 ? `${file.name} · ${formatBytes(file.size)} · ${formatDate(file.uploadedAt)} — click to use ${imagesOnly ? "this image" : "this file"}`
                                 : `${file.name} · ${formatBytes(file.size)} · ${formatDate(file.uploadedAt)} — drag onto a field, or click to copy URL`
                             }
-                            className="group relative cursor-grab select-none overflow-hidden rounded-xl border border-rule bg-paper text-left outline-none transition-shadow hover:border-ink/30 hover:shadow-[0_10px_24px_-18px_rgba(23,34,46,0.5)] focus-visible:ring-2 focus-visible:ring-ember active:cursor-grabbing"
+                            className="group relative cursor-grab select-none overflow-hidden rounded-xl border border-rule bg-paper text-left outline-none transition-shadow hover:border-ink/30  focus-visible:ring-2 focus-visible:ring-ember active:cursor-grabbing"
                           >
                             <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-rule bg-mist">
                               {file.kind === "image" ? (
@@ -351,7 +351,7 @@ export default function FilePicker({
                                   className="h-full w-full object-cover"
                                 />
                               ) : (
-                                <span className="font-laila text-lg font-bold tracking-wide text-ink">
+                                <span className="font-manrope text-lg font-bold tracking-wide text-ink">
                                   {file.format || "FILE"}
                                 </span>
                               )}
@@ -402,10 +402,10 @@ export default function FilePicker({
                   if (dropped.length > 0) void handleUpload(dropped);
                 }}
                 className={`flex min-h-[220px] flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed px-4 py-6 text-center transition-colors ${
-                  uploadOver ? "border-ember bg-ember/10" : "border-rule-strong bg-mist/60 hover:border-ink/30 hover:bg-mist"
+                  uploadOver ? "border-ink bg-mist" : "border-rule-strong bg-mist/60 hover:border-ink/30 hover:bg-mist"
                 } ${uploading ? "pointer-events-none opacity-70" : ""}`}
               >
-                <span className="font-laila text-lg font-bold text-ink">Drag &amp; upload</span>
+                <span className="font-manrope text-lg font-bold text-ink">Drag &amp; upload</span>
                 <span className="text-xs leading-relaxed text-ink-soft">
                   {uploading ? "Uploading…" : "Drop files here or click to browse"}
                 </span>
@@ -486,7 +486,7 @@ export default function FilePicker({
         </div>
       </div>
       {draggingCard ? (
-        <div className="pointer-events-none fixed left-1/2 top-4 z-[60] -translate-x-1/2 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white shadow-lg">
+        <div className="pointer-events-none fixed left-1/2 top-4 z-[60] -translate-x-1/2 bg-ink px-4 py-2 text-xs font-semibold text-white">
           Drop the file on a field to use it · release elsewhere to cancel
         </div>
       ) : null}

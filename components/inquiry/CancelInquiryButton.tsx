@@ -31,7 +31,7 @@ export default function CancelInquiryButton({ inquiryId }: { inquiryId: string }
   }
 
   return (
-    <form action={formAction} className="flex flex-col items-end gap-2 rounded-xl border border-[#f2c4bf] bg-[#fdf3f2] p-3">
+    <form action={formAction} className="flex flex-col items-end gap-2 rounded-xl border border-[#e6b8b2] bg-[#fdf3f2] p-3">
       <input type="hidden" name="inquiryId" value={inquiryId} />
       <p className="max-w-xs text-right text-xs leading-relaxed text-ink">
         Cancel this inquiry? Dealers who already quoted will be told it was cancelled. This cannot

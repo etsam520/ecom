@@ -30,6 +30,22 @@ function BasketIcon() {
   );
 }
 
+function CountBadge({ count, inverted = false }: { count: number; inverted?: boolean }) {
+  const tone =
+    count > 0
+      ? inverted
+        ? "bg-white text-ink"
+        : "bg-ink text-white"
+      : inverted
+        ? "bg-white/15 text-white"
+        : "bg-mist text-ink-soft";
+  return (
+    <span className={`inline-flex h-5 min-w-5 items-center justify-center px-1.5 text-[11px] font-bold ${tone}`}>
+      {count}
+    </span>
+  );
+}
+
 export default function Header({ user }: { user: SessionUser | null }) {
   const pathname = usePathname();
   const { count } = useBasket();
@@ -43,24 +59,25 @@ export default function Header({ user }: { user: SessionUser | null }) {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-rule/80 bg-paper/90 backdrop-blur-md">
-      <div className="container-x flex h-[70px] items-center justify-between gap-4">
-        <div className="flex items-center gap-7">
+    <header className="sticky top-0 z-50 border-b border-rule bg-white/95 backdrop-blur-md">
+      <div className="container-x flex h-[72px] items-center justify-between gap-4">
+        <div className="flex items-center gap-8">
           <Link href="/" className="flex items-center gap-2" aria-label="FirmExpo Ecom home">
-            <img src="/svg/logo.svg" alt="FirmExpo" width={84} height={47} className="h-[42px] w-auto" />
-            <span className="rounded-md bg-ink px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.16em] text-white">
+            <img src="/svg/logo.svg" alt="FirmExpo" width={84} height={47} className="h-[40px] w-auto" />
+            <span className="bg-ink px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.16em] text-white">
               Ecom
             </span>
           </Link>
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive(link.href)
-                  ? "bg-[#fff1e3] text-brand-deep"
-                  : "text-ink/80 hover:bg-mist hover:text-ink"
-                  }`}
+                className={`border-b-2 px-0.5 py-2 text-sm font-medium transition-colors ${
+                  isActive(link.href)
+                    ? "border-ink text-ink"
+                    : "border-transparent text-ink-soft hover:border-rule-strong hover:text-ink"
+                }`}
               >
                 {link.label}
               </Link>
@@ -71,30 +88,27 @@ export default function Header({ user }: { user: SessionUser | null }) {
         <div className="hidden items-center gap-2 lg:flex">
           <Link
             href="/basket"
-            className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold transition-colors ${isActive("/basket")
-              ? "border-brand bg-[#fff1e3] text-brand-deep"
-              : "border-rule-strong bg-white text-ink hover:border-ink"
-              }`}
+            className={`inline-flex items-center gap-2 border px-3 py-2 text-sm font-semibold transition-colors ${
+              isActive("/basket")
+                ? "border-ink bg-ink text-white"
+                : "border-rule bg-white text-ink hover:border-ink"
+            }`}
             aria-label={`Inquiry list, ${count} item${count === 1 ? "" : "s"}`}
           >
             <BasketIcon />
             <span>Inquiry list</span>
-            <span
-              className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold ${count > 0 ? "bg-brand text-white" : "bg-mist text-ink-soft"
-                }`}
-            >
-              {count}
-            </span>
+            <CountBadge count={count} inverted={isActive("/basket")} />
           </Link>
 
           {user && roleLink ? (
             <>
               <Link
                 href={roleLink.href}
-                className={`rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${isActive(roleLink.href.split("/").slice(0, 2).join("/"))
-                  ? "bg-[#fff1e3] text-brand-deep"
-                  : "text-ink hover:bg-mist"
-                  }`}
+                className={`px-3 py-2 text-sm font-semibold transition-colors ${
+                  isActive(roleLink.href.split("/").slice(0, 2).join("/"))
+                    ? "bg-mist text-ink"
+                    : "text-ink hover:bg-mist"
+                }`}
               >
                 {roleLink.label}
               </Link>
@@ -118,7 +132,7 @@ export default function Header({ user }: { user: SessionUser | null }) {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-rule-strong bg-white text-ink lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center border border-rule bg-white text-ink lg:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -142,31 +156,29 @@ export default function Header({ user }: { user: SessionUser | null }) {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-rule bg-paper lg:hidden">
+        <div id="mobile-menu" className="border-t border-rule bg-white lg:hidden">
           <div className="container-x flex flex-col gap-1 py-4">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-lg px-3 py-2.5 text-sm font-semibold ${isActive(link.href) ? "bg-[#fff1e3] text-brand-deep" : "text-ink hover:bg-mist"
-                  }`}
+                className={`border-l-2 px-3 py-2.5 text-sm font-semibold ${
+                  isActive(link.href)
+                    ? "border-ink bg-mist text-ink"
+                    : "border-transparent text-ink hover:bg-mist"
+                }`}
               >
                 {link.label}
               </Link>
             ))}
             <Link
               href="/basket"
-              className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold text-ink hover:bg-mist"
+              className="flex items-center justify-between px-3 py-2.5 text-sm font-semibold text-ink hover:bg-mist"
             >
               <span className="inline-flex items-center gap-2">
                 <BasketIcon /> Inquiry list
               </span>
-              <span
-                className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold ${count > 0 ? "bg-brand text-white" : "bg-mist text-ink-soft"
-                  }`}
-              >
-                {count}
-              </span>
+              <CountBadge count={count} />
             </Link>
             <div className="mt-3 flex flex-col gap-2 border-t border-rule pt-3">
               {user && roleLink ? (

@@ -6,7 +6,10 @@ import DealerCard from "@/components/DealerCard";
 import JsonLd from "@/components/JsonLd";
 import Pagination from "@/components/Pagination";
 import ProductCard from "@/components/ProductCard";
+import RequirementForm from "@/components/RequirementForm";
+import { getSessionUser } from "@/lib/auth";
 import { findCategoryRecord } from "@/lib/categories";
+import { COUNTRIES } from "@/lib/catalog";
 import { toPublicDealer } from "@/lib/dealers";
 import { dealersForCategory } from "@/lib/matching";
 import { listPublicProducts } from "@/lib/products";
@@ -76,11 +79,14 @@ export default async function CategoryDetailPage({
   const page = pageFromSearch(await searchParams);
   const path = categoryPath(category.slug, page);
 
-  const [result, matched] = await Promise.all([
+  const [result, matched, user] = await Promise.all([
     listPublicProducts({ category: category.slug, page, pageSize: 12, sort: "featured" }),
     dealersForCategory(category.slug, { limit: 6 }),
+    getSessionUser(),
   ]);
   const dealers = matched.map((match) => toPublicDealer(match.dealer));
+  const defaultCountry =
+    user && (COUNTRIES as readonly string[]).includes(user.country) ? user.country : "";
 
   return (
     <div>
@@ -112,54 +118,49 @@ export default async function CategoryDetailPage({
             : []),
         )}
       />
-      <section className="relative overflow-hidden border-b border-rule bg-ink text-white">
-        <div
-          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full opacity-50 blur-3xl"
-          style={{ background: "radial-gradient(circle, rgba(236,116,10,0.6), transparent 70%)" }}
-          aria-hidden="true"
-        />
-        <div className="container-x relative grid items-center gap-8 py-10 sm:py-14 lg:grid-cols-[1.2fr_0.8fr]">
+      <section className="border-b border-rule bg-white">
+        <div className="container-x grid items-center gap-8 py-10 sm:py-14 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
-            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] text-white/60">
-              <Link href="/" className="hover:text-white">Home</Link>
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] text-ink-soft">
+              <Link href="/" className="hover:text-ink">Home</Link>
               <span aria-hidden="true">/</span>
-              <Link href="/categories" className="hover:text-white">Categories</Link>
+              <Link href="/categories" className="hover:text-ink">Categories</Link>
               <span aria-hidden="true">/</span>
-              <span className="text-white/90">{category.name}</span>
+              <span className="text-ink">{category.name}</span>
             </nav>
-            <span className="kicker mt-4 !text-brand-soft">{category.tagline}</span>
+            <span className="kicker mt-4">{category.tagline}</span>
             <div className="mt-3 flex items-center gap-3">
               <CategoryIcon category={category} size="lg" />
-              <h1 className="display text-[clamp(28px,3.8vw,46px)] !text-white">{category.name}</h1>
+              <h1 className="display text-[clamp(28px,3.8vw,46px)]">{category.name}</h1>
             </div>
-            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/75">{category.description}</p>
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-soft">{category.description}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link href={`/products?category=${category.slug}`} className="btn btn-primary">
                 Filter in product catalog
               </Link>
               <Link
                 href={`/dealers?category=${category.slug}`}
-                className="btn border border-white/25 bg-white/5 text-white hover:bg-white/10"
+                className="btn btn-outline"
               >
                 Dealers in this category
               </Link>
             </div>
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft">
               <span>
-                <strong className="text-white">{result.total}</strong>{" "}
+                <strong className="text-ink">{result.total}</strong>{" "}
                 {result.total === 1 ? "product" : "products"}
               </span>
               <span>
-                <strong className="text-white">{dealers.length}+</strong> matching dealers
+                <strong className="text-ink">{dealers.length}+</strong> matching dealers
               </span>
               <span>
-                Up to <strong className="text-white">{MAX_INQUIRY_DEALERS}</strong> dealers notified per inquiry
+                Up to <strong className="text-ink">{MAX_INQUIRY_DEALERS}</strong> dealers notified per inquiry
               </span>
             </div>
           </div>
           <CategoryThumbnail
             category={category}
-            className="hidden h-56 w-full rounded-2xl border border-white/10 shadow-2xl lg:block"
+            className="hidden h-56 w-full border border-rule lg:block"
             eager
           />
         </div>
@@ -179,22 +180,69 @@ export default async function CategoryDetailPage({
         </div>
 
         {result.items.length === 0 ? (
-          <div className="card mt-6 flex flex-col items-center gap-3 px-6 py-14 text-center">
-            <h3 className="text-lg font-semibold text-ink">No products listed in this category yet</h3>
-            <p className="max-w-md text-sm text-ink-soft">
-              Our catalog team is adding products here. In the meantime, browse other categories or
-              contact us with your requirement.
-            </p>
-            <Link href="/categories" className="btn btn-primary mt-1">
-              Browse other categories
-            </Link>
+          <div className="mt-6">
+            <div className="card flex flex-col items-center gap-3 px-6 py-10 text-center">
+              <h3 className="text-lg font-semibold text-ink">No products listed in this category yet</h3>
+              <p className="max-w-md text-sm text-ink-soft">
+                Our catalog team is adding products here, and dealers stock more than we publish.
+                Describe what you need below and matching dealers can still quote it.
+              </p>
+              <div className="flex flex-wrap justify-center gap-2">
+                <Link href="/categories" className="btn btn-outline btn-sm">
+                  Browse other categories
+                </Link>
+                <Link href={`/products?category=${category.slug}`} className="btn btn-ghost btn-sm">
+                  Search product catalog
+                </Link>
+              </div>
+            </div>
+            <div
+              id="requirement"
+              className="card mx-auto mt-6 max-w-2xl scroll-mt-24 p-5 sm:p-6"
+            >
+              <span className="kicker">Send a requirement instead</span>
+              <h3 className="mt-2 text-lg font-semibold text-ink">
+                Can’t find it? Describe it and let dealers quote
+              </h3>
+              <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">
+                Tell us the part, material or equipment you are after and where it should be
+                delivered. One request reaches up to {MAX_INQUIRY_DEALERS} matching dealers —
+                Prime Dealers first — and their quotes arrive on your inquiry page.
+              </p>
+              <RequirementForm
+                user={
+                  user
+                    ? { name: user.name, role: user.role, company: user.company }
+                    : null
+                }
+                countries={[...COUNTRIES]}
+                defaultCountry={defaultCountry}
+                nextPath={`/categories/${category.slug}`}
+                categorySlug={category.slug}
+                contextKey={`category:${category.slug}`}
+              />
+            </div>
           </div>
         ) : (
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {result.items.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+          <>
+            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {result.items.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border border-rule bg-white px-5 py-4">
+              <p className="text-sm text-ink-soft">
+                Can’t find the exact {category.name.toLowerCase()} product you need? Describe your
+                requirement and matching dealers can still quote it.
+              </p>
+              <Link
+                href={`/products?category=${category.slug}#requirement`}
+                className="link-ember shrink-0 text-sm font-semibold"
+              >
+                Post a requirement →
+              </Link>
+            </div>
+          </>
         )}
 
         <Pagination

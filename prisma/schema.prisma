@@ -140,6 +140,7 @@ model Dealer {
   supplyRange    SupplyRange         @default(WORLDWIDE)
   supplyRegions  Json?
   visibility     Json?
+  adminVisibility Json?
   sourceStatus   String              @default("PUBLIC") @db.VarChar(20)
   isActive       Boolean             @default(true)
   tier           DealerTier          @default(STANDARD)
